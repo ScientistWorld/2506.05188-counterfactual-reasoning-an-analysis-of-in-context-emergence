@@ -12,8 +12,12 @@
 # The overlay may be recreated on container rebuilds — a venv inside
 # it will be lost and all subsequent jobs will fail.
 # Use: uv pip install --system <packages>
-# Do NOT create a venv (python -m venv, virtualenv, etc.).
+# Do not create a venv (python -m venv, virtualenv, etc.).
 
 set -e
 
-# uv pip install --system <packages>
+# Core ML dependencies
+uv pip install --system torch numpy scipy transformers pandas wandb funcy tqdm
+
+# Note: quinine/pyhocon are optional. If needed, we use funcy-based config parsing.
+# The paper code uses quinine but we can use a simpler config approach.

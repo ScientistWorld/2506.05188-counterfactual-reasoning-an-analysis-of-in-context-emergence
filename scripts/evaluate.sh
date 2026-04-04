@@ -10,15 +10,15 @@
 #
 # OUTPUT CONTRACT: This script MUST write scoring/scores.json containing
 # a JSON dict nested by experiment, e.g.:
-#   {"imagenet_classification": {"top1_accuracy": 82.1, "top5_accuracy": 94.8}}
+#   {"counterfactual_regression_main": {"mse_35_examples": 0.05}}
 # Experiment and metric names must match the keys in scoring/reference.json.
 # This file is read by the system for automated comparison.
 #
-# Example usage:
-#   ./evaluate.sh <method_and_run_name>                             # evaluate with defaults
-#   ./evaluate.sh <method_and_run_name> checkpoints/epoch_10.pt     # evaluate a specific checkpoint
-#
-# Called from run.sh after training, or independently.
+# Usage:
+#   ./evaluate.sh [checkpoint_path] [output_json]
+#   ./evaluate.sh                                     # evaluate with defaults
+#   ./evaluate.sh checkpoints/model.pt                 # evaluate specific checkpoint
+#   ./evaluate.sh checkpoints/model.pt scores.json   # custom output path
 
 set -e
 
@@ -26,5 +26,33 @@ cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+# Default values
+CHECKPOINT="${1:-/home/user/checkpoints/gpt2_standard_6l_4h/model_final.pt}"
+OUTPUT_JSON="${2:-/home/user/scoring/scores.json}"
+N_SAMPLES="${3:-6400}"
+
+echo "Evaluation starting..."
+echo "  Checkpoint: $CHECKPOINT"
+echo "  Output: $OUTPUT_JSON"
+echo "  Samples: $N_SAMPLES"
+
+if [ ! -f "$CHECKPOINT" ]; then
+    echo "ERROR: Checkpoint not found: $CHECKPOINT"
+    echo "Available checkpoints:"
+    ls -la /home/user/checkpoints/ 2>/dev/null || echo "  (none)"
+    exit 1
+fi
+
+# Run evaluation
+python3 method/evaluate.py \
+    --checkpoint "$CHECKPOINT" \
+    --n_eval_samples "$N_SAMPLES" \
+    --batch_size 64 \
+    --n_dims 5 \
+    --theta_dist uniform \
+    --constant_z 14 \
+    --output_json "$OUTPUT_JSON" \
+    --seed 42
+
+echo "Evaluation complete!"
+echo "Results written to: $OUTPUT_JSON"

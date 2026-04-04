@@ -1,30 +1,23 @@
 #!/bin/bash
-# Download all data and models needed for this environment.
+# Download all datasets, pretrained models, and external resources needed by this environment.
 #
-# Run on a node with internet access BEFORE building the container
-# or submitting compute jobs.
+# Estimated total download size: 0 MB
+# This paper uses SYNTHETIC data only — all data is generated procedurally at runtime.
+# No external datasets or pretrained models are needed.
 #
-# This script should be idempotent — safe to run multiple times.
-# It should skip files that already exist.
+# Key dependencies (installed via setup.sh):
+#   - PyTorch
+#   - NumPy, SciPy
+#   - Transformers (GPT-2 model)
+#   - Pandas, WandB
 #
-# Update the storage estimate below as you add downloads.
-#
-# Estimated total download size: TODO GB
-# Estimated disk usage after extraction: TODO GB
-#
-# During reproduction, prefer downloading to shared directories
-# (shared/datasets/, shared/models/) so other papers can reuse them.
-# You do not need to run this script during reproduction — it exists
-# for future portability. Write it to download to workspace-local
-# paths (data/, checkpoints/) instead of the shared directories
-# so a future user with just the workspace can run this script and get everything they need.
+# The paper's code is cloned from https://github.com/mrtzmllr/iccr
+# into method/iccr/ during environment setup.
 
 set -e
 
-cd "$(dirname "$0")"
+cd /home/user
 
-# TODO: implement downloads
-# Examples:
-#   wget -nc https://example.com/dataset.tar.gz -P data/
-#   python -c "from huggingface_hub import snapshot_download; snapshot_download('model/name', local_dir='checkpoints/')"
-#   huggingface-cli download Qwen/Qwen3-1.7B --local-dir /checkpoints/Qwen3-1.7B
+echo "No external downloads required — all data is synthetic."
+echo "This paper generates data procedurally using the CounterfactualDataGenerator."
+echo "All dependencies are installed via setup.sh."
