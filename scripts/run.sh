@@ -13,16 +13,8 @@ set -e
 
 cd /home/user
 
-# Extract Python packages from tarball if not already extracted
-if [ ! -d "/home/user/packages/torch" ]; then
-    echo "[$(date)] Extracting Python packages from tarball..."
-    mkdir -p /home/user/packages
-    tar -xf /home/user/packages/pylocal.tar -C /home/user/packages/
-    echo "[$(date)] Packages extracted."
-fi
-
-# Add Python packages to PYTHONPATH
-export PYTHONPATH=/home/user/packages:/home/user:$PYTHONPATH
+# Python packages are installed in the container overlay via setup.sh.
+# The overlay has torch, numpy, scipy, transformers, pandas, funcy, tqdm.
 
 echo "[$(date)] Python packages ready. Running training..."
 
