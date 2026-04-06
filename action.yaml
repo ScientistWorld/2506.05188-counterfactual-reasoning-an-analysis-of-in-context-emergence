@@ -3,4 +3,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Full training: GPT-2 standard (6-layer, 4-head, d_model=128) on counterfactual regression. 50k steps, batch 64, lr 0.0001, AdamW. Curriculum learning with n_points from 2→50. Evaluates every 2000 steps. Goal: achieve MSE << Var(Y^CF)=169 at 35 examples (paper reports ~0.05)."
+notes: "Full training: GPT-2 standard (6-layer, 4-head, d_model=128) on counterfactual regression. 50k steps, batch 64, lr 0.0001, AdamW. Curriculum learning n_points 2 to 50. Eval every 2000 steps. Target: MSE near 0.05 at 35 examples vs Var=169."
