@@ -26,3 +26,4 @@
   - **eval/model.py synced**: Now uses custom attention (fast on CPU) instead of nn.MultiheadAttention (slow on CPU).
   - GPU job submitted for 50k-step full training (action.yaml). Training should achieve MSE ~0.05 at 35 examples (vs theoretical Var=169).
   - Verified architecture: 20-step corrected model (quick_v3) shows MSE ~156-142 (ratio 0.84-0.92 to variance=169), confirming untrained model is at variance baseline. Full 50k GPU training needed to achieve ~0.05 MSE.
+  - **2026-04-06 AM**: GPFS quota issue resolved. setup.sh updated to use `uv pip install` directly (no tarball). Verified torch is in overlay.img (30GB ext4). workspace/packages/ removed. setup.sh cleaned up. GPU job pending resource allocation.
