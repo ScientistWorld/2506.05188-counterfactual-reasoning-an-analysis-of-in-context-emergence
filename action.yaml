@@ -1,6 +1,6 @@
 # End-of-turn action file.
 action: submit
 gpus: 1
-test: true
-milestone: method_runs
-notes: "Quick smoke test: run 100 steps of GPT-2 training on counterfactual regression to verify data generation, model forward pass, and training loop all work. Uses GPU test node with 1-hour limit."
+test: false
+milestone: core_claim
+notes: "Full training: GPT-2 standard (6-layer, 4-head, d_model=128) on counterfactual regression. 50k steps, batch 64, lr 0.0001, AdamW. Curriculum learning with n_points from 2→50. Evaluates every 2000 steps. Goal: achieve MSE << Var(Y^CF)=169 at 35 examples (paper reports ~0.05)."

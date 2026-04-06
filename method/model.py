@@ -11,6 +11,8 @@ Supports:
 - MLP-only GPT-2 (no attention)
 - AO = Attention Only
 
+Pre-norm GPT-2 architecture (GPT-2 uses pre-norm, not post-norm).
+
 Reference: Miller et al. 2025, "Counterfactual reasoning: an analysis of in-context emergence"
 Based on Garg et al. 2022 framework.
 """
@@ -37,7 +39,6 @@ class TokenEmbedding(nn.Module):
     def __init__(self, d_input: int, d_model: int):
         super().__init__()
         self.proj = nn.Linear(d_input, d_model)
-        # Initialize as near-identity (paper uses no explicit init)
         nn.init.xavier_uniform_(self.proj.weight, gain=0.5)
         nn.init.zeros_(self.proj.bias)
 
@@ -48,6 +49,7 @@ class TokenEmbedding(nn.Module):
 class AttentionOnlyGPT2Block(nn.Module):
     """
     GPT-2 Transformer block with attention only (no MLP).
+    Pre-norm structure: x + attn(LN(x))
     From Elhage et al. 2021 / Miller et al. 2025.
     """
 
@@ -59,6 +61,7 @@ class AttentionOnlyGPT2Block(nn.Module):
 
         assert d_model % n_heads == 0
 
+        self.ln_1 = nn.LayerNorm(d_model)
         self.attn = nn.ModuleDict({
             'c_attn': nn.Linear(d_model, 3 * d_model),  # Q, K, V
             'c_proj': nn.Linear(d_model, d_model),
@@ -66,24 +69,23 @@ class AttentionOnlyGPT2Block(nn.Module):
             'resid_dropout': nn.Dropout(resid_dropout),
         })
 
-        # No MLP in attention-only variant
-
     def forward(self, x, attention_mask=None):
-        # Compute Q, K, V
-        qkv = self.attn.c_attn(x)
+        # Pre-norm: x + attn(LN(x))
+        h = self.ln_1(x)
+        qkv = self.attn.c_attn(h)
         q, k, v = qkv.split(self.d_model, dim=-1)
 
         # Reshape for multi-head attention
-        q = q.view(q.size(0), q.size(1), self.n_heads, self.head_dim).transpose(1, 2)
-        k = k.view(k.size(0), k.size(1), self.n_heads, self.head_dim).transpose(1, 2)
-        v = v.view(v.size(0), v.size(1), self.n_heads, self.head_dim).transpose(1, 2)
+        B2, seq_len, _ = q.shape
+        q = q.view(B2, seq_len, self.n_heads, self.head_dim).transpose(1, 2)
+        k = k.view(B2, seq_len, self.n_heads, self.head_dim).transpose(1, 2)
+        v = v.view(B2, seq_len, self.n_heads, self.head_dim).transpose(1, 2)
 
         # Scaled dot-product attention with causal mask
         scale = math.sqrt(self.head_dim)
         scores = torch.matmul(q, k.transpose(-2, -1)) / scale
 
         # Create causal mask
-        seq_len = x.size(1)
         causal_mask = torch.triu(torch.ones(seq_len, seq_len, device=x.device, dtype=torch.bool), diagonal=1)
         scores = scores.masked_fill(causal_mask, float('-inf'))
 
@@ -102,18 +104,25 @@ class AttentionOnlyGPT2Block(nn.Module):
         attn_output = self.attn.c_proj(attn_output)
         attn_output = self.attn.resid_dropout(attn_output)
 
-        # No MLP — just residual connection
-        return attn_output
+        return x + attn_output  # Residual connection
 
 
 class StandardGPT2Block(nn.Module):
-    """Standard GPT-2 Transformer block with attention + MLP."""
+    """Standard GPT-2 Transformer block with attention + MLP. Pre-norm."""
 
     def __init__(self, d_model: int, n_heads: int, mlp_ratio: float = 4.0, resid_dropout: float = 0.1):
         super().__init__()
-        self.attn_block = AttentionOnlyGPT2Block(d_model, n_heads, resid_dropout)
+        self.d_model = d_model
+        self.n_heads = n_heads
+        self.head_dim = d_model // n_heads
 
-        # MLP
+        self.ln_1 = nn.LayerNorm(d_model)
+        self.c_attn = nn.Linear(d_model, 3 * d_model)
+        self.c_proj = nn.Linear(d_model, d_model)
+        self.attn_dropout = nn.Dropout(resid_dropout)
+        self.resid_dropout_1 = nn.Dropout(resid_dropout)
+
+        self.ln_2 = nn.LayerNorm(d_model)
         self.mlp = nn.Sequential(
             nn.Linear(d_model, int(d_model * mlp_ratio)),
             nn.GELU(),
@@ -122,8 +131,37 @@ class StandardGPT2Block(nn.Module):
         )
 
     def forward(self, x, attention_mask=None):
-        attn_out = self.attn_block(x, attention_mask)
-        return attn_out + self.mlp(attn_out) + x  # residual stream: x + attn + mlp(attn_out + x)
+        # Pre-norm: x + attn(LN(x))
+        h = self.ln_1(x)
+        qkv = self.c_attn(h)
+        q, k, v = qkv.split(self.d_model, dim=-1)
+
+        B2, seq_len, _ = q.shape
+        q = q.view(B2, seq_len, self.n_heads, self.head_dim).transpose(1, 2)
+        k = k.view(B2, seq_len, self.n_heads, self.head_dim).transpose(1, 2)
+        v = v.view(B2, seq_len, self.n_heads, self.head_dim).transpose(1, 2)
+
+        scale = math.sqrt(self.head_dim)
+        scores = torch.matmul(q, k.transpose(-2, -1)) / scale
+
+        causal_mask = torch.triu(torch.ones(seq_len, seq_len, device=x.device, dtype=torch.bool), diagonal=1)
+        scores = scores.masked_fill(causal_mask, float('-inf'))
+        if attention_mask is not None:
+            scores = scores + attention_mask
+
+        attn_weights = torch.softmax(scores, dim=-1)
+        attn_weights = self.attn_dropout(attn_weights)
+
+        attn_out = torch.matmul(attn_weights, v)
+        attn_out = attn_out.transpose(1, 2).contiguous().view(B2, seq_len, self.d_model)
+        attn_out = self.c_proj(attn_out)
+        attn_out = self.resid_dropout_1(attn_out)
+        x = x + attn_out
+
+        # Pre-norm: x + mlp(LN(x))
+        h = self.ln_2(x)
+        x = x + self.mlp(h)
+        return x
 
 
 class CounterfactualTransformer(nn.Module):
@@ -133,7 +171,7 @@ class CounterfactualTransformer(nn.Module):
     Architecture:
     - Token embedding: projects (x,y) values to d_model dimension
     - Positional embeddings
-    - N layers of transformer blocks
+    - N layers of transformer blocks (pre-norm)
     - Output: predicts y^CF at the target position
     """
 
@@ -195,7 +233,7 @@ class CounterfactualTransformer(nn.Module):
 
         Args:
             x: Input tensor of shape (batch_size, seq_len, n_dims)
-               Sequence format: [x₁,y₁,...,xₙ,yₙ,z,x^CF] (block_setup)
+               Sequence format: [x₁,y₁,...,xₙ,yₙ,z,x^CF,y^CF] (block_setup)
                Target y^CF is at position -1 in the sequence (model predicts it)
 
         Returns:
@@ -211,10 +249,11 @@ class CounterfactualTransformer(nn.Module):
         # Transformer layers
         for layer in self.layers:
             if self.variant == "mlp":
-                # MLP-only: apply MLP to each position independently
+                # MLP-only: apply MLP to each position independently with residual
                 h = h + layer(h)
             else:
-                h = h + layer(h)  # residual connection
+                # Attention-based: pre-norm with residual
+                h = layer(h)
 
         h = self.ln_f(h)
 
@@ -223,7 +262,7 @@ class CounterfactualTransformer(nn.Module):
         pred = logits[:, -1, :]   # (B, n_dims) — predict at last position
 
         if return_loss:
-            # Ground truth is at position -1 of the input (after x^CF)
+            # Ground truth is at position -1 of the input sequence
             target = x[:, -1, :]
             loss = nn.functional.mse_loss(pred, target)
             return pred, loss

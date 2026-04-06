@@ -24,6 +24,9 @@ set -e
 
 cd /home/user
 
+# Add Python packages to PYTHONPATH
+export PYTHONPATH=/home/user/packages:/home/user:$PYTHONPATH
+
 mkdir -p scoring
 
 # Default values
@@ -44,7 +47,7 @@ if [ ! -f "$CHECKPOINT" ]; then
 fi
 
 # Run evaluation
-python3 method/evaluate.py \
+python3 eval/evaluate.py \
     --checkpoint "$CHECKPOINT" \
     --n_eval_samples "$N_SAMPLES" \
     --batch_size 64 \

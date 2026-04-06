@@ -1,16 +1,8 @@
 {
-  "experiments": {
-    "imagenet_classification": {
-      "results": {
-        "resnet50":   {"top1_accuracy": 75.8, "top5_accuracy": 92.7, "param_count_M": 25.6},
-        "our_method": {"top1_accuracy": 82.1, "top5_accuracy": 95.0, "param_count_M": 25.6}
-      }
-    },
-    "ablation_key_component": {
-      "results": {
-        "our_method":           {"top1_accuracy": 81.9, "param_count_M": 25.6},
-        "our_method_no_module": {"top1_accuracy": 78.3, "param_count_M": 24.1}
-      }
-    }
+  "counterfactual_regression_main": {
+    "mse_35_examples": 0.05,
+    "log_mse_35_examples": -3.0,
+    "mse_50_examples": 0.04,
+    "log_mse_50_examples": -3.2
   }
 }

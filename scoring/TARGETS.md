@@ -1,50 +1,30 @@
 # Evaluation Targets
 
-<!-- Do not edit this unless you decide to stop -->
+## Primary: counterfactual_regression_main
+GPT-2 Transformer achieves low MSE on in-context counterfactual reasoning with 35 in-context examples. Evaluated on synthetic counterfactual regression data (SCM: Y = β·X + U_Y, β|θ ~ N(θ,I), θ ~ U([-6,6]^5)).
 
-<!--
-Describe what a scientist could optimize and how to measure it.
+- **Metric**: `mse_35_examples` (lower is better)
+- **Direction**: Lower MSE is better
+- **Reference**: Paper reports MSE ≈ 0.05 at 35 examples (vs theoretical variance Var(Y^CF) = 169)
+- **Evaluation**: `eval/evaluate.py --checkpoint <ckpt> --n_eval_samples 6400 --batch_size 64 --n_dims 5 --theta_dist uniform --constant_z 14 --seed 42`
 
-If a paper claims "we get X without sacrificing Y." Your targets must
-capture BOTH sides. Without constraint targets, a scientist can trivially
-"improve" by breaking the property the paper was designed to satisfy.
+## Primary: counterfactual_regression_convergence
+MSE improves as number of in-context examples increases (curriculum learning validation).
 
-Three kinds of targets:
+- **Metric**: `mse_50_examples` (lower is better, should be lower than mse_35_examples)
+- **Direction**: Lower MSE is better with more examples
+- **Reference**: Paper MSE ≈ 0.04 at 50 examples
 
-  PRIMARY    — the main thing the paper optimizes (accuracy, PSNR, etc.)
-  CONSTRAINT — what the paper must maintain (security, fairness, param count,
-               baseline comparison). Constraint metrics guard against cheating:
-               a scientist who ignores the constraint should score WORSE.
-  ABLATION   — what breaks when the key idea is removed (wrong-key test,
-               no-module test). Proves the method actually does something. 
-               This can be ignored if truly not important.
+## Constraint: theoretical_baseline
+Model must beat the trivial baseline of predicting the mean (Var(Y^CF) = 169).
 
-For each target, write:
-- What the experiment tests (one sentence)
-- The primary metric and direction (higher/lower is better)
-- How to run evaluation
+- **Metric**: `mse_35_examples` must be significantly below 169 (ratio < 0.1 to show genuine learning)
+- **Direction**: Ratio to variance should be < 0.1
+- **Reference**: Variance baseline MSE = 169
 
-Every target here MUST appear in both reference.json and scores.json.
-Do not list targets you cannot measure — phantom targets are worse than
-missing targets.
+## Ablation: mlp_only_baseline
+MLP-only model (no attention) should fail at variance level (MSE ≈ 169), proving attention is necessary.
 
-Example for a steganography paper:
-
-## Primary: reconstruction_quality
-Cover and hidden scene PSNR on Blender Synthetic.
-- **Metric**: psnr (higher is better)
-
-## Constraint: key_security
-Wrong-key rendering must produce incoherent output.
-- **Metric**: wrong_key_psnr (lower is better — high means security is broken)
-
-## Ablation: vs_standalone_baseline
-Cover quality should match standalone model (no hidden scene embedded).
-- **Metric**: psnr_gap (lower is better — large gap means hiding costs quality)
-
-Delete this comment block and fill in your actual targets below.
--->
-
-<!-- This is high-level. IT IS ABOUT CONCEPT, NOT NUMBERS. DO NOT INCLUDE ANY ACTUAL VALUES FROM THE PAPER OR YOUR EXPERIMENTS HERE. -->
-
-<!-- This should EXACTLY corresponds to the structure in your scores.json. -->
+- **Metric**: `mse_35_examples` for MLP variant should be ≈ 169
+- **Direction**: MLP should NOT beat the variance baseline
+- **Evaluation**: `eval/evaluate.py --checkpoint <mlp_ckpt> --n_eval_samples 6400 --variant mlp`

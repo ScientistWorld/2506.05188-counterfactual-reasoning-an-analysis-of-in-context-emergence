@@ -85,7 +85,8 @@ class CounterfactualDataGenerator:
 
         z_for_sample = constant_z if constant_z is not None else self.constant_z
         if z_for_sample is not None and z_for_sample > 0:
-            z_indices = torch.full((B,), z_for_sample - 1, dtype=torch.long)
+            z_val = min(z_for_sample - 1, n_points - 1)
+            z_indices = torch.full((B,), max(0, z_val), dtype=torch.long)
         else:
             z_indices = torch.randint(0, n_points, (B,))
 
@@ -102,6 +103,8 @@ class CounterfactualDataGenerator:
         z_token = (z_indices.float().unsqueeze(1) + 1) * torch.ones(B, E)
         seq_parts.append(z_token)
         seq_parts.append(x_cf)
+        # y_cf is appended as the final target (model predicts at this position)
+        seq_parts.append(y_cf)
 
         data = torch.stack(seq_parts, dim=1)
         return data, y_cf, z_indices
@@ -208,21 +211,17 @@ def build_scores_json(
 ) -> Dict[str, Any]:
     """
     Convert evaluation results to the scores.json format matching reference.json.
+    Output format: {"experiment_name": {"metric_name": value, ...}}
     """
     # Find results at primary n_points
-    primary_key = f"n_points_{primary_n_points}"
-    r = eval_results.get(primary_key, eval_results.get("n_points_50", {}))
+    r35 = eval_results.get("n_points_35", {})
+    r50 = eval_results.get("n_points_50", {})
 
     return {
         "counterfactual_regression_main": {
-            model_name: {
-                "type": model_type,
-                "mse_35_examples": eval_results.get("n_points_35", {}).get("mse", r.get("mse")),
-                "log_mse_35_examples": eval_results.get("n_points_35", {}).get("log_mse", r.get("log_mse")),
-                "mse_50_examples": eval_results.get("n_points_50", {}).get("mse", r.get("mse")),
-                "log_mse_50_examples": eval_results.get("n_points_50", {}).get("log_mse", r.get("log_mse")),
-            }
+            "mse_35_examples": r35.get("mse"),
+            "log_mse_35_examples": r35.get("log_mse"),
+            "mse_50_examples": r50.get("mse"),
+            "log_mse_50_examples": r50.get("log_mse"),
         },
-        "model_variance_ratio": r.get("ratio_to_variance", None),
-        "theoretical_variance": r.get("theoretical_variance", 169.0),
     }

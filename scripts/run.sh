@@ -13,7 +13,20 @@ set -e
 
 cd /home/user
 
-# Quick test: GPT-2 standard on counterfactual regression (100 steps)
+# Extract Python packages from tarball if not already extracted
+if [ ! -d "/home/user/packages/torch" ]; then
+    echo "[$(date)] Extracting Python packages from tarball..."
+    mkdir -p /home/user/packages
+    tar -xf /home/user/packages/pylocal.tar -C /home/user/packages/
+    echo "[$(date)] Packages extracted."
+fi
+
+# Add Python packages to PYTHONPATH
+export PYTHONPATH=/home/user/packages:/home/user:$PYTHONPATH
+
+echo "[$(date)] Python packages ready. Running training..."
+
+# Full training: GPT-2 standard on counterfactual regression
 python3 method/train.py \
     --n_dims 5 \
     --n_positions 50 \
@@ -24,16 +37,16 @@ python3 method/train.py \
     --theta_dist uniform \
     --transformation addlin \
     --constant_z 14 \
-    --train_steps 100 \
+    --train_steps 50000 \
     --batch_size 64 \
     --learning_rate 0.0001 \
     --weight_decay 0.01 \
-    --eval_every 50 \
-    --save_every 100 \
-    --log_every 20 \
-    --n_eval_samples 640 \
+    --eval_every 2000 \
+    --save_every 10000 \
+    --log_every 500 \
+    --n_eval_samples 6400 \
     --output_dir /home/user/checkpoints \
     --exp_name "gpt2_standard_6l_4h" \
     --seed 42
 
-echo "Test run complete!"
+echo "[$(date)] Training complete!"

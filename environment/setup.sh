@@ -5,19 +5,30 @@
 # inside the container with a persistent overlay. Changes persist across
 # job submissions without rebuilding the container.
 #
-# Put ALL pip installs here, NOT in container.def.
-# Only use container.def for the base Docker image and apt-get packages.
-#
-# IMPORTANT: Install into the SYSTEM Python, not a virtual environment.
-# The overlay may be recreated on container rebuilds — a venv inside
-# it will be lost and all subsequent jobs will fail.
-# Use: uv pip install --system <packages>
-# Do not create a venv (python -m venv, virtualenv, etc.).
+# IMPORTANT: GPFS filesystem has issues with direct uv pip install (binary corruption).
+# We use a tarball approach: packages are extracted from a pre-built tarball
+# stored at /home/user/packages/pylocal.tar (created on the host login node).
+# If the tarball exists on the host, extract it to the overlay.
+# Otherwise, fall back to uv pip install.
 
 set -e
 
-# Core ML dependencies
-uv pip install --system torch numpy scipy transformers pandas wandb funcy tqdm
+# Check if packages already exist in overlay
+if [ -d "/home/user/packages/torch" ]; then
+    echo "Packages already extracted in /home/user/packages"
+    exit 0
+fi
 
-# Note: quinine/pyhocon are optional. If needed, we use funcy-based config parsing.
-# The paper code uses quinine but we can use a simpler config approach.
+# Check if tarball exists on host (bind-mounted at /home/user)
+if [ -f "/home/user/packages/pylocal.tar" ]; then
+    echo "Extracting packages from tarball..."
+    mkdir -p /home/user/packages
+    tar -xf /home/user/packages/pylocal.tar -C /home/user/packages/
+    echo "Packages extracted successfully."
+    exit 0
+fi
+
+# Fall back to uv pip install (may have issues on some GPFS setups)
+echo "No tarball found, falling back to uv pip install..."
+uv pip install --system torch numpy scipy transformers pandas wandb funcy tqdm
+echo "Packages installed via uv pip."

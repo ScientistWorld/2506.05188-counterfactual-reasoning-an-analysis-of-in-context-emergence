@@ -11,6 +11,8 @@ import json
 import argparse
 from datetime import datetime
 
+import torch
+
 # Ensure eval module is importable
 sys.path.insert(0, "/home/user")
 
@@ -21,7 +23,7 @@ from eval.dataset import (
     run_full_evaluation,
     build_scores_json,
 )
-from method.model import build_model
+from eval.model import build_model
 
 
 def set_seed(seed: int):

@@ -8,6 +8,9 @@ set -e
 
 cd /home/user
 
+# Add Python packages to PYTHONPATH
+export PYTHONPATH=/home/user/packages:/home/user:$PYTHONPATH
+
 # Check for GPU
 if python3 -c "import torch; assert torch.cuda.is_available()" 2>/dev/null; then
     DEVICE="cuda"
@@ -45,7 +48,7 @@ python3 method/train.py \
 CKPT="/home/user/checkpoints/gpt2_standard_6l_4h/model_final.pt"
 if [ -f "$CKPT" ]; then
     echo "Evaluating GPT-2 standard..."
-    python3 method/evaluate.py \
+    python3 eval/evaluate.py \
         --checkpoint "$CKPT" \
         --n_eval_samples 6400 \
         --batch_size 64 \

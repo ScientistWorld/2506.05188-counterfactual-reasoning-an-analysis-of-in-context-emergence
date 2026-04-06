@@ -136,7 +136,9 @@ class CounterfactualDataGenerator:
 
         # Choose z: which factual observation to base counterfactual on
         if constant_z is not None:
-            z_indices = torch.full((B,), constant_z - 1, dtype=torch.long)  # 0-indexed
+            # Clamp z to valid range [0, n_points-1] (handles case where n_points < z)
+            z_val = min(constant_z - 1, n_points - 1)
+            z_indices = torch.full((B,), max(0, z_val), dtype=torch.long)  # 0-indexed
         else:
             z_indices = torch.randint(0, n_points, (B,))
 
@@ -162,7 +164,8 @@ class CounterfactualDataGenerator:
             z_token = (z_indices.float().unsqueeze(1) + 1) * torch.ones(B, E)  # (B, E) — z is 1-indexed
             seq_parts.append(z_token)
             seq_parts.append(x_cf)
-            # y_cf is the target (not in sequence)
+            # y_cf is appended as the final target (model predicts at this position)
+            seq_parts.append(y_cf)
         else:
             raise NotImplementedError("Non-block setup not implemented yet")
 

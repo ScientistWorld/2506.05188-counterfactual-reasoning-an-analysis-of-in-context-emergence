@@ -1,31 +1,18 @@
 {
-  "experiments": {
-    "imagenet_classification": {
-      "description": "ImageNet classification — paper's main result (Table 1). Param count is a constraint: method must not add parameters over baseline.",
-      "weight": 0.7,
-      "primary_metric": "top1_accuracy",
-      "metrics": {
-        "top1_accuracy": {"higher_is_better": true, "coefficient": 1.0},
-        "top5_accuracy": {"higher_is_better": true, "coefficient": 0.3},
-        "param_count_M": {"higher_is_better": false, "coefficient": -0.2}
-      },
-      "results": {
-        "resnet50":   {"type": "baseline", "top1_accuracy": 76.1, "top5_accuracy": 92.9, "param_count_M": 25.6},
-        "our_method": {"type": "proposed", "top1_accuracy": 82.3, "top5_accuracy": 95.1, "param_count_M": 25.6}
-      }
-    },
-    "ablation_key_component": {
-      "description": "Ablation: removing the key module should degrade performance (Table 4)",
-      "weight": 0.3,
-      "primary_metric": "top1_accuracy",
-      "metrics": {
-        "top1_accuracy": {"higher_is_better": true, "coefficient": 1.0},
-        "param_count_M": {"higher_is_better": false, "coefficient": -0.2}
-      },
-      "results": {
-        "our_method":           {"type": "proposed", "top1_accuracy": 82.3, "param_count_M": 25.6},
-        "our_method_no_module": {"type": "proposed", "top1_accuracy": 79.1, "param_count_M": 24.1}
-      }
-    }
+  "counterfactual_regression_main": {
+    "gpt2_standard": {"mse_35_examples": 0.05, "log_mse_35_examples": -3.0},
+    "lstm": {"mse_35_examples": 0.22},
+    "elman_rnn": {"mse_35_examples": 0.45},
+    "variance_baseline": {"mse_35_examples": 169.0}
+  },
+  "attention_mechanism": {
+    "full_transformer": {"mse_35_examples": 0.05},
+    "ao_transformer": {"mse_35_examples": 0.08},
+    "mlp_only": {"mse_35_examples": 169.0}
+  },
+  "model_depth": {
+    "full_8layer_1head": {"mse": 0.04},
+    "full_4layer_2head": {"mse": 0.07},
+    "full_2layer_4head": {"mse": 0.10}
   }
 }
