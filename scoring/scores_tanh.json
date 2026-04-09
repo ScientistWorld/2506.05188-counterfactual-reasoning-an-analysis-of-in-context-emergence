@@ -1,0 +1,8 @@
+{
+  "counterfactual_regression_main": {
+    "full_transformer_tanh": {
+      "mse": 9.210807722411119e-05,
+      "log_mse": -9.292546832280433
+    }
+  }
+}

@@ -9,6 +9,18 @@
     },
     "ols_optimal": {
       "mse": 0.4739
+    },
+    "full_transformer_tanh": {
+      "mse": 9.210807722411119e-05,
+      "log_mse": -9.292546832280433
+    },
+    "full_transformer_sigmoid": {
+      "mse": 7.612412024172954e-05,
+      "log_mse": -9.483144075116664
+    },
+    "full_transformer_multiplicative": {
+      "mse": 2.333926464416436e-05,
+      "log_mse": -10.66536915323455
     }
   },
   "attention_ablation": {
