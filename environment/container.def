@@ -2,12 +2,28 @@
 #
 # Build:  apptainer build container.sif container.def
 #
-# The registry fetch path is currently failing on this cluster, so this
-# definition bootstraps from a local SIF that was already built successfully
-# for this workspace. Python packages remain managed by setup.sh.
+# Keep this limited to OS-level packages. Python packages belong in setup.sh.
+# Use a simple Apptainer library base here to avoid the OCI registry fetch
+# failures seen with docker-based bootstraps and the uid/gid restore failures
+# seen when unpacking a local SIF under fakeroot on this cluster.
 
-Bootstrap: localimage
-From: /home/user/scratch/AgentWorkspaces/workspaces/2506.05188/environment/base_container.sif
+Bootstrap: library
+From: ubuntu:22.04
+
+%post
+    export DEBIAN_FRONTEND=noninteractive
+    apt-get update
+    apt-get install -y --no-install-recommends \
+        python3 \
+        python3-pip \
+        python3-dev \
+        git \
+        ca-certificates \
+        wget \
+        curl
+    ln -sf /usr/bin/python3 /usr/bin/python
+    apt-get clean
+    rm -rf /var/lib/apt/lists/*
 
 %environment
     export HOME=/home/user
