@@ -1,6 +1,6 @@
 #!/bin/bash
-# GPU training job: Ablation experiments
-# Trains and evaluates: Attention-Only and MLP-only models
+# GPU training job: Nonlinear extensions
+# Trains: tanh, sigmoid, multiplicative transformations
 set -e
 cd /home/user
 
@@ -31,15 +31,15 @@ print(f'Smoke: input={seq.shape}, pred={pred.shape}, loss={loss.item():.4f} -- P
 "
 
 # ============================================================
-# Experiment 1: Attention-Only (AO) Transformer
+# Experiment 1: Non-linear — tanh
 # ============================================================
 echo ""
-echo "=== Training AO 8-layer 1-head ==="
+echo "=== Training Full Transformer + tanh ==="
 python3 method/train.py \
     --n_dims 5 --n_positions 50 --d_model 128 \
     --n_layer 8 --n_head 1 \
-    --variant ao \
-    --theta_dist uniform --transformation addlin \
+    --variant standard \
+    --theta_dist uniform --transformation tanh \
     --constant_z -1 --resid_dropout 0.0 \
     --train_steps 50000 --batch_size 64 \
     --learning_rate 0.0001 --weight_decay 0.01 \
@@ -48,32 +48,32 @@ python3 method/train.py \
     --log_every 500 \
     --n_eval_samples 6400 \
     --output_dir /home/user/checkpoints \
-    --exp_name "ao_8l_1h" \
+    --exp_name "tanh_8l_1h" \
     --seed 42 --device cuda
 
-AO_CKPT="/home/user/checkpoints/ao_8l_1h/model_final.pt"
-if [ -f "$AO_CKPT" ]; then
-    echo "[$(date)] Evaluating AO model..."
+TANH_CKPT="/home/user/checkpoints/tanh_8l_1h/model_final.pt"
+if [ -f "$TANH_CKPT" ]; then
+    echo "[$(date)] Evaluating tanh model..."
     python3 eval/evaluate.py \
-        --checkpoint "$AO_CKPT" \
+        --checkpoint "$TANH_CKPT" \
         --n_eval_samples 6400 --batch_size 64 \
         --n_dims 5 --theta_dist uniform \
-        --transformation addlin --constant_z 14 \
-        --model_variant ao --model_name ao_8layer_1head \
-        --output_json /home/user/scoring/scores_ao.json
-    echo "[$(date)] AO evaluation complete!"
+        --transformation tanh --constant_z 14 \
+        --model_variant standard --model_name full_transformer_tanh \
+        --output_json /home/user/scoring/scores_tanh.json
+    echo "[$(date)] Tanh evaluation complete!"
 fi
 
 # ============================================================
-# Experiment 2: MLP-only baseline
+# Experiment 2: Non-linear — sigmoid
 # ============================================================
 echo ""
-echo "=== Training MLP-only 8-layer ==="
+echo "=== Training Full Transformer + sigmoid ==="
 python3 method/train.py \
     --n_dims 5 --n_positions 50 --d_model 128 \
     --n_layer 8 --n_head 1 \
-    --variant mlp \
-    --theta_dist uniform --transformation addlin \
+    --variant standard \
+    --theta_dist uniform --transformation sigmoid \
     --constant_z -1 --resid_dropout 0.0 \
     --train_steps 50000 --batch_size 64 \
     --learning_rate 0.0001 --weight_decay 0.01 \
@@ -82,57 +82,92 @@ python3 method/train.py \
     --log_every 500 \
     --n_eval_samples 6400 \
     --output_dir /home/user/checkpoints \
-    --exp_name "mlp_only_8l" \
+    --exp_name "sigmoid_8l_1h" \
     --seed 42 --device cuda
 
-MLP_CKPT="/home/user/checkpoints/mlp_only_8l/model_final.pt"
-if [ -f "$MLP_CKPT" ]; then
-    echo "[$(date)] Evaluating MLP model..."
+SIG_CKPT="/home/user/checkpoints/sigmoid_8l_1h/model_final.pt"
+if [ -f "$SIG_CKPT" ]; then
+    echo "[$(date)] Evaluating sigmoid model..."
     python3 eval/evaluate.py \
-        --checkpoint "$MLP_CKPT" \
+        --checkpoint "$SIG_CKPT" \
         --n_eval_samples 6400 --batch_size 64 \
         --n_dims 5 --theta_dist uniform \
-        --transformation addlin --constant_z 14 \
-        --model_variant mlp --model_type baseline \
-        --model_name mlp_only \
-        --output_json /home/user/scoring/scores_mlp.json
-    echo "[$(date)] MLP evaluation complete!"
+        --transformation sigmoid --constant_z 14 \
+        --model_variant standard --model_name full_transformer_sigmoid \
+        --output_json /home/user/scoring/scores_sigmoid.json
+    echo "[$(date)] Sigmoid evaluation complete!"
 fi
 
 # ============================================================
-# Merge all results into scores.json
+# Experiment 3: Non-linear — multiplicative
+# ============================================================
+echo ""
+echo "=== Training Full Transformer + multiplicative ==="
+python3 method/train.py \
+    --n_dims 5 --n_positions 50 --d_model 128 \
+    --n_layer 8 --n_head 1 \
+    --variant standard \
+    --theta_dist uniform --transformation mul \
+    --constant_z -1 --resid_dropout 0.0 \
+    --train_steps 50000 --batch_size 64 \
+    --learning_rate 0.0001 --weight_decay 0.01 \
+    --warmup_steps 500 \
+    --eval_every 10000 --save_every 10000 \
+    --log_every 500 \
+    --n_eval_samples 6400 \
+    --output_dir /home/user/checkpoints \
+    --exp_name "mul_8l_1h" \
+    --seed 42 --device cuda
+
+MUL_CKPT="/home/user/checkpoints/mul_8l_1h/model_final.pt"
+if [ -f "$MUL_CKPT" ]; then
+    echo "[$(date)] Evaluating multiplicative model..."
+    python3 eval/evaluate.py \
+        --checkpoint "$MUL_CKPT" \
+        --n_eval_samples 6400 --batch_size 64 \
+        --n_dims 5 --theta_dist uniform \
+        --transformation mul --constant_z 14 \
+        --model_variant standard --model_name full_transformer_multiplicative \
+        --output_json /home/user/scoring/scores_mul.json
+    echo "[$(date)] Multiplicative evaluation complete!"
+fi
+
+# ============================================================
+# Merge nonlinear results into scores.json
 # ============================================================
 echo ""
 echo "[$(date)] Merging results..."
 python3 -c "
-import json, os
-
-base = {
-    'counterfactual_regression_main': {
-        'gpt2_standard': {'mse': 0.0056776112923398615, 'log_mse': -5.1712246642140425}
-    }
-}
+import json
 
 files = {
-    'ao_8layer_1head': '/home/user/scoring/scores_ao.json',
-    'mlp_only': '/home/user/scoring/scores_mlp.json',
+    'full_transformer_tanh': '/home/user/scoring/scores_tanh.json',
+    'full_transformer_sigmoid': '/home/user/scoring/scores_sigmoid.json',
+    'full_transformer_multiplicative': '/home/user/scoring/scores_mul.json',
 }
 
+# Load current scores.json
+with open('/home/user/scoring/scores.json') as f:
+    scores = json.load(f)
+
+if 'nonlinear_extensions' not in scores:
+    scores['nonlinear_extensions'] = {}
+
 for name, path in files.items():
-    if os.path.exists(path):
+    try:
         data = json.load(open(path))
         for exp, methods in data.items():
-            if exp not in base:
-                base[exp] = {}
+            if exp not in scores:
+                scores[exp] = {}
             for method, metrics in methods.items():
-                base[exp][method] = metrics
+                scores[exp][method] = metrics
         print(f'  Added {name}')
-    else:
+    except FileNotFoundError:
         print(f'  Missing: {name}')
 
 with open('/home/user/scoring/scores.json', 'w') as f:
-    json.dump(base, f, indent=2)
+    json.dump(scores, f, indent=2)
 print('scores.json updated!')
 "
 
-echo "[$(date)] Ablation job complete!"
+echo "[$(date)] Nonlinear extensions job complete!"

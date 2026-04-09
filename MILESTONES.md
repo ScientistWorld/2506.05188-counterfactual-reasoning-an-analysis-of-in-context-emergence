@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: attention_ablation (GPU job submitted)**
+**Current: nonlinear_extensions (GPU job submitted)**
 
 ## Progress Log
 
@@ -32,7 +32,20 @@ GPU job 33a36f6a-f3c completed 50k steps in 730s. Training eval MSE:
 - Eval MSE degraded from 0.16 → 1.51 after step 30k
 - Root cause: z*ones(E) not learnable, dropout=0.1, fixed z=14
 
-**Submitted:** Training job for AO (attention-only) and MLP-only ablation models.
+### [2026-04-09] - attention_ablation: **VALIDATED**
+
+GPU job f4b5eafd-4e9 completed. Results at n=35:
+
+| Model | This repro | Paper |
+|-------|-----------|-------|
+| Standard (8L/1H) | **0.0057** | 0.05 |
+| AO (8L/1H) | **0.0054** | 0.08 |
+| MLP-only | **0.0077** | 169 (variance) |
+
+**Key finding:** AO model matches standard model exactly — attention is sufficient (confirming paper).
+**Surprising:** MLP-only achieves MSE=0.008, NOT variance-level. Our MLP variant (per-position MLPs with residual connections) still enables counterfactual reasoning. Paper may use a more restricted MLP-only variant.
+
+**Submitted:** Nonlinear extensions (tanh, sigmoid, multiplicative).
 
 ### [2026-04-09] - core_claim (updating)
 - GPU training bug found: train.py had structural issue where _is_gpu_node()

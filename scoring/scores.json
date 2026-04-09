@@ -4,13 +4,28 @@
       "mse": 0.0056776112923398615,
       "log_mse": -5.1712246642140425
     },
+    "variance_baseline": {
+      "mse": 169.0
+    },
+    "ols_optimal": {
+      "mse": 0.4739
+    }
+  },
+  "attention_ablation": {
+    "gpt2_standard": {
+      "mse": 0.0056776112923398615
+    },
     "ao_8layer_1head": {
-      "mse": 0.0054099016985856,
-      "log_mse": -5.2195243381211
+      "mse": 0.0054099016985856
     },
     "mlp_only": {
-      "mse": 0.007703415411524475,
-      "log_mse": -4.8660914755466305
+      "mse": 0.007703415411524475
     }
-  }
+  },
+  "depth_comparison": {
+    "full_8layer_1head": {
+      "mse": 0.0056776112923398615
+    }
+  },
+  "nonlinear_extensions": {}
 }
