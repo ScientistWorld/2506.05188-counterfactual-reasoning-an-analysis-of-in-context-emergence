@@ -8,6 +8,8 @@ set -e
 
 cd /home/user
 
+export PYTHONPATH=/home/user:$PYTHONPATH
+
 # Check for GPU
 if python3 -c "import torch; assert torch.cuda.is_available()" 2>/dev/null; then
     DEVICE="cuda"

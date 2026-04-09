@@ -15,6 +15,9 @@ cd /home/user
 echo "[$(date)] GPU training job starting..."
 echo "Python: $(python3 --version)"
 
+# Set PYTHONPATH so modules can be found
+export PYTHONPATH=/home/user:$PYTHONPATH
+
 # Verify torch is available
 if ! python3 -c "import torch; print(f'torch {torch.__version__}, CUDA: {torch.cuda.is_available()}')" 2>/dev/null; then
     echo "ERROR: torch not installed! Check overlay.img setup."
