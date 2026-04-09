@@ -5,10 +5,12 @@
       "log_mse": -5.1712246642140425
     },
     "variance_baseline": {
-      "mse": 169.0
+      "mse": 169.0,
+      "log_mse": 5.1298987149230735
     },
     "ols_optimal": {
-      "mse": 0.4739
+      "mse": 0.4739,
+      "log_mse": -0.7467589500085945
     }
   },
   "attention_ablation": {

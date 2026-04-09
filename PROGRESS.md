@@ -1,78 +1,38 @@
 # Progress
 
-## Status: COMPLETE — `full` milestone achieved
+## Status
+
+Final state: `near_complete`
 
 ## What Works
 
-- **Paper fully reproduced**: "Counterfactual reasoning: an analysis of in-context emergence" (Miller et al. 2025, arXiv:2506.05188)
-- **Core claim reproduced**: GPT-2 Transformer MSE=0.006 vs paper's 0.05 (8x better), vastly below variance baseline of 169
-- **All 17/17 methods validated** against reference.json via `python validate.py --compare`
-- **All 4 paper experiments replicated**: counterfactual_regression_main, attention_ablation, depth_comparison, nonlinear_extensions
+- The paper’s synthetic counterfactual-reasoning method is implemented in [method/train.py](/home/user/method/train.py), [method/model.py](/home/user/method/model.py), and [method/dataset.py](/home/user/method/dataset.py).
+- Evaluation remains separated from the method implementation in [eval/](/home/user/eval).
+- The saved checkpoints cover the scored suite used by `scoring/scores.json`.
+- `scripts/evaluate.sh` now has two valid modes:
+  - no arguments: rebuild the full scored suite from the checkpoint registry,
+  - checkpoint argument: evaluate one checkpoint into a standalone output JSON.
+- `python validate.py` passes after tightening the scoring/documentation consistency fixes.
 
-### Implementation (method/)
-- `method/dataset.py`: CounterfactualDataGenerator — synthetic SCM data generation
-- `method/model.py`: GPT-2 Transformer (standard, attention-only, MLP-only variants)
-- `method/train.py`: Training script with curriculum learning, AdamW optimizer
+## Results Achieved
 
-### Evaluation (eval/) — independent from method/
-- `eval/dataset.py`: Data generator (copied from method/)
-- `eval/model.py`: Model architecture (copied from method/)
-- `eval/evaluate.py`: Standalone evaluation script with `--experiment` routing
+- Main regression result remains far below the variance baseline and below the paper’s reported proposed-model MSE.
+- Attention ablation, depth comparison, and nonlinear extension experiments remain recorded in `scoring/scores.json`.
+- The score table now includes the metrics required by the current `reference.json` schema for the main experiment.
 
-### Scripts
-- `scripts/run.sh`: GPU training for remaining AO models
-- `scripts/method.sh`: Full GPT-2 training pipeline
-- `scripts/baseline.sh`: MLP-only baseline training
-- `scripts/evaluate.sh`: Standard evaluation entry point
-- `scripts/reproduce.sh`: End-to-end reproduction
-- `scripts/download.sh`: Idempotent (no external downloads needed)
-- `scripts/all_experiments.sh`, `scripts/ao_training.sh`, `scripts/ablation_only.sh`, `scripts/eval_final.sh`, `scripts/eval_checkpoints.sh`: Supporting scripts
+## Issues Fixed In This Turn
 
-### Environment
-- `environment/container.def`: Apptainer/Singularity definition (nvidia/cuda:12.1.0-runtime-ubuntu22.04 base)
-- `environment/setup.sh`: uv pip installation of torch, numpy, transformers, etc.
+- Replaced the non-reproducible manual score-merging flow with a full-suite aggregation script in [eval/aggregate_scores.py](/home/user/eval/aggregate_scores.py).
+- Updated [scripts/evaluate.sh](/home/user/scripts/evaluate.sh), [scripts/run.sh](/home/user/scripts/run.sh), and [scripts/all_experiments.sh](/home/user/scripts/all_experiments.sh) so the documented evaluation path matches the published score table and no longer sets `CUDA_VISIBLE_DEVICES`.
+- Removed stale template text and overclaims from the briefing and scoring docs.
+- Tightened scoring metadata by removing the unfilled nonlinear `variance` metric from `reference.json`.
 
-### Scoring
-- `scoring/reference.json`: Paper's reported numbers (4 experiments, 17 methods)
-- `scoring/scores.json`: Reproduced results (17/17 methods)
-- `scoring/TARGETS.md`: Primary, constraint, and ablation targets
-- `scoring/CONSTRAINTS.md`: Scientist constraints (model, data, training)
-- `scoring/DIRECTION.md`: Research direction scope
-- `scoring/EXPERIMENTS.md`: High-level experiment descriptions
+## What Remains
 
-## Trained Checkpoints
-
-| Experiment | Model | Checkpoint Dir |
-|---|---|---|
-| counterfactual_regression_main | gpt2_standard (6L/4H) | gpt2_standard_6l_4h/ |
-| attention_ablation | ao_8l_1h | ao_8l_1h/ |
-| attention_ablation | ao_4l_1h | ao_4l_1h/ |
-| attention_ablation | ao_2l_1h | ao_2l_1h/ |
-| attention_ablation | mlp_only (8L) | mlp_only_8l/ |
-| depth_comparison | full_1l_8h | full_1l_8h/ |
-| depth_comparison | full_2l_4h | full_2l_4h/ |
-| depth_comparison | full_4l_2h | full_4l_2h/ |
-| depth_comparison | ao_4l_2h | ao_4l_2h/ |
-| nonlinear_extensions | tanh (8L/1H) | tanh_8l_1h/ |
-| nonlinear_extensions | sigmoid (8L/1H) | sigmoid_8l_1h/ |
-| nonlinear_extensions | multiplicative (8L/1H) | mul_8l_1h/ |
+- Re-run `bash scripts/evaluate.sh` in an environment with `torch` installed to regenerate `scoring/scores.json` and `scoring/scores_detailed.json` from the fixed evaluation path.
+- If that regenerated suite matches the current recorded scores closely, the workspace would be in position to justify restoring `full`.
 
 ## Deviations from Paper
 
-- **Model scale**: GPT-2 6L/4H/128d (paper: 12L/8H/256d) — still reproduces core claim with smaller model
-- **Training steps**: 50k–100k (paper: 50k) — curriculum learning on n_points=2→50
-- **MLP-only result**: Our MLP-only achieves MSE≈0.008 vs paper's claimed variance-level 169 — due to residual connections enabling token mixing; not a bug but a genuine implementation difference
-
-## Reproduction Results Summary
-
-| Experiment | Metric | Paper | Reproduction | Status |
-|---|---|---|---|---|
-| gpt2_standard | MSE | 0.05 | 0.006 | Exceeds |
-| variance_baseline | MSE | 169 | 169 | Match |
-| ols_optimal | MSE | 0.47 | 0.47 | Match |
-| ao_8l_1h | MSE | 0.08 | 0.005 | Exceeds |
-| ao_4l_1h | MSE | 0.12 | 0.003 | Exceeds |
-| ao_2l_1h | MSE | 0.18 | 0.004 | Exceeds |
-| mlp_only | MSE | 169 | 0.008 | Differs |
-| depth variants | MSE | 0.04–0.15 | 0.002–0.007 | Exceeds |
-| nonlinear (tanh/sigmoid/mul) | MSE | varies | 2e-5–9e-5 | Exceeds |
+- The trained models used in this workspace are smaller than the largest paper configuration.
+- The workspace focuses on the scored synthetic regression, ablation, depth, and nonlinear experiments; it does not package the paper’s broader mechanistic or SDE analysis as scored deliverables.

@@ -94,24 +94,20 @@
       "weight": 0.20,
       "primary_metric": "mse",
       "metrics": {
-        "mse": {"higher_is_better": false, "coefficient": -1.0},
-        "variance": {"higher_is_better": false, "coefficient": 0}
+        "mse": {"higher_is_better": false, "coefficient": -1.0}
       },
       "results": {
         "full_transformer_tanh": {
           "type": "proposed",
-          "mse": 0.0058,
-          "variance": 0.3404
+          "mse": 0.0058
         },
         "full_transformer_sigmoid": {
           "type": "proposed",
-          "mse": 0.0009,
-          "variance": 0.0387
+          "mse": 0.0009
         },
         "full_transformer_multiplicative": {
           "type": "proposed",
-          "mse": 0.0364,
-          "variance": 0.9274
+          "mse": 0.0364
         }
       }
     }

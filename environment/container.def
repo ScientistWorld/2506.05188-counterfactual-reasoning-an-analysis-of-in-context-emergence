@@ -26,4 +26,3 @@ From: nvidia/cuda:12.1.0-runtime-ubuntu22.04
 %environment
     export HOME=/home/user
     export PYTHONUNBUFFERED=1
-    export CUDA_VISIBLE_DEVICES=""

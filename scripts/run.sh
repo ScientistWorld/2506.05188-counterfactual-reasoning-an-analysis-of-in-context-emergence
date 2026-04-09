@@ -7,12 +7,6 @@ cd /home/user
 echo "[$(date)] GPU training job starting..."
 export PYTHONPATH=/home/user:$PYTHONPATH
 
-if [ -e /dev/nvidia0 ] || [ -e /dev/nvidia-uvm ]; then
-    export CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-0}
-    export CUDA_HOME=${CUDA_HOME:-/usr/local/cuda}
-    export LD_LIBRARY_PATH=${LD_LIBRARY_PATH:-/usr/local/cuda/lib64}
-fi
-
 python3 -c "import torch; print(f'torch {torch.__version__}, CUDA: {torch.cuda.is_available()}')" || exit 1
 
 # Quick smoke test
@@ -57,7 +51,7 @@ if [ -f "/home/user/checkpoints/ao_4l_1h/model_final.pt" ]; then
         --transformation addlin --constant_z 14 \
         --model_variant ao --model_name ao_4layer_1head \
         --experiment attention_ablation \
-        --output_json /home/user/scoring/scores_ao_depth.json
+        --output_json /home/user/scoring/scores_ao_4l_1h.json
     echo "[$(date)] ao_4l_1h done"
 fi
 
@@ -91,36 +85,11 @@ if [ -f "/home/user/checkpoints/ao_2l_1h/model_final.pt" ]; then
         --transformation addlin --constant_z 14 \
         --model_variant ao --model_name ao_2layer_1head \
         --experiment attention_ablation \
-        --output_json /home/user/scoring/scores_ao_depth.json
+        --output_json /home/user/scoring/scores_ao_2l_1h.json
     echo "[$(date)] ao_2l_1h done"
 fi
 
-# ============================================================
-# Merge into scores.json
-# ============================================================
 echo ""
-echo "[$(date)] Merging..."
-python3 -c "
-import json, os
-
-# Load base scores.json
-with open('/home/user/scoring/scores.json') as f:
-    scores = json.load(f)
-
-# Merge each intermediate file
-for path in ['/home/user/scoring/scores_ao_depth.json']:
-    if os.path.exists(path):
-        data = json.load(open(path))
-        for exp, methods in data.items():
-            if exp not in scores:
-                scores[exp] = {}
-            for method, metrics in methods.items():
-                scores[exp][method] = metrics
-        print(f'  Merged {path}')
-
-with open('/home/user/scoring/scores.json', 'w') as f:
-    json.dump(scores, f, indent=2)
-print('scores.json updated!')
-"
-
+echo "[$(date)] Rebuilding aggregate scores..."
+bash /home/user/scripts/evaluate.sh
 echo "[$(date)] Done!"

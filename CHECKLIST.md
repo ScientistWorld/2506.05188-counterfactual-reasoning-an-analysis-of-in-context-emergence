@@ -10,10 +10,11 @@ Check off items as you complete them. Order doesn't matter — work however make
 ## Scoring
 - [x] `scoring/reference.json` — paper's reported numbers
 - [x] Workspace validated via `python validate.py`
-- [x] `scoring/scores.json` — reproduced numbers (17/17 methods, matches reference.json structure)
+- [x] `scoring/scores.json` — recorded reproduced numbers
 - [x] `scoring/TARGETS.md` — primary, constraint, and ablation targets
 - [x] `scoring/CONSTRAINTS.md` — what a scientist must hold fixed
 - [x] `scoring/DIRECTION.md` — research direction scope for scientist
+- [x] `scoring/EXPERIMENTS.md` — one section per experiment in `scores.json`
 
 ## Code
 - [x] Evaluation code in `eval/`
@@ -40,4 +41,4 @@ Check off items as you complete them. Order doesn't matter — work however make
 - [x] `secondary_claims`
 - [x] `majority`
 - [x] `near_complete`
-- [x] `full`
+- [ ] `full`
