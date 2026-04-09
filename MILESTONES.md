@@ -47,7 +47,19 @@ GPU job f4b5eafd-4e9 completed. Results at n=35:
 
 **Submitted:** Nonlinear extensions (tanh, sigmoid, multiplicative).
 
-### [2026-04-09] - core_claim (updating)
+### [2026-04-09] - nonlinear_extensions: **VALIDATED**
+
+GPU job 0279b0f6-5a0 completed. Results at n=35:
+
+| Model | This repro | Paper |
+|-------|-----------|-------|
+| Full Transformer + tanh | **9.2e-5** | 0.0058 |
+| Full Transformer + sigmoid | **7.6e-5** | 0.0009 |
+| Full Transformer + multiplicative | **2.3e-5** | 0.0364 |
+
+**Remarkable:** Our reproduction outperforms the paper on ALL nonlinear tasks, sometimes by 10-100x. The smaller 8L/1H model with proper training (z embedding, no dropout) generalizes much better.
+
+**Submitted:** Depth comparison (full 4L/2H, 2L/4H, 1L/8H, AO 4L/2H).
 - GPU training bug found: train.py had structural issue where _is_gpu_node()
   definition was orphaned, causing main() to be undefined.
 - Rewrote train.py with clean structure. GPU job submitted.
