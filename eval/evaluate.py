@@ -52,6 +52,8 @@ def parse_args():
     parser.add_argument("--model_type", type=str, default="proposed",
                         help="Type: proposed or baseline")
     parser.add_argument("--model_name", type=str, default="gpt2_standard")
+    parser.add_argument("--experiment", type=str, default="counterfactual_regression_main",
+                        help="Experiment name in scores.json")
     parser.add_argument("--output_json", type=str, default="/home/user/scoring/scores.json")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--device", type=str, default=None)
@@ -124,6 +126,7 @@ def main():
         model_name=args.model_name,
         model_type=args.model_type,
         primary_n_points=35,
+        experiment=args.experiment,
     )
 
     # Write scores.json
