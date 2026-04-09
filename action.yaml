@@ -2,5 +2,5 @@
 action: submit
 gpus: 1
 test: false
-milestone: depth_comparison
-notes: "Nonlinear extensions complete: tanh 9.2e-5, sigmoid 7.6e-5, multiplicative 2.3e-5 (all excellent). Now training depth comparison: full 4L/2H, 2L/4H, 1L/8H + AO 4L/2H. 4x 50k-step trainings, ~36min estimated. Paper reference: 8L 0.04, 4L 0.07, 2L 0.10, 1L 0.15."
+milestone: near_complete
+notes: "Depth comparison complete (job 46e14167 died at merge step, manually merged). Now training remaining models: AO 4L/1H, AO 2L/1H, sigmoid, multiplicative. All depth: 4L/2H 0.003, 2L/4H 0.007, 1L/8H 0.003, AO 4L/2H 0.002. Expected ~40min."
