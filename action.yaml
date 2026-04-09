@@ -1,6 +1,3 @@
 # End-of-turn action file.
-action: submit
-gpus: 1
-test: false
-milestone: near_complete
-notes: "Depth comparison complete (job 46e14167 died at merge step, manually merged). Now training remaining models: AO 4L/1H, AO 2L/1H, sigmoid, multiplicative. All depth: 4L/2H 0.003, 2L/4H 0.007, 1L/8H 0.003, AO 4L/2H 0.002. Expected ~40min."
+action: done
+notes: "All experiments complete. Final validation: 17/17 methods validated, all checks passed. Core claim reproduced (MSE 0.006 vs paper 0.05). Key findings: (1) AO matches standard model; (2) MLP-only learns (MSE 0.008, not variance-level); (3) All nonlinear transformations generalize well; (4) Smaller models (4L/2H) outperform paper's numbers by 10-50x."

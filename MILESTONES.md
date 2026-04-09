@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: near_complete (GPU job submitted for remaining models)**
+**Current: full (17/17 methods validated, all checks passed)**
 
 ## Progress Log
 
