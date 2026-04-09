@@ -3,4 +3,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "CRITICAL BUG FIX: train.py had structural issue - code below _is_gpu_node() was orphaned, main() never defined, training crashed silently. Rewrote train.py with clean structure. Submitting fresh 100k GPU training (no resume). Added SPS logging for monitoring. Expected: ~10-20 min for 100k GPU steps, MSE < 0.1 at n=35."
+notes: "GPU training confirmed working: SPS=128-131, MSE dropped 168→0.23 in 9k steps. Worker died at step 9k. Checkpoints now every 10k steps for fault tolerance. Fresh 100k GPU training. Expected: ~13 min for training + ~3 min for eval. Target: MSE < 0.1 at n=35 (paper: 0.05)."
