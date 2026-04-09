@@ -3,4 +3,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Implemented paper-matched architecture: (1) added nn.Embedding for z token (was z*ones), (2) resid_dropout=0.0 (was 0.1), (3) constant_z=-1 random z (was fixed 14). Training 8-layer/1-head/d_model=128 model. 50k steps. Expect significant improvement over old model's 0.16-0.18 best MSE."
+notes: "Training SUCCESS: 8L/1H/d_model=128 with z embedding + resid_dropout=0.0 trained to 50k steps with no overfitting. Eval MSE: 173→0.0065 (monotonic improvement). Step 10k MSE=0.052, step 20k MSE=0.026, step 30k MSE=0.012, step 40k MSE=0.0096, step 50k MSE=0.0065. z embedding fix eliminated all overfitting. Running standalone evaluation on model_final.pt to get official score."
