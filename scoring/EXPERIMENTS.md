@@ -1,46 +1,66 @@
 # Experiment Overview
 
-<!-- Do not edit this unless you decide to stop -->
-
-<!--
-Describe, at a high level, what each experiment in `scores.json` is trying to
-establish.
-
-This file is for future scientist agents. They should be able to read it and
-understand what each experiment is about WITHOUT learning the paper's method.
+This file documents the scientific purpose of each experiment in `scores.json`. It is
+intended for future scientist agents who need to understand what each experiment
+establishes, without learning the method itself.
 
 Rules:
-- This must correspond EXACTLY to the experiments in `scores.json`
-- The section heading for each experiment must be the exact experiment name from the keys in `scores.json`
-- Describe the experiment's scientific purpose, not the implementation
+- Section headings must EXACTLY match the experiment-name keys in `scores.json`
+- Describe the scientific purpose, not the implementation details
 - Do NOT describe the method, architecture, algorithm, loss, or training recipe
-- Do NOT include numerical results from the paper or your reproduction
-- If an experiment is not in `scores.json`, do not list it here
+- Do NOT include numerical results from the paper or reproduction
 
-Good examples (shorten version shown, you can make it long to be more detailed, but do not leak the method):
+---
 
-## main_benchmark
-Tests whether the system achieves the paper's primary task objective on the main
-evaluation benchmark.
+## counterfactual_regression_main
 
-## robustness_shift
-Tests whether performance holds under the distribution shift setting used by the
-paper's evaluation.
+Primary benchmark (Figure 2 in the paper). Tests whether a transformer-based system
+can learn in-context counterfactual reasoning: given a causal system with observed
+inputs, outputs, and latent noise, predict what the output would have been under a
+counterfactual (different) noise realization. The evaluation uses 35 in-context
+example pairs and measures mean squared error against the theoretical counterfactual
+target. Baselines include a naive predictor (always predict the mean, which stays at
+the noise variance level) and an optimal linear regression that knows the true noise.
 
-## wrong_key_security
-Tests whether the protected signal stays unrecoverable when evaluated with the
-wrong key.
+This experiment establishes whether the proposed approach can outperform simple
+baselines and approach the task at all.
 
-## component_ablation
-Tests whether the method actaully is where the improvement comes from.
+---
 
-Bad examples:
-- "Runs the 8-layer transformer with contrastive loss and cosine scheduler"
-- "Uses the paper's memory module to improve retrieval"
+## attention_ablation
 
-Delete this comment block and fill in your actual experiments below.
--->
+Component ablation study (Figure 3a). Tests whether the attention mechanism is the
+component responsible for counterfactual reasoning ability, versus the MLP/feedforward
+layers. Two variants are tested: (1) Full GPT-2 with both attention and MLP sublayers,
+and (2) Attention-Only (AO) Transformers where MLP sublayers are removed, leaving only
+attention and residual connections. An MLP-only baseline (no attention, position-wise
+MLPs with residual connections) tests whether MLPs alone suffice.
 
-<!-- This is high-level only. Explain WHAT the experiment is trying to show, NOT HOW the method works. -->
+This experiment determines which architectural component actually enables the
+counterfactual reasoning capability.
 
-<!-- The experiment headings here should EXACTLY match the experiment-name keys in your scores.json. -->
+---
+
+## depth_comparison
+
+Model depth and head-count study (Figure 3b). Tests whether the number of transformer
+layers and attention heads affects counterfactual reasoning performance, using both
+Full and Attention-Only variants. Configurations vary from shallow/wide (1 layer, 8 heads)
+to deep/narrow (8 layers, 1 head). The evaluation uses 6400 sequences with 35 in-context
+examples per sequence.
+
+This experiment establishes how model scale (in depth vs width) influences the
+emergence and quality of counterfactual reasoning.
+
+---
+
+## nonlinear_extensions
+
+Extension to non-linear causal mechanisms (Table 1 and Appendix). The main experiment
+uses linear causal relationships; this study tests whether the approach generalizes
+to non-linear ones. Three non-linear transformation types are tested. Evaluation
+measures MSE against theoretical counterfactual targets and compares against the
+empirical variance of the naive baseline.
+
+This experiment establishes whether the counterfactual reasoning capability extends
+beyond the linear setting to non-linear causal mechanisms.

@@ -1,8 +1,0 @@
-{
-  "counterfactual_regression_main": {
-    "mse_35_examples": 156.05001678466797,
-    "log_mse_35_examples": 5.050176576276975,
-    "mse_50_examples": 142.65765991210938,
-    "log_mse_50_examples": 4.960447773464336
-  }
-}

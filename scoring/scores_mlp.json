@@ -1,8 +1,0 @@
-{
-  "counterfactual_regression_main": {
-    "mlp_only": {
-      "mse": 0.007703415411524475,
-      "log_mse": -4.8660914755466305
-    }
-  }
-}

@@ -1,8 +1,0 @@
-{
-  "counterfactual_regression_main": {
-    "ao_2layer_1head": {
-      "mse": 0.0038301849737763403,
-      "log_mse": -5.564842154822244
-    }
-  }
-}

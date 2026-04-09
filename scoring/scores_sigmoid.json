@@ -1,8 +1,0 @@
-{
-  "counterfactual_regression_main": {
-    "full_transformer_sigmoid": {
-      "mse": 7.612412024172954e-05,
-      "log_mse": -9.483144075116664
-    }
-  }
-}
