@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "Verification found the gym is still missing valid scores. Submit the corrected repair run to produce fresh main-task and MLP-ablation checkpoints, then regenerate scores.json."
+notes: "Retry with a new environment base image after repeated OCI registry fetch failures. Switched from nvidia/cuda to python:3.10-slim-bookworm and made setup.sh robust to uv/pip."

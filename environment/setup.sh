@@ -8,13 +8,25 @@
 set -e
 
 # Check if packages already exist in overlay
-if [ -d "/usr/local/lib/python3.12/dist-packages/torch" ]; then
-    echo "Packages already installed in overlay (torch found at /usr/local/lib/python3.12/dist-packages/torch)"
+if python3 - <<'PY'
+import importlib.util
+import sys
+mods = ["torch", "numpy", "scipy", "transformers", "pandas", "funcy", "tqdm"]
+missing = [m for m in mods if importlib.util.find_spec(m) is None]
+sys.exit(1 if missing else 0)
+PY
+then
+    echo "Required Python packages already installed in overlay."
     exit 0
 fi
 
 # Install packages directly via uv pip (fast, reliable)
 echo "Installing Python packages via uv pip..."
-uv pip install --system torch==2.5.1 --index-url https://download.pytorch.org/whl/cu121
-uv pip install --system numpy scipy transformers pandas funcy tqdm
+if command -v uv >/dev/null 2>&1; then
+    uv pip install --system torch==2.5.1 --index-url https://download.pytorch.org/whl/cu121
+    uv pip install --system numpy scipy transformers pandas funcy tqdm
+else
+    python3 -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cu121
+    python3 -m pip install numpy scipy transformers pandas funcy tqdm
+fi
 echo "Packages installed successfully."
