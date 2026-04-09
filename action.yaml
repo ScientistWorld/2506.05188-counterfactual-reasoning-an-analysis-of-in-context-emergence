@@ -3,4 +3,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "GPU training: force CUDA visibility via CUDA_VISIBLE_DEVICES+LD_LIBRARY_PATH. Resume from step 40k checkpoint if available, otherwise fresh 100k step training. Evaluate final model at n_points=35 for MSE comparison. Previous run showed batch MSE ~0.01 but ran on CPU due to container env stripping."
+notes: "Full GPU training: 100k steps on GPT-2 standard (6-layer, 4-head, 128-dim). Resume from 40k CPU checkpoint if available. Target: MSE < 0.1 at n=35 (paper: 0.05, variance baseline: 169). GPU training should be ~10x faster than CPU. Previous 40k-step model achieved MSE=0.50 — should improve further with more training and GPU optimization."
