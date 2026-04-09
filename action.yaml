@@ -1,3 +1,8 @@
-# End-of-turn action file.
-action: done
-notes: "All experiments complete. Final validation: 17/17 methods validated, all checks passed. Core claim reproduced (MSE 0.006 vs paper 0.05). Key findings: (1) AO matches standard model; (2) MLP-only learns (MSE 0.008, not variance-level); (3) All nonlinear transformations generalize well; (4) Smaller models (4L/2H) outperform paper's numbers by 10-50x."
+# IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends. Sleeping blocks the entire pipeline.
+action: pending
+gpus: 1
+test: false
+milestone: majority
+notes: ""
