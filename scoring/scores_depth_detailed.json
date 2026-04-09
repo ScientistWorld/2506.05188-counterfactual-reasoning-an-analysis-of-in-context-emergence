@@ -1,0 +1,123 @@
+{
+  "config": {
+    "n_dims": 5,
+    "theta_dist": "uniform",
+    "transformation": "addlin",
+    "constant_z": 14
+  },
+  "model_config": {
+    "n_dims": 5,
+    "n_positions": 50,
+    "d_model": 128,
+    "n_layer": 4,
+    "n_head": 2,
+    "resid_dropout": 0.0,
+    "variant": "ao",
+    "theta_dist": "uniform",
+    "transformation": "addlin",
+    "constant_z": -1,
+    "train_steps": 50000,
+    "batch_size": 64,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.01,
+    "warmup_steps": 500,
+    "resume_from": null,
+    "eval_every": 10000,
+    "save_every": 10000,
+    "log_every": 500,
+    "output_dir": "/home/user/checkpoints",
+    "exp_name": "ao_4l_2h",
+    "seed": 42,
+    "device": "cuda",
+    "n_eval_samples": 6400
+  },
+  "args": {
+    "checkpoint": "/home/user/checkpoints/ao_4l_2h/model_final.pt",
+    "n_eval_samples": 6400,
+    "batch_size": 64,
+    "n_dims": 5,
+    "theta_dist": "uniform",
+    "transformation": "addlin",
+    "constant_z": 14,
+    "model_variant": "ao",
+    "model_type": "proposed",
+    "model_name": "ao_4layer_2head",
+    "output_json": "/home/user/scoring/scores_depth.json",
+    "seed": 42,
+    "device": null
+  },
+  "results": {
+    "n_points_5": {
+      "mse": 0.003513305385131389,
+      "mse_std": 0.013305308698954353,
+      "log_mse": -5.6511979510016355,
+      "ratio_to_variance": 2.078878926113248e-05,
+      "theoretical_variance": 169.0
+    },
+    "n_points_10": {
+      "mse": 0.001837339383782819,
+      "mse_std": 0.0006027945070124291,
+      "log_mse": -6.299436686457471,
+      "ratio_to_variance": 1.0871830673271118e-05,
+      "theoretical_variance": 169.0
+    },
+    "n_points_15": {
+      "mse": 0.0018579832115210592,
+      "mse_std": 0.00030913662611227466,
+      "log_mse": -6.288263620589354,
+      "ratio_to_variance": 1.099398350012461e-05,
+      "theoretical_variance": 169.0
+    },
+    "n_points_20": {
+      "mse": 0.0022637770674191417,
+      "mse_std": 0.002430424521425938,
+      "log_mse": -6.09072054777002,
+      "ratio_to_variance": 1.3395130576444625e-05,
+      "theoretical_variance": 169.0
+    },
+    "n_points_25": {
+      "mse": 0.004537273147143424,
+      "mse_std": 0.02522948647569178,
+      "log_mse": -5.3954290537212035,
+      "ratio_to_variance": 2.6847770101440376e-05,
+      "theoretical_variance": 169.0
+    },
+    "n_points_30": {
+      "mse": 0.001972913935314864,
+      "mse_std": 0.0008642835389856169,
+      "log_mse": -6.228243623435807,
+      "ratio_to_variance": 1.1674046954525822e-05,
+      "theoretical_variance": 169.0
+    },
+    "n_points_35": {
+      "mse": 0.0021778027107939124,
+      "mse_std": 0.00039616125670872087,
+      "log_mse": -6.129438795395642,
+      "ratio_to_variance": 1.2886406572745043e-05,
+      "theoretical_variance": 169.0
+    },
+    "n_points_40": {
+      "mse": 0.002409453260479495,
+      "mse_std": 0.005215668163954402,
+      "log_mse": -6.0283553785852355,
+      "ratio_to_variance": 1.4257119884494053e-05,
+      "theoretical_variance": 169.0
+    },
+    "n_points_45": {
+      "mse": 0.0025316843064501883,
+      "mse_std": 0.0033920777710857403,
+      "log_mse": -5.978870424470962,
+      "ratio_to_variance": 1.4980380511539575e-05,
+      "theoretical_variance": 169.0
+    },
+    "n_points_50": {
+      "mse": 0.002445364302257076,
+      "mse_std": 0.0011482363290435344,
+      "log_mse": -6.013561127382681,
+      "ratio_to_variance": 1.446961125595903e-05,
+      "theoretical_variance": 169.0
+    }
+  },
+  "theoretical_variance": 169.0,
+  "timestamp": "2026-04-09 09:04:26.834535"
+}
