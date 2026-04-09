@@ -3,4 +3,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "GPU training: GPT-2 standard (6-layer, 4-head, d_model=128) on counterfactual regression. 100k steps, batch 64, lr 0.0001, AdamW. Curriculum learning n_points 2 to 50. constant_z=14. Eval every 5k steps, save every 10k. Smoke test + eval at end. Target: MSE ~0.05 at 35 examples (vs Var=169). Previous 50k job had no checkpoints - verifying overlay.img has torch."
+notes: "Fixed ModuleNotFoundError: No module named 'method' - added sys.path.insert(0, '/home/user') to train.py and eval/evaluate.py. Also added PYTHONPATH to run.sh, method.sh, baseline.sh. Now retrying 100k step GPU training. Smoke test passed in container before the crash. Target: MSE ~0.05 at 35 examples."
