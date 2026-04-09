@@ -212,16 +212,14 @@ def build_scores_json(
     """
     Convert evaluation results to the scores.json format matching reference.json.
     Output format: {"experiment_name": {"metric_name": value, ...}}
+    Metric names must match those defined in scoring/reference.json.
     """
-    # Find results at primary n_points
-    r35 = eval_results.get("n_points_35", {})
-    r50 = eval_results.get("n_points_50", {})
+    # Find results at primary n_points (35)
+    r35 = eval_results.get(f"n_points_{primary_n_points}", {})
 
     return {
         "counterfactual_regression_main": {
-            "mse_35_examples": r35.get("mse"),
-            "log_mse_35_examples": r35.get("log_mse"),
-            "mse_50_examples": r50.get("mse"),
-            "log_mse_50_examples": r50.get("log_mse"),
+            "mse": r35.get("mse"),
+            "log_mse": r35.get("log_mse"),
         },
     }

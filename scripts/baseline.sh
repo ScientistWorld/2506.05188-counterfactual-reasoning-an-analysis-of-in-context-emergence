@@ -15,15 +15,6 @@ set -e
 
 cd /home/user
 
-# Extract Python packages from tarball if not already extracted
-if [ ! -d "/home/user/packages/torch" ]; then
-    mkdir -p /home/user/packages
-    tar -xf /home/user/packages/pylocal.tar -C /home/user/packages/
-fi
-
-# Add Python packages to PYTHONPATH
-export PYTHONPATH=/home/user/packages:/home/user:$PYTHONPATH
-
 # Check for GPU
 if python3 -c "import torch; assert torch.cuda.is_available()" 2>/dev/null; then
     DEVICE="cuda"

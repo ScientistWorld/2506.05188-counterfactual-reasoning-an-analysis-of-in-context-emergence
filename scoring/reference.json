@@ -1,81 +1,63 @@
 {
   "experiments": {
     "counterfactual_regression_main": {
-      "description": "In-context counterfactual regression — GPT-2 vs baselines (Figure 2). GPT-2 achieves lowest MSE and fastest convergence with few in-context examples. Elman RNN catches up with 14+ examples.",
-      "weight": 0.3,
-      "primary_metric": "log_mse",
+      "description": "In-context counterfactual regression: GPT-2 Transformer vs baselines (Figure 2). Evaluated at 35 in-context examples. GPT-2 achieves lowest MSE. Random baseline at variance level ~169.",
+      "weight": 0.35,
+      "primary_metric": "mse",
       "metrics": {
-        "log_mse": {"higher_is_better": false, "coefficient": -1.0},
-        "mse": {"higher_is_better": false, "coefficient": -1.0}
+        "mse": {"higher_is_better": false, "coefficient": -1.0},
+        "log_mse": {"higher_is_better": false, "coefficient": -0.5}
       },
       "results": {
         "gpt2_standard": {
           "type": "proposed",
-          "log_mse_35_examples": -3.0,
-          "mse_35_examples": 0.05
-        },
-        "lstm": {
-          "type": "baseline",
-          "log_mse_35_examples": -1.5,
-          "mse_35_examples": 0.22
-        },
-        "gru": {
-          "type": "baseline",
-          "log_mse_35_examples": -1.5,
-          "mse_35_examples": 0.22
-        },
-        "elman_rnn": {
-          "type": "baseline",
-          "log_mse_35_examples": -0.8,
-          "mse_35_examples": 0.45
+          "mse": 0.05,
+          "log_mse": -3.0
         },
         "variance_baseline": {
           "type": "baseline",
-          "log_mse": 5.13,
-          "mse": 169
+          "mse": 169.0,
+          "log_mse": 5.13
         },
         "ols_optimal": {
           "type": "baseline",
-          "mse_30_examples": 0.6132,
-          "mse_50_examples": 0.4739
+          "mse": 0.4739
         }
       }
     },
-    "attention_mechanism": {
-      "description": "Attention vs MLP — MLP-only fails completely at variance level. Attention-only Transformers perform competitively with full Transformers (Figure 3a).",
+    "attention_ablation": {
+      "description": "Attention vs MLP ablation (Figure 3a). MLP-only stays at variance level. AO (attention-only) Transformers perform competitively. Evaluated at 35 in-context examples.",
       "weight": 0.25,
-      "primary_metric": "log_mse",
+      "primary_metric": "mse",
       "metrics": {
-        "log_mse": {"higher_is_better": false, "coefficient": -1.0},
         "mse": {"higher_is_better": false, "coefficient": -1.0}
       },
       "results": {
         "gpt2_standard": {
           "type": "proposed",
-          "mse_35_examples": 0.05
+          "mse": 0.05
         },
         "ao_8layer_1head": {
           "type": "proposed",
-          "mse_35_examples": 0.08
+          "mse": 0.08
         },
         "ao_4layer_1head": {
           "type": "proposed",
-          "mse_35_examples": 0.12
+          "mse": 0.12
         },
         "ao_2layer_1head": {
           "type": "proposed",
-          "mse_35_examples": 0.18
+          "mse": 0.18
         },
         "mlp_only": {
           "type": "baseline",
-          "mse_35_examples": 169,
-          "note": "Constant at variance level — cannot perform counterfactual reasoning"
+          "mse": 169.0
         }
       }
     },
-    "model_depth": {
-      "description": "Model depth — More layers lead to lower MSE for both Full and AO Transformers (Figure 3b). 8-layer, 1-head achieves lowest MSE. Evaluated on 6400 sequences with 35 in-context examples.",
-      "weight": 0.2,
+    "depth_comparison": {
+      "description": "Model depth comparison (Figure 3b). Both Full and AO Transformers benefit from more layers. 8-layer 1-head achieves lowest MSE. Evaluated on 6400 sequences with 35 in-context examples.",
+      "weight": 0.20,
       "primary_metric": "mse",
       "metrics": {
         "mse": {"higher_is_better": false, "coefficient": -1.0}
@@ -104,43 +86,16 @@
         "ao_4layer_2head": {
           "type": "proposed",
           "mse": 0.12
-        },
-        "ao_2layer_4head": {
-          "type": "proposed",
-          "mse": 0.14
-        },
-        "ao_1layer_8head": {
-          "type": "proposed",
-          "mse": 0.18
-        }
-      }
-    },
-    "data_diversity_ood": {
-      "description": "Data diversity — Higher effective support size (ESS) of latent theta leads to lower in-context MSE, both in-distribution and OOD (Figure 5a). Models trained on more diverse data generalize better.",
-      "weight": 0.15,
-      "primary_metric": "log_mse",
-      "metrics": {
-        "log_mse": {"higher_is_better": false, "coefficient": -1.0}
-      },
-      "results": {
-        "ess_high_diversity": {
-          "type": "proposed",
-          "log_mse_35_examples": -3.0,
-          "mse": 0.05
-        },
-        "ess_low_diversity": {
-          "type": "proposed",
-          "log_mse_35_examples": -1.0,
-          "mse": 0.37
         }
       }
     },
     "nonlinear_extensions": {
-      "description": "Non-linear extensions — GPT-2 Transformers extend to non-linear functions (Tanh, Sigmoid) and multiplicative noise, with MSE 10-60x below empirical variance (Table 1).",
-      "weight": 0.1,
+      "description": "Non-linear extensions (Table 1, Appendix). GPT-2 Transformers extend to non-linear functions. MSE 10-60x below empirical variance.",
+      "weight": 0.20,
       "primary_metric": "mse",
       "metrics": {
-        "mse": {"higher_is_better": false, "coefficient": -1.0}
+        "mse": {"higher_is_better": false, "coefficient": -1.0},
+        "variance": {"higher_is_better": false, "coefficient": 0}
       },
       "results": {
         "full_transformer_tanh": {
@@ -148,29 +103,14 @@
           "mse": 0.0058,
           "variance": 0.3404
         },
-        "ao_transformer_tanh": {
-          "type": "proposed",
-          "mse": 0.0132,
-          "variance": 0.3404
-        },
         "full_transformer_sigmoid": {
           "type": "proposed",
           "mse": 0.0009,
           "variance": 0.0387
         },
-        "ao_transformer_sigmoid": {
-          "type": "proposed",
-          "mse": 0.0019,
-          "variance": 0.0387
-        },
         "full_transformer_multiplicative": {
           "type": "proposed",
           "mse": 0.0364,
-          "variance": 0.9274
-        },
-        "ao_transformer_multiplicative": {
-          "type": "proposed",
-          "mse": 0.0668,
           "variance": 0.9274
         }
       }

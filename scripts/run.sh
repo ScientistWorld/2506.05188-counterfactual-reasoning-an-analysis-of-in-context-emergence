@@ -1,24 +1,52 @@
 #!/bin/bash
-# Job script for In-Context Counterfactual Reasoning training
+# GPU training job for In-Context Counterfactual Reasoning
 #
 # Runs inside the compute container with:
 #   - Your workspace mounted at /home/user
 #   - GPU(s) available
 #   - No internet access
 #
-# All data, code, and dependencies must already be in the workspace
-# before submitting.
+# All data, code, and dependencies must already be in the workspace.
 
 set -e
 
 cd /home/user
 
-# Python packages are installed in the container overlay via setup.sh.
-# The overlay has torch, numpy, scipy, transformers, pandas, funcy, tqdm.
+echo "[$(date)] GPU training job starting..."
+echo "Python: $(python3 --version)"
 
-echo "[$(date)] Python packages ready. Running training..."
+# Verify torch is available
+if ! python3 -c "import torch; print(f'torch {torch.__version__}, CUDA: {torch.cuda.is_available()}')" 2>/dev/null; then
+    echo "ERROR: torch not installed! Check overlay.img setup."
+    exit 1
+fi
 
-# Full training: GPT-2 standard on counterfactual regression
+# Verify other deps
+python3 -c "import numpy, scipy; print('numpy/scipy OK')" 2>/dev/null || echo "WARNING: numpy/scipy not found"
+
+# Quick smoke test: build model and run forward pass
+python3 -c "
+import sys
+sys.path.insert(0, '/home/user')
+from method.model import build_model
+from method.dataset import CounterfactualDataGenerator
+import torch
+
+model = build_model(n_dims=5, n_positions=50, n_vars=2, d_model=128, n_layer=2, n_head=4, variant='standard')
+gen = CounterfactualDataGenerator(embedding_dim=5, batch_size=4, seed=42)
+seq, target, z = gen.sample_sequence(n_points=5, block_setup=True, constant_z=3)
+pred, loss = model(seq)
+print(f'Smoke test: input shape={seq.shape}, pred shape={pred.shape}, loss={loss.item():.4f}')
+print('Smoke test PASSED')
+" && echo "Environment OK"
+
+echo ""
+echo "=== Training GPT-2 standard (6-layer, 4-head, d_model=128) ==="
+echo "Training for 100k steps..."
+
+# Train GPT-2 standard model
+# Model: 6 layers, 4 heads, 128 dim (smaller than paper's 12-layer 8-head 256-dim)
+# Training: 100k steps, batch 64, lr 0.0001, AdamW, curriculum learning on n_points
 python3 method/train.py \
     --n_dims 5 \
     --n_positions 50 \
@@ -29,11 +57,12 @@ python3 method/train.py \
     --theta_dist uniform \
     --transformation addlin \
     --constant_z 14 \
-    --train_steps 50000 \
+    --train_steps 100000 \
     --batch_size 64 \
     --learning_rate 0.0001 \
     --weight_decay 0.01 \
-    --eval_every 2000 \
+    --warmup_steps 500 \
+    --eval_every 5000 \
     --save_every 10000 \
     --log_every 500 \
     --n_eval_samples 6400 \
@@ -41,4 +70,28 @@ python3 method/train.py \
     --exp_name "gpt2_standard_6l_4h" \
     --seed 42
 
+echo ""
 echo "[$(date)] Training complete!"
+
+# Evaluate the final model
+CKPT="/home/user/checkpoints/gpt2_standard_6l_4h/model_final.pt"
+if [ -f "$CKPT" ]; then
+    echo "[$(date)] Evaluating final model..."
+    python3 eval/evaluate.py \
+        --checkpoint "$CKPT" \
+        --n_eval_samples 6400 \
+        --batch_size 64 \
+        --n_dims 5 \
+        --theta_dist uniform \
+        --constant_z 14 \
+        --model_variant standard \
+        --model_type proposed \
+        --model_name gpt2_standard \
+        --output_json /home/user/scoring/scores.json \
+        --seed 42
+    echo "[$(date)] Evaluation complete!"
+else
+    echo "WARNING: No final checkpoint found"
+fi
+
+echo "[$(date)] GPU job complete!"
