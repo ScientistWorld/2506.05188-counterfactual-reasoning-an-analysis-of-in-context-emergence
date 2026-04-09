@@ -20,17 +20,18 @@
     "learning_rate": 0.0001,
     "weight_decay": 0.01,
     "warmup_steps": 500,
-    "eval_every": 5000,
+    "resume_from": null,
+    "eval_every": 10000,
     "save_every": 10000,
     "log_every": 500,
     "output_dir": "/home/user/checkpoints",
     "exp_name": "gpt2_standard_6l_4h",
     "seed": 42,
-    "device": null,
+    "device": "cuda",
     "n_eval_samples": 6400
   },
   "args": {
-    "checkpoint": "/home/user/checkpoints/gpt2_standard_6l_4h/model_step40000.pt",
+    "checkpoint": "/home/user/checkpoints/gpt2_standard_6l_4h/model_final.pt",
     "n_eval_samples": 6400,
     "batch_size": 64,
     "n_dims": 5,
@@ -46,76 +47,76 @@
   },
   "results": {
     "n_points_5": {
-      "mse": 0.5312176308035851,
-      "mse_std": 0.03311623665722821,
-      "log_mse": -0.632583490663662,
-      "ratio_to_variance": 0.003143299590553758,
+      "mse": 1.5203607213497161,
+      "mse_std": 0.09973739752199114,
+      "log_mse": 0.41894762344625536,
+      "ratio_to_variance": 0.008996217286092996,
       "theoretical_variance": 169.0
     },
     "n_points_10": {
-      "mse": 0.5177811238169671,
-      "mse_std": 0.032352996372544705,
-      "log_mse": -0.6582026667189665,
-      "ratio_to_variance": 0.0030637936320530596,
+      "mse": 1.5070434510707855,
+      "mse_std": 0.10514101032776078,
+      "log_mse": 0.410149752122385,
+      "ratio_to_variance": 0.008917416870241335,
       "theoretical_variance": 169.0
     },
     "n_points_15": {
-      "mse": 0.5108944082260132,
-      "mse_std": 0.027768266809863423,
-      "log_mse": -0.671592347457651,
-      "ratio_to_variance": 0.0030230438356568827,
+      "mse": 1.5239246952533723,
+      "mse_std": 0.10375987588913221,
+      "log_mse": 0.42128904354582963,
+      "ratio_to_variance": 0.009017305889073209,
       "theoretical_variance": 169.0
     },
     "n_points_20": {
-      "mse": 0.5290760970115662,
-      "mse_std": 0.02536327455865742,
-      "log_mse": -0.6366230065968563,
-      "ratio_to_variance": 0.0031306277929678476,
+      "mse": 1.5210016250610352,
+      "mse_std": 0.10874911991771277,
+      "log_mse": 0.41936908175852794,
+      "ratio_to_variance": 0.00900000961574577,
       "theoretical_variance": 169.0
     },
     "n_points_25": {
-      "mse": 0.5302356731891632,
-      "mse_std": 0.0399092337393626,
-      "log_mse": -0.6344337046875299,
-      "ratio_to_variance": 0.0031374891904684212,
+      "mse": 1.514912997484207,
+      "mse_std": 0.09943049686610637,
+      "log_mse": 0.41535800997516276,
+      "ratio_to_variance": 0.00896398223363436,
       "theoretical_variance": 169.0
     },
     "n_points_30": {
-      "mse": 0.5884035050868988,
-      "mse_std": 0.03518517011358239,
-      "log_mse": -0.5303423331228724,
-      "ratio_to_variance": 0.003481677544892892,
+      "mse": 1.4929666471481324,
+      "mse_std": 0.11088087238746751,
+      "log_mse": 0.40076517888899327,
+      "ratio_to_variance": 0.008834122172474156,
       "theoretical_variance": 169.0
     },
     "n_points_35": {
-      "mse": 0.5005343225598335,
-      "mse_std": 0.026188554769820453,
-      "log_mse": -0.6920791058352149,
-      "ratio_to_variance": 0.0029617415536084823,
+      "mse": 1.5100854742527008,
+      "mse_std": 0.11227929465254088,
+      "log_mse": 0.41216625475639024,
+      "ratio_to_variance": 0.008935417007412431,
       "theoretical_variance": 169.0
     },
     "n_points_40": {
-      "mse": 0.5723997312784195,
-      "mse_std": 0.032528367047108576,
-      "log_mse": -0.5579177005899243,
-      "ratio_to_variance": 0.0033869806584521864,
+      "mse": 1.496074298620224,
+      "mse_std": 0.0978012987994676,
+      "log_mse": 0.40284454323896,
+      "ratio_to_variance": 0.00885251064272322,
       "theoretical_variance": 169.0
     },
     "n_points_45": {
-      "mse": 1.0082096087932586,
-      "mse_std": 0.07138166980105995,
-      "log_mse": 0.00817609336215712,
-      "ratio_to_variance": 0.005965737330137625,
+      "mse": 1.498512589931488,
+      "mse_std": 0.10767812428972746,
+      "log_mse": 0.4044730094953677,
+      "ratio_to_variance": 0.008866938401961467,
       "theoretical_variance": 169.0
     },
     "n_points_50": {
-      "mse": 1.1130699265003203,
-      "mse_std": 0.07661378604414881,
-      "log_mse": 0.10712189745402628,
-      "ratio_to_variance": 0.006586212582842132,
+      "mse": 1.4921858084201813,
+      "mse_std": 0.10220783824121034,
+      "log_mse": 0.40024203056921426,
+      "ratio_to_variance": 0.008829501824971487,
       "theoretical_variance": 169.0
     }
   },
   "theoretical_variance": 169.0,
-  "timestamp": "2026-04-09 04:17:13.393930"
+  "timestamp": "2026-04-09 04:52:11.371718"
 }
