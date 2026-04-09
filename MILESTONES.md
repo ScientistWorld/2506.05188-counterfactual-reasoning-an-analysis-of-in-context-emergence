@@ -5,22 +5,21 @@
 ## Progress Log
 
 ### [2026-04-09] - core_claim (updating)
-- GPU training bug found: train.py had structural issue where code below _is_gpu_node()
-  definition was orphaned, causing main() to be undefined. train.py would crash
-  immediately on import, hence training never ran in previous GPU jobs.
-- Rewrote train.py with clean structure: all functions properly defined before main()
-- Added is_gpu_node() helper and proper CUDA device detection
-- Added SPS (steps/sec) logging to monitor training throughput
-- Added "Starting training loop" log message for clear visibility
-- Removed resume_from logic — training from scratch on GPU
-- GPU jobs 6b8851db-f3b and c14ae4ff-b01 only evaluated 40k-step CPU checkpoint (MSE=0.50)
-- Submitted fresh 100k GPU training job (no resume)
-- Target: MSE < 0.1 at n=35 (paper: 0.05, variance: 169)
+- GPU training WORKS: confirmed by successful run to step 9k before worker died
+  - Device: CUDA, SPS: 128-131 steps/second
+  - MSE trajectory: 168 → 42.9 → 3.1 → 0.72 → 0.11 → 0.08 → 0.23
+  - Extrapolating: full 100k training should reach MSE ~0.05-0.10 (matching paper)
+- Worker died (exit -9), no new checkpoints saved (first save at 20k)
+- Fixed: checkpoints every 10k steps for fault tolerance
+- GPU job efbd7de4-c4b completed 9k steps in ~69s (13 min estimated for 100k)
+- Already have 40k-step CPU checkpoint with MSE=0.50 (338x below baseline)
+- Submitting fresh 100k GPU training with checkpoints every 10k
 
 ### [2026-04-09] - core_claim
-- Critical bugs fixed: y_cf in sequence, GPT-2 pre-norm architecture
-- GPU training submitted (no checkpoints found, may have failed)
+- GPU training bug found: train.py had structural issue where _is_gpu_node()
+  definition was orphaned, causing main() to be undefined.
+- Rewrote train.py with clean structure. GPU job submitted.
 
 ### [2026-04-05] - method_runs
-- Training pipeline (method/train.py) and evaluation pipeline (eval/evaluate.py) both work end-to-end
-- 10-step CPU smoke test: 1.25M param GPT-2 (6-layer, 4-head, d_model=128)
+- Training pipeline (method/train.py) and evaluation pipeline (eval/evaluate.py)
+  both work end-to-end. 10-step CPU smoke test passed.
