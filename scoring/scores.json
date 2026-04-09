@@ -1,8 +1,8 @@
 {
   "counterfactual_regression_main": {
     "gpt2_standard": {
-      "mse": 1.5100854742527008,
-      "log_mse": 0.41216625475639024
+      "mse": 0.0056776112923398615,
+      "log_mse": -5.1712246642140425
     }
   }
 }
