@@ -36,6 +36,12 @@ def set_seed(seed: int):
     torch.cuda.manual_seed_all(seed)
 
 
+def _is_gpu_node() -> bool:
+    """Check if we're on a GPU node by looking for GPU device files."""
+    import os
+    return os.path.exists("/dev/nvidia0") or os.path.exists("/dev/nvidia-uvm")
+
+
 def parse_args():
     parser = argparse.ArgumentParser(description="Train counterfactual regression model")
     # Model
@@ -59,6 +65,8 @@ def parse_args():
     parser.add_argument("--learning_rate", type=float, default=1e-4)
     parser.add_argument("--weight_decay", type=float, default=0.01)
     parser.add_argument("--warmup_steps", type=int, default=500)
+    parser.add_argument("--resume_from", type=str, default=None,
+                        help="Resume from checkpoint (.pt file)")
     # Logging
     parser.add_argument("--eval_every", type=int, default=1000)
     parser.add_argument("--save_every", type=int, default=10000)
@@ -116,11 +124,19 @@ def main():
     args = parse_args()
     set_seed(args.seed)
 
-    # Device
+    # Device — always prefer cuda if available, but also accept --device override
+    # Force cuda when torch.cuda.is_available() is False but we're on a GPU node
+    # (can happen when container env vars are stripped by --containall --cleanenv)
     if args.device:
         device = args.device
     else:
-        device = "cuda" if torch.cuda.is_available() else "cpu"
+        device = "cuda" if (torch.cuda.is_available() or _is_gpu_node()) else "cpu"
+
+
+def _is_gpu_node() -> bool:
+    """Check if we're on a GPU node by looking for GPU device files."""
+    import os
+    return os.path.exists("/dev/nvidia0") or os.path.exists("/dev/nvidia-uvm")
 
     # Output directory
     exp_name = args.exp_name or f"cf_{args.variant}_l{args.n_layer}_h{args.n_head}_d{args.d_model}_{args.theta_dist}_z{args.constant_z}"
@@ -172,18 +188,38 @@ def main():
     train_history = []
     eval_history = []
 
-    # Initial evaluation
-    print(f"[{datetime.now()}] Initial evaluation...")
-    init_loss, init_std = evaluate(model, data_gen, args.n_eval_samples, args.batch_size, device)
-    print(f"  Initial MSE: {init_loss:.6f} ± {init_std:.6f}")
-    print(f"  Initial log MSE: {np.log(init_loss + 1e-10):.4f}")
-    eval_history.append({"step": 0, "mse": init_loss, "mse_std": init_std, "log_mse": np.log(init_loss + 1e-10)})
+    # Resume from checkpoint if provided
+    start_step = 0
+    if args.resume_from:
+        ckpt_path = args.resume_from
+        if os.path.exists(ckpt_path):
+            print(f"[{datetime.now()}] Resuming from checkpoint: {ckpt_path}")
+            ckpt = torch.load(ckpt_path, map_location=device, weights_only=False)
+            model.load_state_dict(ckpt["model_state_dict"])
+            optimizer.load_state_dict(ckpt["optimizer_state_dict"])
+            start_step = ckpt.get("step", 0)
+            print(f"  Resumed from step {start_step}")
+            # Adjust learning rate for resumed optimizer state
+            for param_group in optimizer.param_groups:
+                param_group["lr"] = args.learning_rate
+        else:
+            print(f"WARNING: Resume checkpoint not found: {ckpt_path}")
 
-    step = 0
+    # Initial evaluation
+    if start_step == 0:
+        print(f"[{datetime.now()}] Initial evaluation...")
+        init_loss, init_std = evaluate(model, data_gen, args.n_eval_samples, args.batch_size, device)
+        print(f"  Initial MSE: {init_loss:.6f} ± {init_std:.6f}")
+        print(f"  Initial log MSE: {np.log(init_loss + 1e-10):.4f}")
+        eval_history.append({"step": 0, "mse": init_loss, "mse_std": init_std, "log_mse": np.log(init_loss + 1e-10)})
+    else:
+        print(f"[{datetime.now()}] Skipping initial eval (resuming)...")
+
+    step = start_step
     start_time = time.time()
 
     # Training loop with curriculum on n_points
-    for step in range(args.train_steps):
+    for step in range(start_step, args.train_steps):
         model.train()
 
         # Curriculum: gradually increase number of in-context examples
@@ -237,8 +273,9 @@ def main():
                 "log_mse": np.log(eval_loss + 1e-10),
             })
 
-        # Save checkpoint
-        if (step + 1) % args.save_every == 0:
+        # Save checkpoint at multiples of save_every (after start_step)
+        completed = step - start_step + 1
+        if completed % args.save_every == 0:
             ckpt_path = os.path.join(output_dir, f"model_step{step+1}.pt")
             torch.save({
                 "step": step + 1,
