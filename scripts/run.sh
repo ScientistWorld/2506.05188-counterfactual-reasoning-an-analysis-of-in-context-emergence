@@ -23,54 +23,32 @@ export PYTHONPATH=/home/user:$PYTHONPATH
 # strips all env vars, preventing PyTorch from seeing CUDA)
 if [ -e /dev/nvidia0 ] || [ -e /dev/nvidia-uvm ]; then
     export CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-0}
-    echo "GPU detected, forcing CUDA_VISIBLE_DEVICES=$CUDA_VISIBLE_DEVICES"
+    export CUDA_HOME=${CUDA_HOME:-/usr/local/cuda}
+    export LD_LIBRARY_PATH=${LD_LIBRARY_PATH:-/usr/local/cuda/lib64}
+    echo "GPU detected, forcing CUDA env vars"
 fi
 
-# Also set these for PyTorch CUDA detection
-export CUDA_HOME=${CUDA_HOME:-/usr/local/cuda}
-export LD_LIBRARY_PATH=${LD_LIBRARY_PATH:-/usr/local/cuda/lib64}
-
-# Verify torch is available
-if ! python3 -c "import torch; print(f'torch {torch.__version__}, CUDA: {torch.cuda.is_available()}')" 2>/dev/null; then
-    echo "ERROR: torch not installed! Check overlay.img setup."
-    exit 1
-fi
-
-# Verify other deps
-python3 -c "import numpy, scipy; print('numpy/scipy OK')" 2>/dev/null || echo "WARNING: numpy/scipy not found"
+# Verify torch + CUDA
+python3 -c "import torch; print(f'torch {torch.__version__}, CUDA: {torch.cuda.is_available()}')" || exit 1
 
 # Quick smoke test
 python3 -c "
-import sys
-sys.path.insert(0, '/home/user')
+import sys; sys.path.insert(0, '/home/user')
 from method.model import build_model
 from method.dataset import CounterfactualDataGenerator
 import torch
-
 model = build_model(n_dims=5, n_positions=50, n_vars=2, d_model=128, n_layer=2, n_head=4, variant='standard')
 gen = CounterfactualDataGenerator(embedding_dim=5, batch_size=4, seed=42)
 seq, target, z = gen.sample_sequence(n_points=5, block_setup=True, constant_z=3)
 pred, loss = model(seq)
-print(f'Smoke test: input shape={seq.shape}, pred shape={pred.shape}, loss={loss.item():.4f}')
-print('Smoke test PASSED')
-" && echo "Environment OK"
-
-# Check device
-python3 -c "import torch; print('CUDA available:', torch.cuda.is_available())"
+print(f'Smoke: input={seq.shape}, pred={pred.shape}, loss={loss.item():.4f} -- PASSED')
+"
 
 echo ""
 echo "=== Training GPT-2 standard (6-layer, 4-head, d_model=128) ==="
-echo "Training for 100k steps..."
+echo "Training for 100k steps from scratch..."
 
-# Resume from step 40k checkpoint (trained on CPU, MSE ~0.5 at n=35)
-# If checkpoint not available, train from scratch
-CKPT_40K="/home/user/checkpoints/gpt2_standard_6l_4h/model_step40000.pt"
-RESUME_ARG=""
-if [ -f "$CKPT_40K" ]; then
-    echo "Found checkpoint at step 40k, resuming..."
-    RESUME_ARG="--resume_from $CKPT_40K"
-fi
-
+# Train GPT-2 standard model — no resume, fresh training
 python3 method/train.py \
     --n_dims 5 \
     --n_positions 50 \
@@ -93,22 +71,19 @@ python3 method/train.py \
     --output_dir /home/user/checkpoints \
     --exp_name "gpt2_standard_6l_4h" \
     --seed 42 \
-    --device cuda \
-    $RESUME_ARG
+    --device cuda
 
 echo ""
 echo "[$(date)] Training complete!"
 
-# Find the best checkpoint to evaluate
-# Prefer the final model, otherwise use the latest checkpoint
+# Evaluate the final model
 BEST_CKPT="/home/user/checkpoints/gpt2_standard_6l_4h/model_final.pt"
 if [ ! -f "$BEST_CKPT" ]; then
-    # Find the latest checkpoint
     BEST_CKPT=$(ls -t /home/user/checkpoints/gpt2_standard_6l_4h/model_step*.pt 2>/dev/null | head -1)
 fi
 
 if [ -n "$BEST_CKPT" ] && [ -f "$BEST_CKPT" ]; then
-    echo "[$(date)] Evaluating best model: $BEST_CKPT"
+    echo "[$(date)] Evaluating: $BEST_CKPT"
     python3 eval/evaluate.py \
         --checkpoint "$BEST_CKPT" \
         --n_eval_samples 6400 \
@@ -123,7 +98,7 @@ if [ -n "$BEST_CKPT" ] && [ -f "$BEST_CKPT" ]; then
         --seed 42
     echo "[$(date)] Evaluation complete!"
 else
-    echo "WARNING: No checkpoint found to evaluate"
+    echo "WARNING: No checkpoint found"
 fi
 
 echo "[$(date)] GPU job complete!"

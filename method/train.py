@@ -12,8 +12,6 @@ Reference: Miller et al. 2025, "Counterfactual reasoning: an analysis of in-cont
 
 import os
 import sys
-sys.path.insert(0, "/home/user")
-
 import json
 import time
 import argparse
@@ -23,7 +21,6 @@ from datetime import datetime
 import numpy as np
 import torch
 import torch.nn as nn
-from torch.utils.data import DataLoader
 
 from method.dataset import CounterfactualDataGenerator, effective_support_size
 from method.model import build_model
@@ -36,9 +33,8 @@ def set_seed(seed: int):
     torch.cuda.manual_seed_all(seed)
 
 
-def _is_gpu_node() -> bool:
+def is_gpu_node():
     """Check if we're on a GPU node by looking for GPU device files."""
-    import os
     return os.path.exists("/dev/nvidia0") or os.path.exists("/dev/nvidia-uvm")
 
 
@@ -57,7 +53,7 @@ def parse_args():
                         choices=["uniform", "normal"])
     parser.add_argument("--transformation", type=str, default="addlin",
                         choices=["addlin", "mul", "tanh", "sigmoid"])
-    parser.add_argument("--constant_z", type=int, default=14,  # z=14 as in paper's fixed-z experiments
+    parser.add_argument("--constant_z", type=int, default=14,
                         help="Use fixed z index (1-indexed), or -1 for random")
     # Training
     parser.add_argument("--train_steps", type=int, default=50000)
@@ -77,8 +73,7 @@ def parse_args():
     # Misc
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--device", type=str, default=None)
-    parser.add_argument("--n_eval_samples", type=int, default=6400,
-                        help="Number of samples for evaluation")
+    parser.add_argument("--n_eval_samples", type=int, default=6400)
     return parser.parse_args()
 
 
@@ -124,19 +119,11 @@ def main():
     args = parse_args()
     set_seed(args.seed)
 
-    # Device — always prefer cuda if available, but also accept --device override
-    # Force cuda when torch.cuda.is_available() is False but we're on a GPU node
-    # (can happen when container env vars are stripped by --containall --cleanenv)
+    # Device — prefer cuda if available or if GPU device files exist
     if args.device:
         device = args.device
     else:
-        device = "cuda" if (torch.cuda.is_available() or _is_gpu_node()) else "cpu"
-
-
-def _is_gpu_node() -> bool:
-    """Check if we're on a GPU node by looking for GPU device files."""
-    import os
-    return os.path.exists("/dev/nvidia0") or os.path.exists("/dev/nvidia-uvm")
+        device = "cuda" if (torch.cuda.is_available() or is_gpu_node()) else "cpu"
 
     # Output directory
     exp_name = args.exp_name or f"cf_{args.variant}_l{args.n_layer}_h{args.n_head}_d{args.d_model}_{args.theta_dist}_z{args.constant_z}"
@@ -190,20 +177,16 @@ def _is_gpu_node() -> bool:
 
     # Resume from checkpoint if provided
     start_step = 0
-    if args.resume_from:
-        ckpt_path = args.resume_from
-        if os.path.exists(ckpt_path):
-            print(f"[{datetime.now()}] Resuming from checkpoint: {ckpt_path}")
-            ckpt = torch.load(ckpt_path, map_location=device, weights_only=False)
-            model.load_state_dict(ckpt["model_state_dict"])
-            optimizer.load_state_dict(ckpt["optimizer_state_dict"])
-            start_step = ckpt.get("step", 0)
-            print(f"  Resumed from step {start_step}")
-            # Adjust learning rate for resumed optimizer state
-            for param_group in optimizer.param_groups:
-                param_group["lr"] = args.learning_rate
-        else:
-            print(f"WARNING: Resume checkpoint not found: {ckpt_path}")
+    if args.resume_from and os.path.exists(args.resume_from):
+        print(f"[{datetime.now()}] Resuming from checkpoint: {args.resume_from}")
+        ckpt = torch.load(args.resume_from, map_location=device, weights_only=False)
+        model.load_state_dict(ckpt["model_state_dict"])
+        optimizer.load_state_dict(ckpt["optimizer_state_dict"])
+        start_step = ckpt.get("step", 0)
+        print(f"  Resumed from step {start_step}")
+        # Adjust learning rate for resumed optimizer state
+        for param_group in optimizer.param_groups:
+            param_group["lr"] = args.learning_rate
 
     # Initial evaluation
     if start_step == 0:
@@ -217,14 +200,15 @@ def _is_gpu_node() -> bool:
 
     step = start_step
     start_time = time.time()
+    steps_since_last_save = 0  # Track steps for checkpoint saving
+
+    print(f"[{datetime.now()}] Starting training loop: steps {start_step} to {args.train_steps}")
 
     # Training loop with curriculum on n_points
     for step in range(start_step, args.train_steps):
         model.train()
 
         # Curriculum: gradually increase number of in-context examples
-        # Paper uses: start=2, end=50, inc=2, interval=2000
-        # For simplicity, use random between 2 and 50
         n_points = random.randint(2, min(50, max(2, step // 1000 + 2)))
 
         # Sample batch
@@ -243,17 +227,18 @@ def _is_gpu_node() -> bool:
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         optimizer.step()
+        steps_since_last_save += 1
 
         # Log
         if (step + 1) % args.log_every == 0:
             lr = get_learning_rate(step + 1, args.warmup_steps, args.learning_rate)
             elapsed = time.time() - start_time
+            sps = (step - start_step + 1) / max(elapsed, 0.001)
             print(f"[{datetime.now()}] Step {step+1}/{args.train_steps} | "
                   f"MSE: {loss.item():.6f} | "
                   f"log MSE: {np.log(loss.item() + 1e-10):.4f} | "
-                  f"n_points: {n_points} | "
-                  f"LR: {lr:.6f} | "
-                  f"Elapsed: {elapsed:.1f}s")
+                  f"n_points: {n_points} | LR: {lr:.6f} | "
+                  f"SPS: {sps:.0f} | Elapsed: {elapsed:.1f}s")
 
             train_history.append({
                 "step": step + 1,
@@ -265,7 +250,9 @@ def _is_gpu_node() -> bool:
         # Evaluate
         if (step + 1) % args.eval_every == 0:
             eval_loss, eval_std = evaluate(model, data_gen, args.n_eval_samples, args.batch_size, device)
-            print(f"  >>> EVAL Step {step+1}: MSE={eval_loss:.6f} ± {eval_std:.6f}, log MSE={np.log(eval_loss + 1e-10):.4f}")
+            elapsed = time.time() - start_time
+            print(f"  >>> EVAL Step {step+1}: MSE={eval_loss:.6f} ± {eval_std:.6f}, "
+                  f"log MSE={np.log(eval_loss + 1e-10):.4f} | Elapsed: {elapsed:.1f}s")
             eval_history.append({
                 "step": step + 1,
                 "mse": eval_loss,
@@ -273,9 +260,8 @@ def _is_gpu_node() -> bool:
                 "log_mse": np.log(eval_loss + 1e-10),
             })
 
-        # Save checkpoint at multiples of save_every (after start_step)
-        completed = step - start_step + 1
-        if completed % args.save_every == 0:
+        # Save checkpoint
+        if steps_since_last_save >= args.save_every:
             ckpt_path = os.path.join(output_dir, f"model_step{step+1}.pt")
             torch.save({
                 "step": step + 1,
@@ -283,7 +269,10 @@ def _is_gpu_node() -> bool:
                 "optimizer_state_dict": optimizer.state_dict(),
                 "config": vars(args),
             }, ckpt_path)
-            print(f"  Saved checkpoint: {ckpt_path}")
+            print(f"  [CHECKPOINT] Saved: {ckpt_path} (steps {steps_since_last_save} since last save)")
+            steps_since_last_save = 0
+
+    print(f"[{datetime.now()}] Training loop complete. Total steps: {step - start_step + 1}")
 
     # Final save
     final_path = os.path.join(output_dir, "model_final.pt")
@@ -303,10 +292,12 @@ def _is_gpu_node() -> bool:
 
     # Final evaluation
     final_loss, final_std = evaluate(model, data_gen, args.n_eval_samples, args.batch_size, device)
+    elapsed = time.time() - start_time
     print(f"\nFinal Results:")
     print(f"  MSE: {final_loss:.6f} ± {final_std:.6f}")
     print(f"  log MSE: {np.log(final_loss + 1e-10):.4f}")
-    print(f"  Training time: {time.time() - start_time:.1f}s")
+    print(f"  Training time: {elapsed:.1f}s")
+    print(f"  Steps trained: {step - start_step + 1}")
 
 
 if __name__ == "__main__":
