@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -16,16 +16,15 @@
 ## Progress Log
 
 ### [2026-04-09] - method_runs (updating)
-- Previous work: method_runs achieved with CPU smoke test
-- Fixed reference.json validation errors (metric name mismatches)
-- Fixed eval/dataset.py build_scores_json to use correct metric names (mse, log_mse)
-- Removed obsolete tarball/package extraction from scripts (baseline.sh, method.sh, evaluate.sh)
-- Updated run.sh with comprehensive GPU training job (100k steps, smoke test, eval)
-- GPU training job submitted: 6-layer GPT-2, 4-head, d_model=128, 100k steps, batch 64
-- Target: MSE ~0.05 at 35 examples (vs variance baseline 169)
-- Key architecture fix from prior sessions: y_cf appended as last sequence token with causal masking
+- Previous GPU training job (6724ad43-25c) ran on CPU due to `--containall --cleanenv` stripping CUDA env vars
+- Training reached step 47k/100k, batch MSE ~0.01, eval MSE best ~0.16 at step 10k
+- Checkpoints saved at steps 10k, 20k, 30k, 40k
+- Fixed: added `_is_gpu_node()` check and `CUDA_VISIBLE_DEVICES`/`LD_LIBRARY_PATH` override in run.sh
+- Added `--resume_from` checkpoint feature to train.py
+- Fixed checkpoint naming to use actual step number
+- Submitting GPU training job for 100k steps
 
-### [2026-04-06] - core_claim
+### [2026-04-09] - core_claim
 - Critical bugs fixed: y_cf in sequence, GPT-2 pre-norm architecture
 - GPU training submitted (no checkpoints found, may have failed)
 
