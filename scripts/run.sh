@@ -62,8 +62,8 @@ echo ""
 echo "=== Training GPT-2 standard (6-layer, 4-head, d_model=128) ==="
 echo "Training for 100k steps..."
 
-# Train GPT-2 standard model
-# Resume from step 40k checkpoint if available, otherwise start fresh
+# Resume from step 40k checkpoint (trained on CPU, MSE ~0.5 at n=35)
+# If checkpoint not available, train from scratch
 CKPT_40K="/home/user/checkpoints/gpt2_standard_6l_4h/model_step40000.pt"
 RESUME_ARG=""
 if [ -f "$CKPT_40K" ]; then
@@ -86,9 +86,9 @@ python3 method/train.py \
     --learning_rate 0.0001 \
     --weight_decay 0.01 \
     --warmup_steps 500 \
-    --eval_every 5000 \
-    --save_every 10000 \
-    --log_every 500 \
+    --eval_every 10000 \
+    --save_every 20000 \
+    --log_every 1000 \
     --n_eval_samples 6400 \
     --output_dir /home/user/checkpoints \
     --exp_name "gpt2_standard_6l_4h" \
@@ -100,17 +100,14 @@ echo ""
 echo "[$(date)] Training complete!"
 
 # Find the best checkpoint to evaluate
-# Prefer the final model, otherwise use step 40k
+# Prefer the final model, otherwise use the latest checkpoint
 BEST_CKPT="/home/user/checkpoints/gpt2_standard_6l_4h/model_final.pt"
-if [ ! -f "$BEST_CKPT" ]; then
-    BEST_CKPT="/home/user/checkpoints/gpt2_standard_6l_4h/model_step100000.pt"
-fi
 if [ ! -f "$BEST_CKPT" ]; then
     # Find the latest checkpoint
     BEST_CKPT=$(ls -t /home/user/checkpoints/gpt2_standard_6l_4h/model_step*.pt 2>/dev/null | head -1)
 fi
 
-if [ -f "$BEST_CKPT" ]; then
+if [ -n "$BEST_CKPT" ] && [ -f "$BEST_CKPT" ]; then
     echo "[$(date)] Evaluating best model: $BEST_CKPT"
     python3 eval/evaluate.py \
         --checkpoint "$BEST_CKPT" \

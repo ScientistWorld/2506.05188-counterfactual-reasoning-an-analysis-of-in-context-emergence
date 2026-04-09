@@ -211,7 +211,7 @@ def build_scores_json(
 ) -> Dict[str, Any]:
     """
     Convert evaluation results to the scores.json format matching reference.json.
-    Output format: {"experiment_name": {"metric_name": value, ...}}
+    Output format: {"experiment_name": {"method_name": {"metric_name": value, ...}}}
     Metric names must match those defined in scoring/reference.json.
     """
     # Find results at primary n_points (35)
@@ -219,7 +219,9 @@ def build_scores_json(
 
     return {
         "counterfactual_regression_main": {
-            "mse": r35.get("mse"),
-            "log_mse": r35.get("log_mse"),
+            model_name: {
+                "mse": r35.get("mse"),
+                "log_mse": r35.get("log_mse"),
+            },
         },
     }
