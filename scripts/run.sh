@@ -65,8 +65,8 @@ python3 method/train.py \
     --weight_decay 0.01 \
     --warmup_steps 500 \
     --eval_every 10000 \
-    --save_every 20000 \
-    --log_every 1000 \
+    --save_every 10000 \
+    --log_every 500 \
     --n_eval_samples 6400 \
     --output_dir /home/user/checkpoints \
     --exp_name "gpt2_standard_6l_4h" \
