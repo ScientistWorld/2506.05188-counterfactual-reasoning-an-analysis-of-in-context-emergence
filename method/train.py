@@ -55,8 +55,8 @@ def parse_args():
                         choices=["uniform", "normal"])
     parser.add_argument("--transformation", type=str, default="addlin",
                         choices=["addlin", "mul", "tanh", "sigmoid"])
-    parser.add_argument("--constant_z", type=int, default=14,
-                        help="Use fixed z index (1-indexed), or -1 for random")
+    parser.add_argument("--constant_z", type=int, default=-1,
+                        help="Use fixed z index (0-based paper delimiter value + 1), or -1 for random")
     # Training
     parser.add_argument("--train_steps", type=int, default=50000)
     parser.add_argument("--batch_size", type=int, default=64)
@@ -211,8 +211,9 @@ def main():
     for step in range(start_step, args.train_steps):
         model.train()
 
-        # Curriculum: gradually increase number of in-context examples
-        n_points = random.randint(2, min(50, max(2, step // 1000 + 2)))
+        # Match the upstream curriculum: the active context length increases by
+        # 2 every 2000 steps and is otherwise fixed within a stage.
+        n_points = min(50, 2 + 2 * (step // 2000))
 
         # Sample batch
         seq, target, z_indices = data_gen.sample_sequence(

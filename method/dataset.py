@@ -62,7 +62,7 @@ class CounterfactualDataGenerator:
         return beta
 
     def _sample_noise(self, theta: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
-        """Sample noise U_X, U_Y ~ N(θ, I). Shape: (n, E)"""
+        """Sample one exogenous draw per variable. Kept for auxiliary use only."""
         u_x = torch.randn_like(theta) + theta
         u_y = torch.randn_like(theta) + theta
         return u_x, u_y
@@ -121,14 +121,11 @@ class CounterfactualDataGenerator:
         # Sample regression coefficients β ~ N(θ, I)
         beta = self._sample_weights(theta)  # (B, E)
 
-        # Sample noise for each in-context example
-        u_x, u_y = self._sample_noise(theta)  # (B, E) each
-
-        # Sample in-context inputs X_i ~ N(θ, I)
+        # Sample one exogenous noise draw per factual observation, matching the
+        # original repo's block-setup counterfactual data generation.
         x_vals = torch.randn(B, n_points, E) + theta.unsqueeze(1)  # (B, n_points, E)
-
-        # Compute Y_i = f(X_i, U_Y)
-        y_vals = self._transform(beta.unsqueeze(1), x_vals, u_y.unsqueeze(1))  # (B, n_points, E)
+        u_y = torch.randn(B, n_points, E) + theta.unsqueeze(1)     # (B, n_points, E)
+        y_vals = self._transform(beta.unsqueeze(1), x_vals, u_y)   # (B, n_points, E)
 
         # Sample counterfactual input X^CF ~ U([-6,6]^E)
         x_cf = self.rng.uniform(-6, 6, size=(B, E)).astype(np.float32)
@@ -147,7 +144,7 @@ class CounterfactualDataGenerator:
         batch_idx = torch.arange(B)
         x_z = x_vals[batch_idx, z_indices]  # (B, E)
         y_z = y_vals[batch_idx, z_indices]  # (B, E)
-        u_z = y_z - beta * x_z  # abduced noise (B, E)
+        u_z = y_z - beta * x_z  # abduced noise from the selected factual example
 
         # Counterfactual output: y^CF = β * x^CF + u_z
         y_cf = self._transform(beta, x_cf, u_z)  # (B, E)

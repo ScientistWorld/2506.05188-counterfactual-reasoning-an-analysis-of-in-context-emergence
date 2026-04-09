@@ -264,9 +264,11 @@ class CounterfactualTransformer(nn.Module):
 
         Args:
             x: Input tensor of shape (batch_size, seq_len, n_dims)
-               Sequence format: [x₁,y₁,...,xₙ,yₙ,z,z*ones,x_cf,y_cf] (block_setup)
+               Sequence format: [x₁,y₁,...,xₙ,yₙ,z,x_cf,y_cf] (block_setup)
                z token is z_value * ones(E) where z_value = z_index + 1 (1-indexed)
-               Target y^CF is at position -1 in the sequence (model predicts it)
+               The model predicts y^CF from the x^CF position (-2), matching the
+               original repo's autoregressive setup. The target y^CF remains at
+               position -1 and must not be directly read by the predictor.
 
         Returns:
             predictions: Tensor of shape (batch_size, n_dims) — predicted y^CF
@@ -307,12 +309,13 @@ class CounterfactualTransformer(nn.Module):
 
         h = self.ln_f(h)
 
-        # Predict at the target position (last position = y^CF)
+        # Predict from the counterfactual query token. The final y^CF token is the
+        # teacher-forced target and must stay one step ahead of the prediction.
         logits = self.read_out(h)  # (B, seq_len, n_dims)
-        pred = logits[:, -1, :]   # (B, n_dims) — predict at last position
+        pred = logits[:, -2, :]   # (B, n_dims) — predict y^CF from x^CF position
 
         if return_loss:
-            # Ground truth is at position -1 of the input sequence
+            # Ground truth y^CF is appended after the query token.
             target = x[:, -1, :]
             loss = nn.functional.mse_loss(pred, target)
             return pred, loss

@@ -156,7 +156,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--n_eval_samples", type=int, default=6400)
     parser.add_argument("--batch_size", type=int, default=64)
     parser.add_argument("--primary_n_points", type=int, default=35)
-    parser.add_argument("--constant_z", type=int, default=14)
+    parser.add_argument("--constant_z", type=int, default=-1)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--device", type=str, default=None)
     return parser.parse_args()

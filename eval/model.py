@@ -264,8 +264,10 @@ class CounterfactualTransformer(nn.Module):
             else:
                 h = layer(h)
         h = self.ln_f(h)
+        # Match the training-time autoregressive target: predict y^CF from the
+        # x^CF position, not from the teacher-forced y^CF token itself.
         logits = self.read_out(h)
-        pred = logits[:, -1, :]
+        pred = logits[:, -2, :]
         if return_loss:
             target = x[:, -1, :]
             loss = nn.functional.mse_loss(pred, target)

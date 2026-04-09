@@ -75,10 +75,11 @@ class CounterfactualDataGenerator:
 
         theta = self._sample_theta(B)
         beta = self._sample_weights(theta)
-        u_x, u_y = self._sample_noise(theta)
 
+        # Match method/dataset.py: one exogenous noise draw per factual observation.
         x_vals = torch.randn(B, n_points, E) + theta.unsqueeze(1)
-        y_vals = self._transform(beta.unsqueeze(1), x_vals, u_y.unsqueeze(1))
+        u_y = torch.randn(B, n_points, E) + theta.unsqueeze(1)
+        y_vals = self._transform(beta.unsqueeze(1), x_vals, u_y)
 
         x_cf = self.rng.uniform(-6, 6, size=(B, E)).astype(np.float32)
         x_cf = torch.from_numpy(x_cf)
@@ -188,7 +189,7 @@ def run_full_evaluation(
         theta_dist=config.get("theta_dist", "uniform"),
         transformation=config.get("transformation", "addlin"),
     )
-    cz = config.get("constant_z", 14)
+    cz = config.get("constant_z", -1)
     data_gen.constant_z = cz if cz > 0 else None
 
     n_points_list = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50]

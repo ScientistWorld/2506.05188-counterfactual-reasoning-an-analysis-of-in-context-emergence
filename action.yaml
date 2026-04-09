@@ -1,6 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
-milestone: near_complete
-notes: "Audited and repaired the handoff: fixed evaluation aggregation, cleaned briefing/scoring docs, removed scheduler-unsafe CUDA pinning, validated the workspace, and finalized wrap-up files."
+action: submit
+gpus: 1
+test: true
+milestone: none
+notes: "Critical repair run after finding target leakage in the inherited implementation. Retrain the corrected standard Transformer and MLP-only baseline with the proper autoregressive target position, then write fresh scores."

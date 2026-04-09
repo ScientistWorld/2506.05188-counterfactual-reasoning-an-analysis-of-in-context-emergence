@@ -34,11 +34,7 @@ bash scripts/method.sh
 # Step 3: Generate final scores
 echo ""
 echo ">>> Step 3: Generating final scores..."
-# The main method evaluation already writes to scoring/scores.json
-# Merge in baseline scores if needed
-if [ -f /home/user/scoring/scores_mlp.json ]; then
-    echo "MLP baseline scores available at scoring/scores_mlp.json"
-fi
+bash scripts/evaluate.sh
 
 echo ""
 echo "=========================================="

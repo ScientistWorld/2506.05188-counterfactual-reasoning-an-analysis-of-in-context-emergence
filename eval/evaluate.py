@@ -33,7 +33,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--n_dims", type=int, default=5)
     parser.add_argument("--theta_dist", type=str, default="uniform")
     parser.add_argument("--transformation", type=str, default="addlin")
-    parser.add_argument("--constant_z", type=int, default=14)
+    parser.add_argument("--constant_z", type=int, default=-1)
     parser.add_argument("--model_variant", type=str, default="standard")
     parser.add_argument("--model_type", type=str, default="proposed")
     parser.add_argument("--model_name", type=str, default="gpt2_standard")

@@ -29,7 +29,7 @@ python3 method/train.py \
     --variant standard \
     --theta_dist uniform \
     --transformation addlin \
-    --constant_z 14 \
+    --constant_z -1 \
     --train_steps 50000 \
     --batch_size 64 \
     --learning_rate 0.0001 \
@@ -53,7 +53,7 @@ if [ -f "$CKPT" ]; then
         --batch_size 64 \
         --n_dims 5 \
         --theta_dist uniform \
-        --constant_z 14 \
+        --constant_z -1 \
         --output_json /home/user/scoring/scores.json \
         --seed 42
 fi
