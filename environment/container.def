@@ -7,7 +7,7 @@
 # for this workspace. Python packages remain managed by setup.sh.
 
 Bootstrap: localimage
-From: environment/base_container.sif
+From: /home/user/environment/base_container.sif
 
 %environment
     export HOME=/home/user
