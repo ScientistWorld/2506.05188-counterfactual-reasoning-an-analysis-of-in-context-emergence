@@ -3,4 +3,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Fixed ModuleNotFoundError: No module named 'method' - added sys.path.insert(0, '/home/user') to train.py and eval/evaluate.py. Also added PYTHONPATH to run.sh, method.sh, baseline.sh. Now retrying 100k step GPU training. Smoke test passed in container before the crash. Target: MSE ~0.05 at 35 examples."
+notes: "GPU training: force CUDA visibility via CUDA_VISIBLE_DEVICES+LD_LIBRARY_PATH. Resume from step 40k checkpoint if available, otherwise fresh 100k step training. Evaluate final model at n_points=35 for MSE comparison. Previous run showed batch MSE ~0.01 but ran on CPU due to container env stripping."
