@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "Retry with a new environment base image after repeated OCI registry fetch failures. Switched from nvidia/cuda to python:3.10-slim-bookworm and made setup.sh robust to uv/pip."
+notes: "Retry environment build without any registry fetch. container.def now bootstraps from the existing local environment/base_container.sif, then reruns the corrected repair job."
