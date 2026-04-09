@@ -3,4 +3,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Full training: GPT-2 standard (6-layer, 4-head, d_model=128) on counterfactual regression. 50k steps, batch 64, lr 0.0001, AdamW. Curriculum learning n_points 2 to 50. Eval every 2000 steps. Target: MSE near 0.05 at 35 examples vs Var=169."
+notes: "GPU training: GPT-2 standard (6-layer, 4-head, d_model=128) on counterfactual regression. 100k steps, batch 64, lr 0.0001, AdamW. Curriculum learning n_points 2 to 50. constant_z=14. Eval every 5k steps, save every 10k. Smoke test + eval at end. Target: MSE ~0.05 at 35 examples (vs Var=169). Previous 50k job had no checkpoints - verifying overlay.img has torch."
