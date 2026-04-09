@@ -8,7 +8,7 @@
 
 ## Data
 
-- Use the latent-variable generator implemented in [method/dataset.py](/home/user/method/dataset.py) for training-compatible data and [eval/dataset.py](/home/user/eval/dataset.py) for evaluation.
+- Use the benchmark generator in [dataset.py](/home/user/data/dataset.py); do not replace it with a different problem.
 - Keep the standard linear benchmark at embedding dimension 5, uniform latent sampling, and 35-example scoring for the primary result.
 - For nonlinear extensions, stay within the shipped transformation family already scored in the workspace.
 

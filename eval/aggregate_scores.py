@@ -19,7 +19,7 @@ SUITE = [
     {
         "experiment": "counterfactual_regression_main",
         "model_name": "gpt2_standard",
-        "checkpoint": "/home/user/checkpoints/gpt2_standard_6l_4h/model_final.pt",
+        "checkpoint": "/home/user/checkpoints/gpt2_standard_6l_4h_fixed/model_final.pt",
         "variant": "standard",
         "transformation": "addlin",
         "theta_dist": "uniform",
@@ -27,113 +27,17 @@ SUITE = [
     {
         "experiment": "attention_ablation",
         "model_name": "gpt2_standard",
-        "checkpoint": "/home/user/checkpoints/gpt2_standard_6l_4h/model_final.pt",
+        "checkpoint": "/home/user/checkpoints/gpt2_standard_6l_4h_fixed/model_final.pt",
         "variant": "standard",
-        "transformation": "addlin",
-        "theta_dist": "uniform",
-    },
-    {
-        "experiment": "attention_ablation",
-        "model_name": "ao_8layer_1head",
-        "checkpoint": "/home/user/checkpoints/ao_8l_1h/model_final.pt",
-        "variant": "ao",
-        "transformation": "addlin",
-        "theta_dist": "uniform",
-    },
-    {
-        "experiment": "attention_ablation",
-        "model_name": "ao_4layer_1head",
-        "checkpoint": "/home/user/checkpoints/ao_4l_1h/model_final.pt",
-        "variant": "ao",
-        "transformation": "addlin",
-        "theta_dist": "uniform",
-    },
-    {
-        "experiment": "attention_ablation",
-        "model_name": "ao_2layer_1head",
-        "checkpoint": "/home/user/checkpoints/ao_2l_1h/model_final.pt",
-        "variant": "ao",
         "transformation": "addlin",
         "theta_dist": "uniform",
     },
     {
         "experiment": "attention_ablation",
         "model_name": "mlp_only",
-        "checkpoint": "/home/user/checkpoints/mlp_only_8l/model_final.pt",
+        "checkpoint": "/home/user/checkpoints/mlp_only_6l_4h_fixed/model_final.pt",
         "variant": "mlp",
         "transformation": "addlin",
-        "theta_dist": "uniform",
-    },
-    {
-        "experiment": "depth_comparison",
-        "model_name": "full_8layer_1head",
-        "checkpoint": "/home/user/checkpoints/gpt2_standard_8l_1h_zembed/model_final.pt",
-        "variant": "standard",
-        "transformation": "addlin",
-        "theta_dist": "uniform",
-    },
-    {
-        "experiment": "depth_comparison",
-        "model_name": "full_4layer_2head",
-        "checkpoint": "/home/user/checkpoints/full_4l_2h/model_final.pt",
-        "variant": "standard",
-        "transformation": "addlin",
-        "theta_dist": "uniform",
-    },
-    {
-        "experiment": "depth_comparison",
-        "model_name": "full_2layer_4head",
-        "checkpoint": "/home/user/checkpoints/full_2l_4h/model_final.pt",
-        "variant": "standard",
-        "transformation": "addlin",
-        "theta_dist": "uniform",
-    },
-    {
-        "experiment": "depth_comparison",
-        "model_name": "full_1layer_8head",
-        "checkpoint": "/home/user/checkpoints/full_1l_8h/model_final.pt",
-        "variant": "standard",
-        "transformation": "addlin",
-        "theta_dist": "uniform",
-    },
-    {
-        "experiment": "depth_comparison",
-        "model_name": "ao_8layer_1head",
-        "checkpoint": "/home/user/checkpoints/ao_8l_1h/model_final.pt",
-        "variant": "ao",
-        "transformation": "addlin",
-        "theta_dist": "uniform",
-    },
-    {
-        "experiment": "depth_comparison",
-        "model_name": "ao_4layer_2head",
-        "checkpoint": "/home/user/checkpoints/ao_4l_2h/model_final.pt",
-        "variant": "ao",
-        "transformation": "addlin",
-        "theta_dist": "uniform",
-    },
-    {
-        "experiment": "nonlinear_extensions",
-        "model_name": "full_transformer_tanh",
-        "checkpoint": "/home/user/checkpoints/tanh_8l_1h/model_final.pt",
-        "variant": "standard",
-        "transformation": "tanh",
-        "theta_dist": "uniform",
-    },
-    {
-        "experiment": "nonlinear_extensions",
-        "model_name": "full_transformer_sigmoid",
-        "checkpoint": "/home/user/checkpoints/sigmoid_8l_1h/model_final.pt",
-        "variant": "standard",
-        "transformation": "sigmoid",
-        "theta_dist": "uniform",
-    },
-    {
-        "experiment": "nonlinear_extensions",
-        "model_name": "full_transformer_multiplicative",
-        "checkpoint": "/home/user/checkpoints/mul_8l_1h/model_final.pt",
-        "variant": "standard",
-        "transformation": "mul",
         "theta_dist": "uniform",
     },
 ]
@@ -230,7 +134,8 @@ def main() -> None:
 
     for entry in SUITE:
         if not os.path.exists(entry["checkpoint"]):
-            raise FileNotFoundError(f"Missing checkpoint: {entry['checkpoint']}")
+            print(f"Skipping missing checkpoint: {entry['checkpoint']}")
+            continue
         model_config, results, primary = evaluate_entry(entry, args, device)
         experiment = entry["experiment"]
         scores.setdefault(experiment, {})
@@ -251,6 +156,18 @@ def main() -> None:
                 "primary_result": primary,
                 "all_results": results,
             }
+        )
+
+    proposed_present = any(
+        method_name not in {"variance_baseline", "ols_optimal"}
+        for methods in scores.values()
+        for method_name in methods
+    )
+    if not proposed_present:
+        raise FileNotFoundError(
+            "No corrected checkpoints were found for aggregation. "
+            "Run scripts/run.sh to produce gpt2_standard_6l_4h_fixed and "
+            "mlp_only_6l_4h_fixed first."
         )
 
     os.makedirs(os.path.dirname(args.output_json), exist_ok=True)

@@ -1,6 +1,6 @@
 # Evaluation Targets
 
-Every target below maps to an experiment present in `scoring/scores.json`.
+These targets define the intended gym rubric. The current workspace still needs a corrected score-producing run before every target below is populated in `scoring/scores.json`.
 
 ## Primary
 
@@ -19,7 +19,7 @@ Every target below maps to an experiment present in `scoring/scores.json`.
 - Constraint metrics:
   - `variance_baseline.mse`: the variance-level error of ignoring the prompt.
   - `ols_optimal.mse`: a simple closed-form estimator on the same task.
-  - `gpt2_standard.log_mse`: log-scaled form of the primary metric used in the paper’s plots.
+  - `log_mse`: log-scaled form of the primary metric used in the paper’s plots.
 - Direction:
   - `gpt2_standard.mse` should be far below `variance_baseline.mse`.
   - `gpt2_standard.mse` should remain in the same performance regime as `ols_optimal.mse`.

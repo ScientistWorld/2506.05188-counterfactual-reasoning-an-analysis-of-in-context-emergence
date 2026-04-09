@@ -22,7 +22,7 @@ import numpy as np
 import torch
 import torch.nn as nn
 
-from method.dataset import CounterfactualDataGenerator, effective_support_size
+from data.dataset import CounterfactualDataGenerator, effective_support_size
 from method.model import build_model
 
 

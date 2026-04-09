@@ -14,7 +14,7 @@ python3 -c "import torch; print(f'torch {torch.__version__}, CUDA: {torch.cuda.i
 python3 -c "
 import sys; sys.path.insert(0, '/home/user')
 from method.model import build_model
-from method.dataset import CounterfactualDataGenerator
+from data.dataset import CounterfactualDataGenerator
 model = build_model(n_dims=5, n_positions=50, n_vars=2, d_model=128, n_layer=2, n_head=4, variant='standard')
 gen = CounterfactualDataGenerator(embedding_dim=5, batch_size=4, seed=42)
 seq, target, z = gen.sample_sequence(n_points=5, block_setup=True, constant_z=3)

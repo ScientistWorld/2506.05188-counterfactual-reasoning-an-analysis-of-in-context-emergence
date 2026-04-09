@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "Critical repair run after finding target leakage in the inherited implementation. Retrain the corrected standard Transformer and MLP-only baseline with the proper autoregressive target position, then write fresh scores."
+notes: "Verification found the gym is still missing valid scores. Submit the corrected repair run to produce fresh main-task and MLP-ablation checkpoints, then regenerate scores.json."

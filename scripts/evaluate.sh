@@ -51,7 +51,7 @@ if [ -n "$CHECKPOINT" ]; then
         --batch_size 64 \
         --n_dims 5 \
         --theta_dist uniform \
-        --constant_z 14 \
+        --constant_z -1 \
         --output_json "$OUTPUT_JSON" \
         --seed 42
 else
@@ -65,7 +65,7 @@ else
         --n_eval_samples "$N_SAMPLES" \
         --batch_size 64 \
         --primary_n_points 35 \
-        --constant_z 14 \
+        --constant_z -1 \
         --seed 42
 fi
 

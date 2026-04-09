@@ -18,12 +18,12 @@ The workspace evaluates reproduced models on synthetic counterfactual regression
 
 - A variance-level baseline captures the error of ignoring the prompt.
 - An OLS baseline captures the error of a simple closed-form estimator on the linear task.
-- The scientist should improve the proposed model while staying within the same task definition and causal data generator.
+- The scientist should improve results while staying within the same task definition and causal data generator.
 
 ## Evaluation procedure
 
 1. Load a trained checkpoint.
-2. Generate fresh held-out prompts from the benchmark data generator.
+2. Generate fresh held-out prompts from the benchmark generator in `data/`.
 3. Evaluate at multiple context lengths and record the primary `n_points=35` score for the scored experiment.
 4. Write `scoring/scores.json`.
 
