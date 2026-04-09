@@ -9,6 +9,10 @@
     },
     "ols_optimal": {
       "mse": 0.4739
+    },
+    "full_transformer_multiplicative": {
+      "mse": 2.333926464416436e-05,
+      "log_mse": -10.66536915323455
     }
   },
   "attention_ablation": {
@@ -22,7 +26,7 @@
       "mse": 0.003286
     },
     "ao_2layer_1head": {
-      "mse": 0.003830
+      "mse": 0.00383
     },
     "mlp_only": {
       "mse": 0.007703415411524475

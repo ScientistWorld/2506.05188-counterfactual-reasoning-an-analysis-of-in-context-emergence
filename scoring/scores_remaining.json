@@ -1,8 +1,8 @@
 {
   "counterfactual_regression_main": {
-    "full_transformer_multiplicative": {
-      "mse": 2.333926464416436e-05,
-      "log_mse": -10.66536915323455
+    "ao_2layer_1head": {
+      "mse": 0.0038301849737763403,
+      "log_mse": -5.564842154822244
     }
   }
 }
