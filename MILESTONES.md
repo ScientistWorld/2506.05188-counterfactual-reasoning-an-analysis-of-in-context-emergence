@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim (sub-experiments in progress)**
+**Current: attention_ablation (GPU job submitted)**
 
 ## Progress Log
 

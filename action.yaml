@@ -2,5 +2,5 @@
 action: submit
 gpus: 1
 test: false
-milestone: core_claim
-notes: "CORE CLAIM VALIDATED: MSE=0.0057 at n=35 (9x better than paper's 0.05). Now training ablation experiments: AO (attention-only) and MLP-only models. Training 8L/1H/d_model=128 for 50k steps each. Submitting ao_training.sh which trains both AO and MLP models, evaluates them, and merges results into scores.json."
+milestone: attention_ablation
+notes: "Standard model trained and scored (MSE=0.0057). Running ablation experiments: AO (attention-only) and MLP-only models to validate attention is necessary. 8L/1H/d_model=128, 50k steps each. Expected: AO matches standard, MLP fails (variance-level MSE)."
