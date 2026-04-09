@@ -46,6 +46,8 @@ def parse_args():
     parser.add_argument("--d_model", type=int, default=128)
     parser.add_argument("--n_layer", type=int, default=6)
     parser.add_argument("--n_head", type=int, default=4)
+    parser.add_argument("--resid_dropout", type=float, default=0.0,
+                        help="Residual dropout — paper uses 0.0")
     parser.add_argument("--variant", type=str, default="standard",
                         choices=["standard", "ao", "mlp"])
     # Data
@@ -159,6 +161,7 @@ def main():
         n_head=args.n_head,
         block_setup=True,
         variant=args.variant,
+        resid_dropout=args.resid_dropout,
     ).to(device)
 
     n_params = sum(p.numel() for p in model.parameters())

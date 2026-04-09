@@ -171,6 +171,7 @@ class CounterfactualTransformer(nn.Module):
     Architecture:
     - Token embedding: projects (x,y) values to d_model dimension
     - Positional embeddings
+    - Z token embedding: learns z index representation
     - N layers of transformer blocks (pre-norm)
     - Output: predicts y^CF at the target position
     """
@@ -182,10 +183,11 @@ class CounterfactualTransformer(nn.Module):
         n_vars: int = 2,          # number of variables (x, y) — always 2
         d_model: int = 128,       # transformer hidden dimension
         n_layer: int = 6,         # number of layers
-        n_head: int = 4,          # number of attention heads
+        n_head: int = 4,           # number of attention heads
         block_setup: bool = True,  # data format: block or interleaved
         variant: str = "standard",  # "standard", "ao" (attention-only), "mlp"
         max_seq_len: int = 512,
+        resid_dropout: float = 0.0,  # paper uses 0.0 dropout
     ):
         super().__init__()
         self.n_dims = n_dims
@@ -200,6 +202,10 @@ class CounterfactualTransformer(nn.Module):
         # Input embedding: project from n_dims to d_model
         self.token_embed = TokenEmbedding(n_dims, d_model)
 
+        # Z token embedding: nn.Embedding(n_positions, d_model)
+        self.z_embed = nn.Embedding(n_positions, d_model)
+        nn.init.normal_(self.z_embed.weight, mean=0.0, std=0.02)
+
         # Positional embeddings
         self.pos_embed = PositionalEmbedding(max_seq_len, d_model)
 
@@ -207,11 +213,10 @@ class CounterfactualTransformer(nn.Module):
         self.layers = nn.ModuleList()
         for _ in range(n_layer):
             if variant == "standard":
-                self.layers.append(StandardGPT2Block(d_model, n_head))
+                self.layers.append(StandardGPT2Block(d_model, n_head, resid_dropout=resid_dropout))
             elif variant == "ao":
-                self.layers.append(AttentionOnlyGPT2Block(d_model, n_head))
+                self.layers.append(AttentionOnlyGPT2Block(d_model, n_head, resid_dropout=resid_dropout))
             elif variant == "mlp":
-                # MLP-only: single linear layer per position (no attention)
                 self.layers.append(nn.Sequential(
                     nn.Linear(d_model, d_model * 4),
                     nn.GELU(),
@@ -220,49 +225,48 @@ class CounterfactualTransformer(nn.Module):
             else:
                 raise ValueError(f"Unknown variant: {variant}")
 
-        # Output head: project from d_model back to n_dims
+        # Output head
         self.ln_f = nn.LayerNorm(d_model)
         self.read_out = nn.Linear(d_model, n_dims)
-
-        # Track max sequence length
         self.max_seq_len = max_seq_len
 
+    def _detect_z_indices(self, x: torch.Tensor) -> torch.Tensor:
+        """Detect z token in sequence, return 0-indexed z indices for each sample."""
+        B, seq_len, E = x.shape
+        for pos in range(seq_len):
+            pos_vals = x[:, pos, :]
+            is_z = (pos_vals[:, 0] > 0) & torch.all(torch.abs(pos_vals - pos_vals[:, :1]) < 1e-6, dim=1)
+            if torch.any(is_z):
+                z_vals = pos_vals[:, 0] - 1  # (B,) — 0-indexed, all samples same
+                return z_vals.long()
+        return None
+
     def forward(self, x: torch.Tensor, return_loss: bool = True) -> torch.Tensor:
-        """
-        Forward pass.
-
-        Args:
-            x: Input tensor of shape (batch_size, seq_len, n_dims)
-               Sequence format: [x₁,y₁,...,xₙ,yₙ,z,x^CF,y^CF] (block_setup)
-               Target y^CF is at position -1 in the sequence (model predicts it)
-
-        Returns:
-            predictions: Tensor of shape (batch_size, n_dims) — predicted y^CF
-            loss: MSE loss (if return_loss=True)
-        """
         B, seq_len, _ = x.shape
-
-        # Embed tokens
+        z_indices_detected = self._detect_z_indices(x)
+        if z_indices_detected is None:
+            z_indices_detected = torch.zeros(B, dtype=torch.long, device=x.device)
         h = self.token_embed(x)
+        z_pos = None
+        for pos in range(seq_len):
+            pos_vals = x[:, pos, :]
+            is_z = (pos_vals[:, 0] > 0) & torch.all(torch.abs(pos_vals - pos_vals[:, :1]) < 1e-6, dim=1)
+            if torch.any(is_z):
+                z_pos = pos
+                break
+        if z_pos is not None:
+            z_emb = self.z_embed(z_indices_detected)
+            h[:, z_pos, :] = z_emb
         h = self.pos_embed(h)
-
-        # Transformer layers
         for layer in self.layers:
             if self.variant == "mlp":
-                # MLP-only: apply MLP to each position independently with residual
                 h = h + layer(h)
             else:
-                # Attention-based: pre-norm with residual
                 h = layer(h)
-
         h = self.ln_f(h)
-
-        # Predict at the target position (last position = y^CF)
-        logits = self.read_out(h)  # (B, seq_len, n_dims)
-        pred = logits[:, -1, :]   # (B, n_dims) — predict at last position
-
+        logits = self.read_out(h)
+        pred = logits[:, -1, :]
         if return_loss:
-            # Ground truth is at position -1 of the input sequence
             target = x[:, -1, :]
             loss = nn.functional.mse_loss(pred, target)
             return pred, loss
@@ -291,11 +295,8 @@ def build_model(
     n_head: int = 4,
     block_setup: bool = True,
     variant: str = "standard",
+    resid_dropout: float = 0.0,
 ) -> CounterfactualTransformer:
-    """
-    Build a counterfactual regression model.
-    Alias for CounterfactualTransformer constructor.
-    """
     return CounterfactualTransformer(
         n_dims=n_dims,
         n_positions=n_positions,
@@ -305,4 +306,5 @@ def build_model(
         n_head=n_head,
         block_setup=block_setup,
         variant=variant,
+        resid_dropout=resid_dropout,
     )

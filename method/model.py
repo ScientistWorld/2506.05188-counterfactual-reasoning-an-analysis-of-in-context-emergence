@@ -171,8 +171,14 @@ class CounterfactualTransformer(nn.Module):
     Architecture:
     - Token embedding: projects (x,y) values to d_model dimension
     - Positional embeddings
+    - Z token embedding: learns z index representation
     - N layers of transformer blocks (pre-norm)
     - Output: predicts y^CF at the target position
+
+    Matches the paper's architecture (method/iccr/src/models.py):
+    - _read_in: nn.Linear(n_dims, n_embd) for input tokens
+    - _z_embed: nn.Embedding(n_positions, n_embd) for z token
+    - GPT2Model backbone with configured dropout (0.0)
     """
 
     def __init__(
@@ -182,10 +188,11 @@ class CounterfactualTransformer(nn.Module):
         n_vars: int = 2,          # number of variables (x, y) — always 2
         d_model: int = 128,       # transformer hidden dimension
         n_layer: int = 6,         # number of layers
-        n_head: int = 4,          # number of attention heads
+        n_head: int = 4,           # number of attention heads
         block_setup: bool = True,  # data format: block or interleaved
         variant: str = "standard",  # "standard", "ao" (attention-only), "mlp"
         max_seq_len: int = 512,
+        resid_dropout: float = 0.0,  # paper uses 0.0 dropout
     ):
         super().__init__()
         self.n_dims = n_dims
@@ -200,6 +207,11 @@ class CounterfactualTransformer(nn.Module):
         # Input embedding: project from n_dims to d_model
         self.token_embed = TokenEmbedding(n_dims, d_model)
 
+        # Z token embedding: nn.Embedding(n_positions, d_model)
+        # Paper's _z_embed: nn.Embedding(n_positions, n_embd)
+        self.z_embed = nn.Embedding(n_positions, d_model)
+        nn.init.normal_(self.z_embed.weight, mean=0.0, std=0.02)
+
         # Positional embeddings
         self.pos_embed = PositionalEmbedding(max_seq_len, d_model)
 
@@ -207,9 +219,9 @@ class CounterfactualTransformer(nn.Module):
         self.layers = nn.ModuleList()
         for _ in range(n_layer):
             if variant == "standard":
-                self.layers.append(StandardGPT2Block(d_model, n_head))
+                self.layers.append(StandardGPT2Block(d_model, n_head, resid_dropout=resid_dropout))
             elif variant == "ao":
-                self.layers.append(AttentionOnlyGPT2Block(d_model, n_head))
+                self.layers.append(AttentionOnlyGPT2Block(d_model, n_head, resid_dropout=resid_dropout))
             elif variant == "mlp":
                 # MLP-only: single linear layer per position (no attention)
                 self.layers.append(nn.Sequential(
@@ -227,13 +239,33 @@ class CounterfactualTransformer(nn.Module):
         # Track max sequence length
         self.max_seq_len = max_seq_len
 
+    def _detect_z_indices(self, x: torch.Tensor) -> torch.Tensor:
+        """
+        Detect z token in sequence and return z indices for each sample in the batch.
+        The z token is represented as z_value * ones(E) where z_value = z_index + 1 (1-indexed).
+        We detect it by checking if all E elements of a position are equal and > 0.
+        Returns: (B,) tensor of 0-indexed z indices, or None if no z token found.
+        """
+        B, seq_len, E = x.shape
+        for pos in range(seq_len):
+            pos_vals = x[:, pos, :]  # (B, E)
+            # z token: all elements equal and > 0
+            is_z = (pos_vals[:, 0] > 0) & torch.all(torch.abs(pos_vals - pos_vals[:, :1]) < 1e-6, dim=1)
+            if torch.any(is_z):
+                # z_value is the same for all samples (from constant_z or random)
+                # Extract z value and subtract 1 to get 0-indexed
+                z_vals = pos_vals[:, 0] - 1  # (B,) — 0-indexed z indices
+                return z_vals.long()
+        return None
+
     def forward(self, x: torch.Tensor, return_loss: bool = True) -> torch.Tensor:
         """
         Forward pass.
 
         Args:
             x: Input tensor of shape (batch_size, seq_len, n_dims)
-               Sequence format: [x₁,y₁,...,xₙ,yₙ,z,x^CF,y^CF] (block_setup)
+               Sequence format: [x₁,y₁,...,xₙ,yₙ,z,z*ones,x_cf,y_cf] (block_setup)
+               z token is z_value * ones(E) where z_value = z_index + 1 (1-indexed)
                Target y^CF is at position -1 in the sequence (model predicts it)
 
         Returns:
@@ -242,8 +274,26 @@ class CounterfactualTransformer(nn.Module):
         """
         B, seq_len, _ = x.shape
 
-        # Embed tokens
-        h = self.token_embed(x)
+        # Detect z indices from the z token in the sequence
+        z_indices_detected = self._detect_z_indices(x)  # (B,) or None
+        if z_indices_detected is None:
+            z_indices_detected = torch.zeros(B, dtype=torch.long, device=x.device)
+
+        # Embed all tokens
+        h = self.token_embed(x)  # (B, seq_len, d_model)
+
+        # Replace z token position with z embedding
+        z_pos = None
+        for pos in range(seq_len):
+            pos_vals = x[:, pos, :]
+            is_z = (pos_vals[:, 0] > 0) & torch.all(torch.abs(pos_vals - pos_vals[:, :1]) < 1e-6, dim=1)
+            if torch.any(is_z):
+                z_pos = pos
+                break
+        if z_pos is not None:
+            z_emb = self.z_embed(z_indices_detected)  # (B, d_model)
+            h[:, z_pos, :] = z_emb
+
         h = self.pos_embed(h)
 
         # Transformer layers
@@ -291,6 +341,7 @@ def build_model(
     n_head: int = 4,
     block_setup: bool = True,
     variant: str = "standard",
+    resid_dropout: float = 0.0,
 ) -> CounterfactualTransformer:
     """
     Build a counterfactual regression model.
@@ -305,4 +356,5 @@ def build_model(
         n_head=n_head,
         block_setup=block_setup,
         variant=variant,
+        resid_dropout=resid_dropout,
     )

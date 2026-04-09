@@ -3,4 +3,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "GPU training confirmed working: SPS=128-131, MSE dropped 168→0.23 in 9k steps. Worker died at step 9k. Checkpoints now every 10k steps for fault tolerance. Fresh 100k GPU training. Expected: ~13 min for training + ~3 min for eval. Target: MSE < 0.1 at n=35 (paper: 0.05)."
+notes: "Implemented paper-matched architecture: (1) added nn.Embedding for z token (was z*ones), (2) resid_dropout=0.0 (was 0.1), (3) constant_z=-1 random z (was fixed 14). Training 8-layer/1-head/d_model=128 model. 50k steps. Expect significant improvement over old model's 0.16-0.18 best MSE."
