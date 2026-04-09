@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "Retry environment build without any registry fetch. container.def now bootstraps from the existing local environment/base_container.sif, then reruns the corrected repair job."
+notes: "Retry build with a simple Apptainer library Ubuntu base and OS-only %post; setup.sh still installs Python deps before rerunning the corrected repair job."
