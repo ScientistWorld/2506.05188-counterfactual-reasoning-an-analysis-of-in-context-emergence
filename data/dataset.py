@@ -108,6 +108,76 @@ def compute_theoretical_variance(theta_dist: str = "uniform") -> float:
     return 169.0
 
 
+def evaluate_linear_baselines(
+    n_points: int = 35,
+    n_samples: int = 6400,
+    batch_size: int = 64,
+    embedding_dim: int = 5,
+    theta_dist: str = "uniform",
+    transformation: str = "addlin",
+    constant_z: int = -1,
+    seed: int = 42,
+) -> Dict[str, Dict[str, float]]:
+    """Compute method-agnostic baselines from generated counterfactual tasks.
+
+    The variance baseline predicts the unconditional mean, zero. The OLS
+    baseline estimates beta from each in-context sequence, abducts the indexed
+    factual residual, and uses that residual for the counterfactual prediction.
+    """
+    if transformation != "addlin":
+        raise ValueError("OLS baseline is only defined for the additive linear SCM.")
+
+    gen = CounterfactualDataGenerator(
+        embedding_dim=embedding_dim,
+        batch_size=batch_size,
+        seed=seed,
+        theta_dist=theta_dist,
+        transformation=transformation,
+    )
+    z_arg = constant_z if constant_z > 0 else None
+    zero_losses = []
+    ols_losses = []
+    n_batches = (n_samples + batch_size - 1) // batch_size
+
+    for _ in range(n_batches):
+        seq, target, z_indices = gen.sample_sequence(
+            n_points=n_points,
+            block_setup=True,
+            constant_z=z_arg,
+        )
+        x_vals = seq[:, : 2 * n_points : 2, :]
+        y_vals = seq[:, 1 : 2 * n_points : 2, :]
+        x_cf = seq[:, -2, :]
+
+        zero_losses.append(torch.mean(target.square()).item())
+
+        x_centered = x_vals - x_vals.mean(dim=1, keepdim=True)
+        y_centered = y_vals - y_vals.mean(dim=1, keepdim=True)
+        numerator = torch.sum(x_centered * y_centered, dim=1)
+        denominator = torch.sum(x_centered.square(), dim=1).clamp_min(1e-8)
+        beta_hat = numerator / denominator
+
+        batch_idx = torch.arange(x_vals.shape[0])
+        x_z = x_vals[batch_idx, z_indices]
+        y_z = y_vals[batch_idx, z_indices]
+        u_hat = y_z - beta_hat * x_z
+        ols_pred = beta_hat * x_cf + u_hat
+        ols_losses.append(torch.mean((ols_pred - target).square()).item())
+
+    zero_mse = float(np.mean(zero_losses))
+    ols_mse = float(np.mean(ols_losses))
+    return {
+        "variance_baseline": {
+            "mse": zero_mse,
+            "log_mse": float(np.log(zero_mse + 1e-10)),
+        },
+        "ols_optimal": {
+            "mse": ols_mse,
+            "log_mse": float(np.log(ols_mse + 1e-10)),
+        },
+    }
+
+
 def effective_support_size(n_values: int, dist: str = "uniform", seed: Optional[int] = None) -> float:
     rng = np.random.default_rng(seed)
     if dist == "uniform":

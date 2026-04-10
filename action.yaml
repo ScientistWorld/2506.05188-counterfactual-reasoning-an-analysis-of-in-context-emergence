@@ -3,6 +3,6 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: submit
 gpus: 1
-test: true
+test: false
 milestone: none
-notes: "Retry build with a simple Apptainer library Ubuntu base and OS-only %post; setup.sh still installs Python deps before rerunning the corrected repair job."
+notes: "Run the corrected no-target-leak repair job: train GPT-2 standard and MLP-only baselines, evaluate them, and compute sampled variance/OLS baselines into scoring/scores.json."

@@ -4,6 +4,7 @@
 from data.dataset import (
     CounterfactualDataGenerator,
     compute_theoretical_variance,
+    evaluate_linear_baselines,
     evaluate_model,
     run_full_evaluation,
 )
@@ -11,6 +12,7 @@ from data.dataset import (
 __all__ = [
     "CounterfactualDataGenerator",
     "compute_theoretical_variance",
+    "evaluate_linear_baselines",
     "evaluate_model",
     "run_full_evaluation",
 ]

@@ -11,6 +11,7 @@ data/
 
 # Container artifacts (multi-GB)
 environment/container.sif
+environment/*.sif
 environment/overlay.img
 environment/.setup_wrapper.sh
 environment/.overlay.log

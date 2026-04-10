@@ -5,13 +5,12 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import os
 from datetime import datetime
 
 import torch
 
-from eval.dataset import compute_theoretical_variance, run_full_evaluation
+from eval.dataset import evaluate_linear_baselines, run_full_evaluation
 from eval.model import build_model
 
 
@@ -111,16 +110,16 @@ def main() -> None:
     device = args.device or ("cuda" if os.path.exists("/dev/nvidia0") else "cpu")
 
     scores: dict[str, dict[str, dict[str, float]]] = {
-        "counterfactual_regression_main": {
-            "variance_baseline": {
-                "mse": 169.0,
-                "log_mse": math.log(169.0),
-            },
-            "ols_optimal": {
-                "mse": 0.4739,
-                "log_mse": math.log(0.4739),
-            },
-        }
+        "counterfactual_regression_main": evaluate_linear_baselines(
+            n_points=args.primary_n_points,
+            n_samples=args.n_eval_samples,
+            batch_size=args.batch_size,
+            embedding_dim=5,
+            theta_dist="uniform",
+            transformation="addlin",
+            constant_z=args.constant_z,
+            seed=args.seed,
+        )
     }
     details = {
         "timestamp": str(datetime.now()),

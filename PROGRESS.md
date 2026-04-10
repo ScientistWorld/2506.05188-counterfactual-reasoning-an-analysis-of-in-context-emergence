@@ -9,6 +9,7 @@ Current state: `none`
 - The synthetic task setup, training loop, and evaluation separation are in place.
 - The core implementation now predicts `y^CF` from the `x^CF` token, which matches the original repo’s autoregressive formulation instead of leaking the answer token.
 - A corrected repair run has been prepared in [scripts/run.sh](/home/user/scripts/run.sh) for the main Transformer and the MLP-only baseline.
+- Score aggregation now computes the variance and OLS baselines from generated evaluation samples instead of copying paper-reported numbers into `scores.json`.
 
 ## Results Achieved
 
@@ -20,6 +21,7 @@ Current state: `none`
 - Fixed the target position in [method/model.py](/home/user/method/model.py) and [eval/model.py](/home/user/eval/model.py): prediction now comes from the `x^CF` position, while `y^CF` stays the next-token target.
 - Restored the paper-consistent default of random `z` (`constant_z = -1`) in training and evaluation entrypoints.
 - Replaced the stale verification job script with a corrected repair run that retrains and evaluates fresh checkpoints.
+- Updated the repaired score path so baseline entries in `scoring/scores.json` come from `eval/` computations on the benchmark distribution.
 
 ## What Remains
 

@@ -88,31 +88,9 @@ fi
 
 echo ""
 echo "[$(date)] Consolidating repaired scores..."
-python3 - <<'PY'
-import json
-from pathlib import Path
-
-standard = json.loads(Path('/home/user/scoring/scores_standard_fixed.json').read_text())
-mlp = json.loads(Path('/home/user/scoring/scores_mlp_fixed.json').read_text())
-
-scores = {
-    'counterfactual_regression_main': {
-        **standard.get('counterfactual_regression_main', {}),
-    },
-    'attention_ablation': {
-        **mlp.get('attention_ablation', {}),
-    },
-}
-
-scores['counterfactual_regression_main']['variance_baseline'] = {
-    'mse': 169.0,
-    'log_mse': 5.1298987149230735,
-}
-scores['counterfactual_regression_main']['ols_optimal'] = {
-    'mse': 0.4739,
-    'log_mse': -0.7467589500085945,
-}
-
-Path('/home/user/scoring/scores.json').write_text(json.dumps(scores, indent=2))
-PY
+python3 eval/aggregate_scores.py \
+    --n_eval_samples 6400 --batch_size 64 \
+    --primary_n_points 35 --constant_z -1 \
+    --output_json /home/user/scoring/scores.json \
+    --detail_json /home/user/scoring/scores_detailed.json
 echo "[$(date)] Repair job complete."
