@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: none
-notes: "Final verification found scores.json empty despite a claimed near_complete state; run the corrected no-target-leak repair job to produce valid baseline scores."
+notes: "Fix container build by replacing the unavailable Apptainer library bootstrap with a Docker Ubuntu base, then run the corrected no-target-leak repair job to produce valid scores."

@@ -3,11 +3,10 @@
 # Build:  apptainer build container.sif container.def
 #
 # Keep this limited to OS-level packages. Python packages belong in setup.sh.
-# Use a simple Apptainer library base here to avoid the OCI registry fetch
-# failures seen with docker-based bootstraps and the uid/gid restore failures
-# seen when unpacking a local SIF under fakeroot on this cluster.
+# Use a Docker/OCI base rather than Apptainer's library:// transport. The
+# cluster builder does not have a configured Apptainer library remote.
 
-Bootstrap: library
+Bootstrap: docker
 From: ubuntu:22.04
 
 %post
