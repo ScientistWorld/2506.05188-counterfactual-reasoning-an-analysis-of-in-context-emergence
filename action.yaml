@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: none
-notes: "Run the corrected no-target-leak repair job: train GPT-2 standard and MLP-only baselines, evaluate them, and compute sampled variance/OLS baselines into scoring/scores.json."
+notes: "Final verification found scores.json empty despite a claimed near_complete state; run the corrected no-target-leak repair job to produce valid baseline scores."
