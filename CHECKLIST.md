@@ -26,6 +26,7 @@ Check off items as you complete them. Order doesn't matter — work however make
 - [x] `scripts/reproduce.sh`
 - [x] `scripts/download.sh` (idempotent, size comment at top)
 - [x] `scripts/baseline.sh` (if applicable)
+- `scripts/` coverage is present, but end-to-end validation still depends on the corrected GPU run populating `scoring/scores.json`.
 
 ## Environment
 - [x] `environment/container.def` + `environment/setup.sh`

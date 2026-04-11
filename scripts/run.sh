@@ -8,6 +8,17 @@ cd /home/user
 echo "[$(date)] GPU repair job starting..."
 export PYTHONPATH=/home/user:$PYTHONPATH
 
+run_training() {
+    local exp_name="$1"
+    shift
+    local final_ckpt="/home/user/checkpoints/${exp_name}/model_final.pt"
+    if [ -f "$final_ckpt" ]; then
+        echo "[$(date)] Skipping ${exp_name}; checkpoint already exists."
+        return 0
+    fi
+    python3 method/train.py "$@"
+}
+
 python3 -c "import torch; print(f'torch {torch.__version__}, CUDA: {torch.cuda.is_available()}')" || exit 1
 
 # Quick smoke test
@@ -25,7 +36,7 @@ print(f'Smoke: input={seq.shape}, pred={pred.shape}, loss={loss.item():.4f} -- P
 # Main paper method: full Transformer
 echo ""
 echo "=== Training corrected GPT-2 standard (8L/1H) ==="
-python3 method/train.py \
+run_training "gpt2_standard_8l_1h_fixed" \
     --n_dims 5 --n_positions 50 --d_model 128 \
     --n_layer 8 --n_head 1 \
     --variant standard \
@@ -57,7 +68,7 @@ fi
 # Attention-only ablation
 echo ""
 echo "=== Training corrected AO baseline (8L/1H) ==="
-python3 method/train.py \
+run_training "ao_8l_1h_fixed" \
     --n_dims 5 --n_positions 50 --d_model 128 \
     --n_layer 8 --n_head 1 \
     --variant ao \
@@ -89,7 +100,7 @@ fi
 # Context-blind baseline
 echo ""
 echo "=== Training corrected MLP-only baseline (8L/1H) ==="
-python3 method/train.py \
+run_training "mlp_only_8l_1h_fixed" \
     --n_dims 5 --n_positions 50 --d_model 128 \
     --n_layer 8 --n_head 1 \
     --variant mlp \
@@ -120,9 +131,5 @@ fi
 
 echo ""
 echo "[$(date)] Consolidating repaired scores..."
-python3 eval/aggregate_scores.py \
-    --n_eval_samples 6400 --batch_size 64 \
-    --primary_n_points 35 --constant_z -1 \
-    --output_json /home/user/scoring/scores.json \
-    --detail_json /home/user/scoring/scores_detailed.json
+bash /home/user/scripts/evaluate.sh
 echo "[$(date)] Repair job complete."

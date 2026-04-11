@@ -19,9 +19,20 @@ else
 fi
 echo "Using device: $DEVICE"
 
+run_training() {
+    local exp_name="$1"
+    shift
+    local final_ckpt="/home/user/checkpoints/${exp_name}/model_final.pt"
+    if [ -f "$final_ckpt" ]; then
+        echo "Skipping ${exp_name}; checkpoint already exists."
+        return 0
+    fi
+    python3 method/train.py "$@"
+}
+
 # Train GPT-2 standard model (main experiment)
 echo "Training GPT-2 standard (8L/1H)..."
-python3 method/train.py \
+run_training "gpt2_standard_8l_1h_fixed" \
     --n_dims 5 \
     --n_positions 50 \
     --d_model 128 \
@@ -61,7 +72,7 @@ fi
 
 # Train AO ablation
 echo "Training AO Transformer (8L/1H)..."
-python3 method/train.py \
+run_training "ao_8l_1h_fixed" \
     --n_dims 5 \
     --n_positions 50 \
     --d_model 128 \
@@ -83,5 +94,8 @@ python3 method/train.py \
     --exp_name "ao_8l_1h_fixed" \
     --seed 42 \
     --device $DEVICE
+
+echo "Rebuilding aggregate scores..."
+bash /home/user/scripts/evaluate.sh
 
 echo "Method complete!"

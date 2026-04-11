@@ -8,11 +8,11 @@
 # Key dependencies (installed via setup.sh):
 #   - PyTorch
 #   - NumPy, SciPy
-#   - Transformers (GPT-2 model)
-#   - Pandas, WandB
+#   - Transformers
+#   - Matplotlib, Pandas, Seaborn
 #
-# The paper's code is cloned from https://github.com/mrtzmllr/iccr
-# into method/iccr/ during environment setup.
+# The upstream reference implementation is already vendored in
+# method/iccr/. No runtime download or environment-time clone is needed.
 
 set -e
 

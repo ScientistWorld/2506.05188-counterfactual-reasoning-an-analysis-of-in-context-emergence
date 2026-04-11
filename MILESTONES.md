@@ -19,6 +19,16 @@
 - Reconciled the active scoring target with the repaired submission plan by switching the next job to a consistent 8-layer/1-head standard-vs-attention-only-vs-MLP suite.
 - Updated the reproduction and helper scripts so they point at the corrected checkpoint names and no longer rely on stale fixed-`z` checkpoint evaluation paths.
 
+### [2026-04-11 04:30] - none
+- Tightened paper fidelity before the next GPU run by aligning the local delimiter encoding with the upstream raw 0-based `z` token at position `-3`.
+- Replaced the local MLP-only approximation with a pre-norm residual MLP block and removed the extra final layer norm to better match the released ablation models.
+- Narrowed the active score contract to the main experiment until corrected ablation checkpoints are regenerated on the updated implementation.
+
+### [2026-04-11 02:10] - none
+- Audited the packaging and benchmark hygiene around the corrected run and fixed misleading claims in the download and overview documentation.
+- Corrected the auxiliary experiment script so ablation and nonlinear checkpoints write scores under the right experiment names.
+- Made the active method and submission scripts resumable and confirmed via `bash -n` plus `python validate.py` that the only remaining validator failure is the still-empty `scoring/scores.json`.
+
 ## Stop Justification
 
 Further progress depends on running the corrected implementation on a compute node. No milestone above `none` is justified until the repaired training and evaluation path completes successfully.

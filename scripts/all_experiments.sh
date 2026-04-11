@@ -42,6 +42,7 @@ if [ -f "$CKPT" ]; then
         --constant_z -1 \
         --model_variant ao \
         --model_name ao_8layer_1head \
+        --experiment attention_ablation \
         --output_json /home/user/scoring/scores_ao.json
     echo "AO model complete!"
 fi
@@ -78,6 +79,7 @@ if [ -f "$CKPT" ]; then
         --model_variant mlp \
         --model_type baseline \
         --model_name mlp_only \
+        --experiment attention_ablation \
         --output_json /home/user/scoring/scores_mlp.json
     echo "MLP-only model complete!"
 fi
@@ -113,6 +115,7 @@ if [ -f "$CKPT" ]; then
         --constant_z -1 \
         --model_variant standard \
         --model_name full_transformer_tanh \
+        --experiment nonlinear_extensions \
         --output_json /home/user/scoring/scores_tanh.json
     echo "Tanh model complete!"
 fi
@@ -148,6 +151,7 @@ if [ -f "$CKPT" ]; then
         --constant_z -1 \
         --model_variant standard \
         --model_name full_transformer_sigmoid \
+        --experiment nonlinear_extensions \
         --output_json /home/user/scoring/scores_sigmoid.json
     echo "Sigmoid model complete!"
 fi
@@ -183,6 +187,7 @@ if [ -f "$CKPT" ]; then
         --constant_z -1 \
         --model_variant standard \
         --model_name full_transformer_multiplicative \
+        --experiment nonlinear_extensions \
         --output_json /home/user/scoring/scores_mul.json
     echo "Multiplicative model complete!"
 fi

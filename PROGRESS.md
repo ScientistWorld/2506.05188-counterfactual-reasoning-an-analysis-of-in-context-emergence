@@ -19,21 +19,29 @@ Current state: `none`
 
 ## Issues Fixed In This Turn
 
+- Aligned the local delimiter token with the upstream code: the sequence now stores the raw 0-based `z` index at position `-3` instead of a shifted `z+1` encoding.
+- Replaced the local MLP-only surrogate block with a pre-norm residual MLP block that matches the released ablation more closely.
+- Removed the extra final layer normalization from the local/eval Transformer implementations to better match the released `iccr` models.
 - Fixed the target position in [method/model.py](/home/user/method/model.py) and [eval/model.py](/home/user/eval/model.py): prediction now comes from the `x^CF` position, while `y^CF` stays the next-token target.
 - Restored the paper-consistent default of random `z` (`constant_z = -1`) in training and evaluation entrypoints.
 - Replaced the stale verification job script with a corrected repair run that retrains and evaluates fresh checkpoints.
 - Updated the repaired score path so baseline entries in `scoring/scores.json` come from `eval/` computations on the benchmark distribution.
 - Removed `CUDA_VISIBLE_DEVICES` overrides from helper scripts, changed their eval calls from `constant_z = 14` to `constant_z = -1`, and routed score rebuilding through [scripts/evaluate.sh](/home/user/scripts/evaluate.sh) rather than hardcoded inline JSON.
+- Fixed metadata and packaging drift in the auxiliary scripts: `scripts/download.sh` now reflects the vendored upstream repo and actual dependency set, `scripts/all_experiments.sh` now tags ablation/nonlinear outputs with the correct experiment names, and `briefing/overview.md` no longer overclaims completed reproductions.
+- Made the active run scripts resumable by skipping already-finished checkpoints before retraining, which is important under the 5 GPU-hour budget.
 
 ## What Remains
 
+- Run the corrected main experiment and ablations on the now more faithful local architecture.
 - Run the corrected main experiment, attention-only ablation, and MLP-only baseline on a GPU node.
 - Inspect the corrected MSE values against the variance baseline and the paper’s reported scale.
 - If the fixed run succeeds, update `scoring/scores.json`, milestone tracking, and the broader experiment suite accordingly.
 - Re-run `python validate.py` after the repair job populates `scoring/scores.json`.
+- Tighten `scoring/reference.json` against direct paper values where currently marked as visually approximated.
 
 ## Deviations from Paper
 
 - This workspace uses smaller models than the paper’s largest 12-layer, 8-head GPT-2 configuration to fit the available budget.
 - The current repair run targets the main linear setup first using 8-layer/1-head variants that are closer to the paper’s ablation family than the previous 6-layer/4-head repair plan.
+- The active `scores.json` before the GPU rerun contains only method-agnostic baselines for the main experiment; ablation scores will be restored once corrected checkpoints have been recomputed.
 - Additional depth, diversity, nonlinear, and SDE experiments will only be reinstated after the corrected core pipeline is validated.
