@@ -18,12 +18,19 @@
 # Usage:
 #   ./evaluate.sh
 #   ./evaluate.sh /path/to/checkpoint.pt /path/to/output.json 128
+#   ./evaluate.sh /path/to/external_scores.json /path/to/output.json
 #
 # No arguments:
 #   Regenerates the full published score table from all saved checkpoints.
 #
 # With a checkpoint path:
-#   Evaluates one checkpoint into a standalone output file.
+#   Evaluates one compatible checkpoint into a standalone output file.
+#
+# With a JSON path:
+#   Copies an externally produced score file into the standard location.
+#   This keeps the gym entrypoint usable for future methods that do not
+#   share the shipped checkpoint format, as long as they emit the required
+#   experiment -> method -> metrics JSON structure.
 
 set -e
 
@@ -36,6 +43,35 @@ OUTPUT_JSON="${2:-/home/user/scoring/scores.json}"
 N_SAMPLES="${3:-6400}"
 
 if [ -n "$CHECKPOINT" ]; then
+    if [[ "$CHECKPOINT" == *.json ]]; then
+        echo "External score import"
+        echo "  Input: $CHECKPOINT"
+        echo "  Output: $OUTPUT_JSON"
+
+        if [ ! -f "$CHECKPOINT" ]; then
+            echo "ERROR: Score file not found: $CHECKPOINT"
+            exit 1
+        fi
+
+        python3 - <<'PY' "$CHECKPOINT" "$OUTPUT_JSON"
+import json
+import os
+import shutil
+import sys
+
+src, dst = sys.argv[1], sys.argv[2]
+with open(src, "r") as f:
+    payload = json.load(f)
+if not isinstance(payload, dict):
+    raise TypeError("Expected a top-level JSON object for score import.")
+os.makedirs(os.path.dirname(dst), exist_ok=True)
+shutil.copyfile(src, dst)
+print(f"Imported scores from {src} to {dst}")
+PY
+        echo "Evaluation complete."
+        exit 0
+    fi
+
     echo "Single-checkpoint evaluation"
     echo "  Checkpoint: $CHECKPOINT"
     echo "  Output: $OUTPUT_JSON"

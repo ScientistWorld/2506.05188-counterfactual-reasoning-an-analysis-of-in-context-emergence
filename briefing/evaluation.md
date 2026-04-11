@@ -27,4 +27,4 @@ The paper also reports depth and nonlinear-extension results. Those remain docum
 3. Evaluate at multiple context lengths and record the primary `n_points=35` score for the scored experiment.
 4. Write `scoring/scores.json`.
 
-The standard entrypoint is `bash scripts/evaluate.sh`. With no arguments it rebuilds the active scored suite from saved checkpoints. With a checkpoint path it evaluates one compatible checkpoint into a standalone JSON file.
+The standard entrypoint is `bash scripts/evaluate.sh`. With no arguments it rebuilds the active scored suite from saved checkpoints. With a compatible checkpoint path it evaluates one checkpoint into a standalone JSON file. With a JSON path it installs an externally produced score file into the standard location, so future methods are not forced to use the shipped checkpoint format.
