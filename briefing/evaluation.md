@@ -1,28 +1,29 @@
 # Evaluation
 
-The workspace evaluates candidate methods on synthetic counterfactual regression prompts and reports mean squared error (MSE) on held-out sequences. Lower MSE is better.
+Candidate methods are evaluated on held-out synthetic counterfactual regression prompts. The main reported quantity is mean squared error (MSE) between the predicted and true counterfactual outputs. Lower error is better.
 
-## Primary metric
+## Metrics
 
-- `mse`: mean squared error on the counterfactual target at 35 in-context examples.
-- `log_mse`: natural log of MSE for the main regression experiment, included because the paper reports log-scaled error plots.
+- `mse`: mean squared error on the counterfactual target at the primary scoring setting of 35 in-context examples.
+- `log_mse`: natural log of MSE. This is a supplemental view of the same error scale because the paper plots results on a log axis.
 
-## Active scored experiments
+## Experiment contract
 
-- `counterfactual_regression_main`: main benchmark for counterfactual prediction quality.
-The paper also reports attention ablations, depth comparisons, and nonlinear extensions. Those remain documented in `scoring/reference.json`, but they are not part of the active gym target set until corrected reproduced scores exist for them.
+- `counterfactual_regression_main` is the benchmark’s primary comparison point.
+- Additional reference experiments, such as ablations and nonlinear extensions, are listed in `scoring/reference.json`.
+- The authoritative scored subset for any run is the set of experiments that actually appear in `scoring/scores.json`.
 
-## Baselines and constraints
+## Comparison points
 
-- A variance-level baseline captures the error of ignoring the prompt.
-- An OLS baseline captures the error of a simple closed-form estimator on the linear task.
-- The scientist should improve results while staying within the same task definition and causal data generator.
+- A variance-level guesser captures the error of ignoring the prompt.
+- A simple closed-form regression estimator captures how well the linear task can be solved without a learned in-context mechanism.
+- Any proposed method should be judged against those comparators while staying on the same benchmark definition.
 
 ## Evaluation procedure
 
-1. Load a compatible candidate model or checkpoint.
+1. Load a compatible candidate checkpoint, or produce a score JSON in the required experiment-to-method-to-metrics format.
 2. Generate fresh held-out prompts from the benchmark generator in `data/`.
-3. Evaluate at multiple context lengths and record the primary `n_points=35` score for the scored experiment.
+3. Evaluate the candidate on the benchmark and record the primary `n_points=35` result for each reported experiment.
 4. Write `scoring/scores.json`.
 
-The standard entrypoint is `bash scripts/evaluate.sh`. With no arguments it rebuilds the active scored suite from saved checkpoints. With a compatible checkpoint path it evaluates one checkpoint into a standalone JSON file. With a JSON path it installs an externally produced score file into the standard location, so future methods are not forced to use the shipped checkpoint format.
+The standard entrypoint is `bash scripts/evaluate.sh`. It can evaluate a compatible checkpoint directly or install an externally generated score JSON into the standard location.

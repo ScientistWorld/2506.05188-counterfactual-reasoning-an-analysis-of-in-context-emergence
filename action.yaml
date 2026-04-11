@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
-test: true
+action: done
 milestone: none
-notes: "Smoke-test the new PyTorch runtime container and the corrected 12L/8H linear path: expect torch import, a short 200-step training run, and eval output under /home/user/tmp."
+notes: "Final verification failed the claimed near_complete state: docs and eval metadata were cleaned up, but the canonical scores.json is still empty so the workspace is only a partial gym."

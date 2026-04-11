@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Aggregate the full published score table from saved checkpoints."""
+"""Aggregate the currently reproduced score subset from saved checkpoints."""
 
 from __future__ import annotations
 
@@ -61,7 +61,7 @@ def set_seed(seed: int) -> None:
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Aggregate full ICCR score table")
+    parser = argparse.ArgumentParser(description="Aggregate reproduced ICCR score subset")
     parser.add_argument("--output_json", type=str, default="/home/user/scoring/scores.json")
     parser.add_argument("--detail_json", type=str, default="/home/user/scoring/scores_detailed.json")
     parser.add_argument("--n_eval_samples", type=int, default=6400)
@@ -173,8 +173,8 @@ def main() -> None:
     if not proposed_present:
         raise FileNotFoundError(
             "No corrected checkpoints were found for aggregation. "
-            "Run scripts/run.sh to produce the corrected 8-layer/1-head "
-            "checkpoints first."
+            "Run a training job first so at least one corrected checkpoint "
+            "exists for aggregation."
         )
 
     os.makedirs(os.path.dirname(args.output_json), exist_ok=True)

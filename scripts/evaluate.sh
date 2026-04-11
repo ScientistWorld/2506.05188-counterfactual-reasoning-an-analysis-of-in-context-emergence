@@ -21,7 +21,9 @@
 #   ./evaluate.sh /path/to/external_scores.json /path/to/output.json
 #
 # No arguments:
-#   Regenerates the full published score table from all saved checkpoints.
+#   Aggregates whatever reproduced checkpoints are currently available into the
+#   canonical score file. This is intentionally limited to the subset covered by
+#   the shipped aggregation code and saved checkpoints.
 #
 # With a checkpoint path:
 #   Evaluates one compatible checkpoint into a standalone output file.
@@ -93,7 +95,7 @@ PY
         --output_json "$OUTPUT_JSON" \
         --seed 42
 else
-    echo "Full-suite evaluation"
+    echo "Aggregate evaluation from available checkpoints"
     echo "  Output: $OUTPUT_JSON"
     echo "  Samples per model: $N_SAMPLES"
 
