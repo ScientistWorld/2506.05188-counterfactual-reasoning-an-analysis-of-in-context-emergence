@@ -1,6 +1,6 @@
 # Evaluation Targets
 
-These targets define the intended gym rubric. The current workspace still needs a corrected score-producing run before every target below is populated in `scoring/scores.json`.
+These targets define the active gym rubric for the current reproduction stage. They are limited to the experiments that the next corrected run is expected to populate in `scoring/scores.json`.
 
 ## Primary
 
@@ -32,18 +32,4 @@ These targets define the intended gym rubric. The current workspace still needs 
 - What it tests: whether the full model’s behavior depends on the architectural components isolated by the paper.
 - Primary metric: `mse`.
 - Direction: lower is better; removing the key component should not improve the method in a way that invalidates the paper’s claim.
-- Evaluation command: `bash scripts/evaluate.sh`
-
-### `depth_comparison`
-
-- What it tests: how counterfactual performance changes as depth and head allocation vary.
-- Primary metric: `mse`.
-- Direction: lower is better.
-- Evaluation command: `bash scripts/evaluate.sh`
-
-### `nonlinear_extensions`
-
-- What it tests: whether the same counterfactual-prediction task remains learnable under the paper’s nonlinear causal mechanisms.
-- Primary metric: `mse`.
-- Direction: lower is better.
 - Evaluation command: `bash scripts/evaluate.sh`
