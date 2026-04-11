@@ -13,7 +13,7 @@ def set_seed(seed=42):
     random.seed(seed); np.random.seed(seed)
     torch.manual_seed(seed); torch.cuda.manual_seed_all(seed)
 
-ckpt_dir = "/home/user/checkpoints/gpt2_standard_6l_4h"
+ckpt_dir = "/home/user/checkpoints/gpt2_standard_8l_1h_fixed"
 device = "cuda" if (torch.cuda.is_available() or os.path.exists("/dev/nvidia0")) else "cpu"
 print(f"Device: {device}")
 
@@ -21,7 +21,7 @@ config = {
     "n_dims": 5,
     "theta_dist": "uniform",
     "transformation": "addlin",
-    "constant_z": 14,
+    "constant_z": -1,
 }
 
 checkpoints = sorted([f for f in os.listdir(ckpt_dir) if f.endswith(".pt") and f.startswith("model_step")])

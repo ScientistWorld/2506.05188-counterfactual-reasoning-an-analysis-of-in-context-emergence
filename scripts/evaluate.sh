@@ -9,9 +9,10 @@
 # this script to evaluate their results.
 #
 # OUTPUT CONTRACT: This script MUST write scoring/scores.json containing
-# a JSON dict nested by experiment, e.g.:
-#   {"counterfactual_regression_main": {"mse_35_examples": 0.05}}
-# Experiment and metric names must match the keys in scoring/reference.json.
+# a JSON dict nested by experiment -> method -> metrics, e.g.:
+#   {"counterfactual_regression_main": {"gpt2_standard": {"mse": 0.05}}}
+# Experiment, method, and metric names must match the keys used in
+# scoring/reference.json whenever the reproduction covers the same item.
 # This file is read by the system for automated comparison.
 #
 # Usage:

@@ -1,5 +1,6 @@
 #!/bin/bash
-# Run the paper's proposed method — GPT-2 Transformer on counterfactual regression.
+# Run the paper's proposed method slice used by the current workspace:
+# corrected 8-layer/1-head full Transformer plus attention-only ablation.
 #
 # Usage:
 #   bash scripts/method.sh
@@ -19,13 +20,13 @@ fi
 echo "Using device: $DEVICE"
 
 # Train GPT-2 standard model (main experiment)
-echo "Training GPT-2 standard..."
+echo "Training GPT-2 standard (8L/1H)..."
 python3 method/train.py \
     --n_dims 5 \
     --n_positions 50 \
     --d_model 128 \
-    --n_layer 6 \
-    --n_head 4 \
+    --n_layer 8 \
+    --n_head 1 \
     --variant standard \
     --theta_dist uniform \
     --transformation addlin \
@@ -39,12 +40,12 @@ python3 method/train.py \
     --log_every 500 \
     --n_eval_samples 6400 \
     --output_dir /home/user/checkpoints \
-    --exp_name "gpt2_standard_6l_4h" \
+    --exp_name "gpt2_standard_8l_1h_fixed" \
     --seed 42 \
     --device $DEVICE
 
 # Evaluate the trained model
-CKPT="/home/user/checkpoints/gpt2_standard_6l_4h/model_final.pt"
+CKPT="/home/user/checkpoints/gpt2_standard_8l_1h_fixed/model_final.pt"
 if [ -f "$CKPT" ]; then
     echo "Evaluating GPT-2 standard..."
     python3 eval/evaluate.py \
@@ -57,5 +58,30 @@ if [ -f "$CKPT" ]; then
         --output_json /home/user/scoring/scores.json \
         --seed 42
 fi
+
+# Train AO ablation
+echo "Training AO Transformer (8L/1H)..."
+python3 method/train.py \
+    --n_dims 5 \
+    --n_positions 50 \
+    --d_model 128 \
+    --n_layer 8 \
+    --n_head 1 \
+    --variant ao \
+    --theta_dist uniform \
+    --transformation addlin \
+    --constant_z -1 \
+    --train_steps 50000 \
+    --batch_size 64 \
+    --learning_rate 0.0001 \
+    --weight_decay 0.01 \
+    --eval_every 2000 \
+    --save_every 10000 \
+    --log_every 500 \
+    --n_eval_samples 6400 \
+    --output_dir /home/user/checkpoints \
+    --exp_name "ao_8l_1h_fixed" \
+    --seed 42 \
+    --device $DEVICE
 
 echo "Method complete!"

@@ -26,7 +26,7 @@ echo ""
 echo ">>> Step 1: Running baselines..."
 bash scripts/baseline.sh
 
-# Step 2: Run the paper's method (GPT-2 Transformer)
+# Step 2: Run the paper's method slice (full + AO Transformers)
 echo ""
 echo ">>> Step 2: Running paper's method..."
 bash scripts/method.sh

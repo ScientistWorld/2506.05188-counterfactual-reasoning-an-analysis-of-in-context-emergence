@@ -18,7 +18,7 @@ SUITE = [
     {
         "experiment": "counterfactual_regression_main",
         "model_name": "gpt2_standard",
-        "checkpoint": "/home/user/checkpoints/gpt2_standard_6l_4h_fixed/model_final.pt",
+        "checkpoint": "/home/user/checkpoints/gpt2_standard_8l_1h_fixed/model_final.pt",
         "variant": "standard",
         "transformation": "addlin",
         "theta_dist": "uniform",
@@ -26,15 +26,23 @@ SUITE = [
     {
         "experiment": "attention_ablation",
         "model_name": "gpt2_standard",
-        "checkpoint": "/home/user/checkpoints/gpt2_standard_6l_4h_fixed/model_final.pt",
+        "checkpoint": "/home/user/checkpoints/gpt2_standard_8l_1h_fixed/model_final.pt",
         "variant": "standard",
         "transformation": "addlin",
         "theta_dist": "uniform",
     },
     {
         "experiment": "attention_ablation",
+        "model_name": "ao_8layer_1head",
+        "checkpoint": "/home/user/checkpoints/ao_8l_1h_fixed/model_final.pt",
+        "variant": "ao",
+        "transformation": "addlin",
+        "theta_dist": "uniform",
+    },
+    {
+        "experiment": "attention_ablation",
         "model_name": "mlp_only",
-        "checkpoint": "/home/user/checkpoints/mlp_only_6l_4h_fixed/model_final.pt",
+        "checkpoint": "/home/user/checkpoints/mlp_only_8l_1h_fixed/model_final.pt",
         "variant": "mlp",
         "transformation": "addlin",
         "theta_dist": "uniform",
@@ -165,8 +173,8 @@ def main() -> None:
     if not proposed_present:
         raise FileNotFoundError(
             "No corrected checkpoints were found for aggregation. "
-            "Run scripts/run.sh to produce gpt2_standard_6l_4h_fixed and "
-            "mlp_only_6l_4h_fixed first."
+            "Run scripts/run.sh to produce the corrected 8-layer/1-head "
+            "checkpoints first."
         )
 
     os.makedirs(os.path.dirname(args.output_json), exist_ok=True)

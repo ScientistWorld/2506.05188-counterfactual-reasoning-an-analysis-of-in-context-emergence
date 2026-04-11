@@ -1,18 +1,18 @@
 # Evaluation
 
-The workspace evaluates reproduced models on synthetic counterfactual regression prompts and reports mean squared error (MSE) on held-out sequences. Lower MSE is better.
+The workspace evaluates candidate methods on synthetic counterfactual regression prompts and reports mean squared error (MSE) on held-out sequences. Lower MSE is better.
 
 ## Primary metric
 
 - `mse`: mean squared error on the counterfactual target at 35 in-context examples.
 - `log_mse`: natural log of MSE for the main regression experiment, included because the paper reports log-scaled error plots.
 
-## Scored experiments
+## Active scored experiments
 
 - `counterfactual_regression_main`: main benchmark for counterfactual prediction quality.
 - `attention_ablation`: compares models after removing or isolating architectural components.
-- `depth_comparison`: compares different depth/head allocations at fixed task setup.
-- `nonlinear_extensions`: tests the same counterfactual-prediction problem under alternative causal transformations.
+
+The paper also reports depth and nonlinear-extension results. Those remain documented in `scoring/reference.json`, but they are not part of the active gym target set until corrected reproduced scores exist for them.
 
 ## Baselines and constraints
 
@@ -22,9 +22,9 @@ The workspace evaluates reproduced models on synthetic counterfactual regression
 
 ## Evaluation procedure
 
-1. Load a trained checkpoint.
+1. Load a compatible candidate model or checkpoint.
 2. Generate fresh held-out prompts from the benchmark generator in `data/`.
 3. Evaluate at multiple context lengths and record the primary `n_points=35` score for the scored experiment.
 4. Write `scoring/scores.json`.
 
-The standard entrypoint is `bash scripts/evaluate.sh`. With no arguments it rebuilds the full scored suite from the saved checkpoints. With a checkpoint path it evaluates one checkpoint into a standalone JSON file.
+The standard entrypoint is `bash scripts/evaluate.sh`. With no arguments it rebuilds the active scored suite from saved checkpoints. With a checkpoint path it evaluates one compatible checkpoint into a standalone JSON file.

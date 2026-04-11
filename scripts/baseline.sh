@@ -27,13 +27,13 @@ echo "Using device: $DEVICE"
 
 # Baseline: MLP-only Transformer (should fail at variance level)
 # Per the paper: MLP-only cannot perform counterfactual reasoning and stays at Var(Y^CF) ≈ 169
-echo "=== Training MLP-only baseline ==="
+echo "=== Training MLP-only baseline (8L/1H) ==="
 python3 method/train.py \
     --n_dims 5 \
     --n_positions 50 \
     --d_model 128 \
-    --n_layer 6 \
-    --n_head 4 \
+    --n_layer 8 \
+    --n_head 1 \
     --variant mlp \
     --theta_dist uniform \
     --transformation addlin \
@@ -47,12 +47,12 @@ python3 method/train.py \
     --log_every 500 \
     --n_eval_samples 6400 \
     --output_dir /home/user/checkpoints \
-    --exp_name "mlp_only_6l_4h" \
+    --exp_name "mlp_only_8l_1h_fixed" \
     --seed 42 \
     --device $DEVICE
 
 # Evaluate MLP-only
-MLP_CKPT="/home/user/checkpoints/mlp_only_6l_4h/model_final.pt"
+MLP_CKPT="/home/user/checkpoints/mlp_only_8l_1h_fixed/model_final.pt"
 if [ -f "$MLP_CKPT" ]; then
     echo "Evaluating MLP-only..."
     python3 eval/evaluate.py \
@@ -62,7 +62,10 @@ if [ -f "$MLP_CKPT" ]; then
         --n_dims 5 \
         --theta_dist uniform \
         --constant_z -1 \
-        --output_json /home/user/scoring/scores_mlp.json \
+        --model_variant mlp \
+        --model_name mlp_only \
+        --experiment attention_ablation \
+        --output_json /home/user/scoring/scores_mlp_fixed.json \
         --seed 42
 fi
 

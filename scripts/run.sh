@@ -1,7 +1,7 @@
 #!/bin/bash
-# GPU repair job: retrain the corrected autoregressive setup and a context-blind baseline.
-# This job verifies that the fixed implementation really performs counterfactual
-# prediction without target leakage.
+# GPU repair job: retrain the corrected autoregressive setup for a coherent
+# paper-aligned ablation slice: full Transformer, attention-only Transformer,
+# and MLP-only Transformer, all with 8 layers / 1 head.
 set -e
 cd /home/user
 
@@ -22,12 +22,12 @@ pred, loss = model(seq)
 print(f'Smoke: input={seq.shape}, pred={pred.shape}, loss={loss.item():.4f} -- PASSED')
 "
 
-# Main paper method
+# Main paper method: full Transformer
 echo ""
-echo "=== Training corrected GPT-2 standard ==="
+echo "=== Training corrected GPT-2 standard (8L/1H) ==="
 python3 method/train.py \
     --n_dims 5 --n_positions 50 --d_model 128 \
-    --n_layer 6 --n_head 4 \
+    --n_layer 8 --n_head 1 \
     --variant standard \
     --theta_dist uniform --transformation addlin \
     --constant_z -1 --resid_dropout 0.0 \
@@ -38,13 +38,13 @@ python3 method/train.py \
     --log_every 500 \
     --n_eval_samples 1280 \
     --output_dir /home/user/checkpoints \
-    --exp_name "gpt2_standard_6l_4h_fixed" \
+    --exp_name "gpt2_standard_8l_1h_fixed" \
     --seed 42 --device cuda
 
-if [ -f "/home/user/checkpoints/gpt2_standard_6l_4h_fixed/model_final.pt" ]; then
+if [ -f "/home/user/checkpoints/gpt2_standard_8l_1h_fixed/model_final.pt" ]; then
     echo "[$(date)] Evaluating corrected GPT-2 standard..."
     python3 eval/evaluate.py \
-        --checkpoint /home/user/checkpoints/gpt2_standard_6l_4h_fixed/model_final.pt \
+        --checkpoint /home/user/checkpoints/gpt2_standard_8l_1h_fixed/model_final.pt \
         --n_eval_samples 6400 --batch_size 64 \
         --n_dims 5 --theta_dist uniform \
         --transformation addlin --constant_z -1 \
@@ -54,12 +54,44 @@ if [ -f "/home/user/checkpoints/gpt2_standard_6l_4h_fixed/model_final.pt" ]; the
     echo "[$(date)] corrected GPT-2 standard done"
 fi
 
-# Context-blind baseline
+# Attention-only ablation
 echo ""
-echo "=== Training corrected MLP-only baseline ==="
+echo "=== Training corrected AO baseline (8L/1H) ==="
 python3 method/train.py \
     --n_dims 5 --n_positions 50 --d_model 128 \
-    --n_layer 6 --n_head 4 \
+    --n_layer 8 --n_head 1 \
+    --variant ao \
+    --theta_dist uniform --transformation addlin \
+    --constant_z -1 --resid_dropout 0.0 \
+    --train_steps 50000 --batch_size 64 \
+    --learning_rate 0.0001 --weight_decay 0.01 \
+    --warmup_steps 500 \
+    --eval_every 5000 --save_every 10000 \
+    --log_every 500 \
+    --n_eval_samples 1280 \
+    --output_dir /home/user/checkpoints \
+    --exp_name "ao_8l_1h_fixed" \
+    --seed 42 --device cuda
+
+if [ -f "/home/user/checkpoints/ao_8l_1h_fixed/model_final.pt" ]; then
+    echo "[$(date)] Evaluating corrected AO baseline..."
+    python3 eval/evaluate.py \
+        --checkpoint /home/user/checkpoints/ao_8l_1h_fixed/model_final.pt \
+        --n_eval_samples 6400 --batch_size 64 \
+        --n_dims 5 --theta_dist uniform \
+        --transformation addlin --constant_z -1 \
+        --model_variant ao --model_name ao_8layer_1head \
+        --experiment attention_ablation \
+        --output_json /home/user/scoring/scores_ao_fixed.json
+    echo "[$(date)] corrected AO baseline done"
+fi
+
+# Context-blind baseline
+echo ""
+echo "=== Training corrected MLP-only baseline (8L/1H) ==="
+python3 method/train.py \
+    --n_dims 5 --n_positions 50 --d_model 128 \
+    --n_layer 8 --n_head 1 \
     --variant mlp \
     --theta_dist uniform --transformation addlin \
     --constant_z -1 --resid_dropout 0.0 \
@@ -70,13 +102,13 @@ python3 method/train.py \
     --log_every 500 \
     --n_eval_samples 1280 \
     --output_dir /home/user/checkpoints \
-    --exp_name "mlp_only_6l_4h_fixed" \
+    --exp_name "mlp_only_8l_1h_fixed" \
     --seed 42 --device cuda
 
-if [ -f "/home/user/checkpoints/mlp_only_6l_4h_fixed/model_final.pt" ]; then
+if [ -f "/home/user/checkpoints/mlp_only_8l_1h_fixed/model_final.pt" ]; then
     echo "[$(date)] Evaluating corrected MLP-only baseline..."
     python3 eval/evaluate.py \
-        --checkpoint /home/user/checkpoints/mlp_only_6l_4h_fixed/model_final.pt \
+        --checkpoint /home/user/checkpoints/mlp_only_8l_1h_fixed/model_final.pt \
         --n_eval_samples 6400 --batch_size 64 \
         --n_dims 5 --theta_dist uniform \
         --transformation addlin --constant_z -1 \

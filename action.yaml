@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: none
-notes: "Run the corrected no-target-leak repair job for the main Transformer and MLP-only baseline, with helper scripts cleaned to avoid fixed-z evaluation, manual GPU pinning, and hardcoded score merges."
+notes: "Run the corrected no-target-leak 8-layer/1-head suite: full Transformer for the main claim, plus attention-only and MLP-only ablations, then rebuild scores.json from the active evaluation harness."
