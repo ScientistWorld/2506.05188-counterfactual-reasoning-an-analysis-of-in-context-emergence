@@ -3,13 +3,11 @@
 # Build:  apptainer build container.sif container.def
 #
 # Keep this limited to OS-level packages. Python packages belong in setup.sh.
-# Use a minimal Python base to stay within the builder's disk quota.
+# Bootstrap from the small prebuilt local SIF in this workspace so the
+# scheduler does not need to unpack a larger Docker base under tight quota.
 
-Bootstrap: docker
-From: python:3.10-slim
-
-%post
-    ln -sf /usr/local/bin/python3 /usr/local/bin/python || true
+Bootstrap: localimage
+From: /home/user/environment/bootstrap_base.sif
 
 %environment
     export HOME=/home/user
