@@ -78,8 +78,8 @@ class CounterfactualDataGenerator:
         x_cf = torch.from_numpy(x_cf)
 
         z_for_sample = constant_z if constant_z is not None else self.constant_z
-        if z_for_sample is not None and z_for_sample > 0:
-            z_val = min(z_for_sample - 1, n_points - 1)
+        if z_for_sample is not None and z_for_sample >= 0:
+            z_val = min(z_for_sample, n_points - 1)
             z_indices = torch.full((batch_size,), max(0, z_val), dtype=torch.long)
         else:
             z_indices = torch.randint(0, n_points, (batch_size,))
@@ -94,7 +94,7 @@ class CounterfactualDataGenerator:
         for i in range(n_points):
             seq_parts.append(x_vals[:, i])
             seq_parts.append(y_vals[:, i])
-        z_token = (z_indices.float().unsqueeze(1) + 1) * torch.ones(batch_size, emb_dim)
+        z_token = z_indices.float().unsqueeze(1) * torch.ones(batch_size, emb_dim)
         seq_parts.append(z_token)
         seq_parts.append(x_cf)
         seq_parts.append(y_cf)
@@ -134,7 +134,7 @@ def evaluate_linear_baselines(
         theta_dist=theta_dist,
         transformation=transformation,
     )
-    z_arg = constant_z if constant_z > 0 else None
+    z_arg = constant_z if constant_z >= 0 else None
     zero_losses = []
     ols_losses = []
     n_batches = (n_samples + batch_size - 1) // batch_size
@@ -246,7 +246,7 @@ def run_full_evaluation(
         transformation=config.get("transformation", "addlin"),
     )
     constant_z = config.get("constant_z", -1)
-    data_gen.constant_z = constant_z if constant_z > 0 else None
+    data_gen.constant_z = constant_z if constant_z >= 0 else None
 
     results = {}
     for n_points in [5, 10, 15, 20, 25, 30, 35, 40, 45, 50]:

@@ -80,7 +80,7 @@ def main() -> None:
         "n_dims": args.n_dims or model_config.get("n_dims", 5),
         "theta_dist": args.theta_dist or model_config.get("theta_dist", "uniform"),
         "transformation": args.transformation or model_config.get("transformation", "addlin"),
-        "constant_z": args.constant_z if args.constant_z > 0 else model_config.get("constant_z", -1),
+        "constant_z": args.constant_z if args.constant_z >= 0 else model_config.get("constant_z", -1),
     }
 
     results = run_full_evaluation(

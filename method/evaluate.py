@@ -96,7 +96,7 @@ def main():
     n_positions = config.get("n_positions", 50)
     theta_dist = args.theta_dist if args.theta_dist else config.get("theta_dist", "uniform")
     transformation = config.get("transformation", "addlin")
-    constant_z = args.constant_z if args.constant_z > 0 else config.get("constant_z", -1)
+    constant_z = args.constant_z if args.constant_z >= 0 else config.get("constant_z", -1)
 
     print(f"Model config: variant={variant}, n_dims={n_dims}, d_model={d_model}, "
           f"n_layer={n_layer}, n_head={n_head}, theta_dist={theta_dist}")
@@ -123,7 +123,7 @@ def main():
         theta_dist=theta_dist,
         transformation=transformation,
     )
-    data_gen.constant_z = constant_z if constant_z > 0 else None
+    data_gen.constant_z = constant_z if constant_z >= 0 else None
 
     # Determine n_points values to evaluate
     if args.eval_n_points:

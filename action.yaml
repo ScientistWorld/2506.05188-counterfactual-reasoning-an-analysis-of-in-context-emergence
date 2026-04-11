@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: none
-notes: "Run the corrected no-target-leak 8-layer/1-head suite with resumable scripts: full Transformer for the main claim, plus attention-only and MLP-only ablations, then rebuild scoring/scores.json through scripts/evaluate.sh."
+notes: "Retry the corrected 8-layer/1-head training suite using a slimmer Ubuntu base plus uv-managed Python environment, then rebuild scoring/scores.json through scripts/evaluate.sh."

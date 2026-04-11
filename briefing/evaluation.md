@@ -10,9 +10,7 @@ The workspace evaluates candidate methods on synthetic counterfactual regression
 ## Active scored experiments
 
 - `counterfactual_regression_main`: main benchmark for counterfactual prediction quality.
-- `attention_ablation`: compares models after removing or isolating architectural components.
-
-The paper also reports depth and nonlinear-extension results. Those remain documented in `scoring/reference.json`, but they are not part of the active gym target set until corrected reproduced scores exist for them.
+The paper also reports attention ablations, depth comparisons, and nonlinear extensions. Those remain documented in `scoring/reference.json`, but they are not part of the active gym target set until corrected reproduced scores exist for them.
 
 ## Baselines and constraints
 

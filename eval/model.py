@@ -164,6 +164,23 @@ class StandardGPT2Block(nn.Module):
         return x
 
 
+class MLPOnlyGPT2Block(nn.Module):
+    """GPT-2 MLP block without self-attention, matching the paper's ablation."""
+
+    def __init__(self, d_model: int, mlp_ratio: float = 4.0, resid_dropout: float = 0.1):
+        super().__init__()
+        self.ln_1 = nn.LayerNorm(d_model)
+        self.mlp = nn.Sequential(
+            nn.Linear(d_model, int(d_model * mlp_ratio)),
+            nn.GELU(),
+            nn.Linear(int(d_model * mlp_ratio), d_model),
+            nn.Dropout(resid_dropout),
+        )
+
+    def forward(self, x):
+        return x + self.mlp(self.ln_1(x))
+
+
 class CounterfactualTransformer(nn.Module):
     """
     GPT-2-style Transformer for counterfactual regression.
@@ -217,50 +234,30 @@ class CounterfactualTransformer(nn.Module):
             elif variant == "ao":
                 self.layers.append(AttentionOnlyGPT2Block(d_model, n_head, resid_dropout=resid_dropout))
             elif variant == "mlp":
-                self.layers.append(nn.Sequential(
-                    nn.Linear(d_model, d_model * 4),
-                    nn.GELU(),
-                    nn.Linear(d_model * 4, d_model),
-                ))
+                self.layers.append(MLPOnlyGPT2Block(d_model, resid_dropout=resid_dropout))
             else:
                 raise ValueError(f"Unknown variant: {variant}")
 
         # Output head
-        self.ln_f = nn.LayerNorm(d_model)
+        self.ln_f = nn.Identity()
         self.read_out = nn.Linear(d_model, n_dims)
         self.max_seq_len = max_seq_len
 
-    def _detect_z_indices(self, x: torch.Tensor) -> torch.Tensor:
-        """Detect z token in sequence, return 0-indexed z indices for each sample."""
-        B, seq_len, E = x.shape
-        for pos in range(seq_len):
-            pos_vals = x[:, pos, :]
-            is_z = (pos_vals[:, 0] > 0) & torch.all(torch.abs(pos_vals - pos_vals[:, :1]) < 1e-6, dim=1)
-            if torch.any(is_z):
-                z_vals = pos_vals[:, 0] - 1  # (B,) — 0-indexed, all samples same
-                return z_vals.long()
-        return None
+    def _get_z_data(self, x: torch.Tensor) -> torch.Tensor:
+        """In block setup, the delimiter token is fixed at position -3."""
+        return x[:, -3, :]
 
     def forward(self, x: torch.Tensor, return_loss: bool = True) -> torch.Tensor:
         B, seq_len, _ = x.shape
-        z_indices_detected = self._detect_z_indices(x)
-        if z_indices_detected is None:
-            z_indices_detected = torch.zeros(B, dtype=torch.long, device=x.device)
+        z_data = self._get_z_data(x)
+        z_indices = z_data[:, 0].long()
         h = self.token_embed(x)
-        z_pos = None
-        for pos in range(seq_len):
-            pos_vals = x[:, pos, :]
-            is_z = (pos_vals[:, 0] > 0) & torch.all(torch.abs(pos_vals - pos_vals[:, :1]) < 1e-6, dim=1)
-            if torch.any(is_z):
-                z_pos = pos
-                break
-        if z_pos is not None:
-            z_emb = self.z_embed(z_indices_detected)
-            h[:, z_pos, :] = z_emb
+        z_emb = self.z_embed(z_indices)
+        h[:, -3, :] = z_emb
         h = self.pos_embed(h)
         for layer in self.layers:
             if self.variant == "mlp":
-                h = h + layer(h)
+                h = layer(h)
             else:
                 h = layer(h)
         h = self.ln_f(h)

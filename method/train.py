@@ -56,7 +56,7 @@ def parse_args():
     parser.add_argument("--transformation", type=str, default="addlin",
                         choices=["addlin", "mul", "tanh", "sigmoid"])
     parser.add_argument("--constant_z", type=int, default=-1,
-                        help="Use fixed z index (0-based paper delimiter value + 1), or -1 for random")
+                        help="Use fixed 0-based z index, or -1 for random")
     # Training
     parser.add_argument("--train_steps", type=int, default=50000)
     parser.add_argument("--batch_size", type=int, default=64)
@@ -104,7 +104,7 @@ def evaluate(model, data_generator, n_samples: int, batch_size: int, device: str
             seq, target, z_indices = data_gen_eval.sample_sequence(
                 n_points=n_points,
                 block_setup=True,
-                constant_z=data_generator.constant_z if data_generator.constant_z else None,
+                constant_z=data_generator.constant_z if data_generator.constant_z is not None else None,
             )
             seq = seq.to(device)
             target = target.to(device)
@@ -141,7 +141,7 @@ def main():
         json.dump(vars(args), f, indent=2)
 
     # Data generator
-    z_for_gen = args.constant_z if args.constant_z > 0 else None
+    z_for_gen = args.constant_z if args.constant_z >= 0 else None
     data_gen = CounterfactualDataGenerator(
         embedding_dim=args.n_dims,
         batch_size=args.batch_size,
