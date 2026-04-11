@@ -10,9 +10,10 @@ set -e
 cd /home/user
 
 export PYTHONPATH=/home/user:$PYTHONPATH
+source /home/user/scripts/python_env.sh
 
 # Check for GPU
-if python3 -c "import torch; assert torch.cuda.is_available()" 2>/dev/null; then
+if "${PYTHON_BIN}" -c "import torch; assert torch.cuda.is_available()" 2>/dev/null; then
     DEVICE="cuda"
 else
     DEVICE="cpu"
@@ -27,7 +28,7 @@ run_training() {
         echo "Skipping ${exp_name}; checkpoint already exists."
         return 0
     fi
-    python3 method/train.py "$@"
+    "${PYTHON_BIN}" method/train.py "$@"
 }
 
 # Train GPT-2 standard model (main experiment)
@@ -59,7 +60,7 @@ run_training "gpt2_standard_8l_1h_fixed" \
 CKPT="/home/user/checkpoints/gpt2_standard_8l_1h_fixed/model_final.pt"
 if [ -f "$CKPT" ]; then
     echo "Evaluating GPT-2 standard..."
-    python3 eval/evaluate.py \
+    "${PYTHON_BIN}" eval/evaluate.py \
         --checkpoint "$CKPT" \
         --n_eval_samples 6400 \
         --batch_size 64 \

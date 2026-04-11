@@ -34,6 +34,11 @@
 - Tightened the gym-facing constraints and direction documents so from-scratch scientist agents are not told the paper’s architecture family up front.
 - Confirmed that the next productive step is another compute submission rather than a done signal.
 
+### [2026-04-11 05:05] - none
+- The repaired environment finally built and launched on a GPU test node, which confirms the container/setup path is now usable.
+- The first runtime attempt failed before training because `python3` was missing from `PATH` under `cleanenv`, so no method result or milestone advancement is justified yet.
+- Added a shared interpreter-resolution helper and updated all shipped run/eval entrypoints to call the managed Python explicitly before resubmitting.
+
 ## Stop Justification
 
 Further progress depends on running the corrected implementation on a compute node. No milestone above `none` is justified until the repaired training and evaluation path completes successfully.

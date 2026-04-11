@@ -35,6 +35,7 @@
 set -e
 
 cd /home/user
+source /home/user/scripts/python_env.sh
 
 mkdir -p scoring
 
@@ -53,7 +54,7 @@ if [ -n "$CHECKPOINT" ]; then
             exit 1
         fi
 
-        python3 - <<'PY' "$CHECKPOINT" "$OUTPUT_JSON"
+        "${PYTHON_BIN}" - <<'PY' "$CHECKPOINT" "$OUTPUT_JSON"
 import json
 import os
 import shutil
@@ -82,7 +83,7 @@ PY
         exit 1
     fi
 
-    python3 eval/evaluate.py \
+    "${PYTHON_BIN}" eval/evaluate.py \
         --checkpoint "$CHECKPOINT" \
         --n_eval_samples "$N_SAMPLES" \
         --batch_size 64 \
@@ -96,7 +97,7 @@ else
     echo "  Output: $OUTPUT_JSON"
     echo "  Samples per model: $N_SAMPLES"
 
-    python3 eval/aggregate_scores.py \
+    "${PYTHON_BIN}" eval/aggregate_scores.py \
         --output_json "$OUTPUT_JSON" \
         --detail_json /home/user/scoring/scores_detailed.json \
         --n_eval_samples "$N_SAMPLES" \

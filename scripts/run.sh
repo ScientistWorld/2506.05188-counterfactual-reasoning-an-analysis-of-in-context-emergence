@@ -7,6 +7,8 @@ cd /home/user
 
 echo "[$(date)] GPU repair job starting..."
 export PYTHONPATH=/home/user:$PYTHONPATH
+source /home/user/scripts/python_env.sh
+echo "[$(date)] Using Python: ${PYTHON_BIN}"
 
 run_training() {
     local exp_name="$1"
@@ -16,13 +18,13 @@ run_training() {
         echo "[$(date)] Skipping ${exp_name}; checkpoint already exists."
         return 0
     fi
-    python3 method/train.py "$@"
+    "${PYTHON_BIN}" method/train.py "$@"
 }
 
-python3 -c "import torch; print(f'torch {torch.__version__}, CUDA: {torch.cuda.is_available()}')" || exit 1
+"${PYTHON_BIN}" -c "import torch; print(f'torch {torch.__version__}, CUDA: {torch.cuda.is_available()}')" || exit 1
 
 # Quick smoke test
-python3 -c "
+"${PYTHON_BIN}" -c "
 import sys; sys.path.insert(0, '/home/user')
 from method.model import build_model
 from data.dataset import CounterfactualDataGenerator
@@ -54,7 +56,7 @@ run_training "gpt2_standard_8l_1h_fixed" \
 
 if [ -f "/home/user/checkpoints/gpt2_standard_8l_1h_fixed/model_final.pt" ]; then
     echo "[$(date)] Evaluating corrected GPT-2 standard..."
-    python3 eval/evaluate.py \
+    "${PYTHON_BIN}" eval/evaluate.py \
         --checkpoint /home/user/checkpoints/gpt2_standard_8l_1h_fixed/model_final.pt \
         --n_eval_samples 6400 --batch_size 64 \
         --n_dims 5 --theta_dist uniform \
@@ -86,7 +88,7 @@ run_training "ao_8l_1h_fixed" \
 
 if [ -f "/home/user/checkpoints/ao_8l_1h_fixed/model_final.pt" ]; then
     echo "[$(date)] Evaluating corrected AO baseline..."
-    python3 eval/evaluate.py \
+    "${PYTHON_BIN}" eval/evaluate.py \
         --checkpoint /home/user/checkpoints/ao_8l_1h_fixed/model_final.pt \
         --n_eval_samples 6400 --batch_size 64 \
         --n_dims 5 --theta_dist uniform \
@@ -118,7 +120,7 @@ run_training "mlp_only_8l_1h_fixed" \
 
 if [ -f "/home/user/checkpoints/mlp_only_8l_1h_fixed/model_final.pt" ]; then
     echo "[$(date)] Evaluating corrected MLP-only baseline..."
-    python3 eval/evaluate.py \
+    "${PYTHON_BIN}" eval/evaluate.py \
         --checkpoint /home/user/checkpoints/mlp_only_8l_1h_fixed/model_final.pt \
         --n_eval_samples 6400 --batch_size 64 \
         --n_dims 5 --theta_dist uniform \
