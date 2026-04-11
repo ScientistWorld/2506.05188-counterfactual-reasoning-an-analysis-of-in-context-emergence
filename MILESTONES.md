@@ -10,6 +10,11 @@
 - Repaired the model/evaluation path to predict `y^CF` from the `x^CF` position, matching the original repo’s autoregressive setup, and reset the milestone until corrected runs complete.
 - Replaced hardcoded score baselines with evaluation-side sampled variance and OLS baselines before submitting the repair run.
 
+### [2026-04-11 00:00] - none
+- Audited the repaired linear-regression path against the upstream code release and confirmed the generator still matches the paper’s additive counterfactual SCM with reused factual noise.
+- Found stale helper scripts that would have invalidated later results by forcing `z = 14`, setting `CUDA_VISIBLE_DEVICES`, and reinserting hardcoded score values.
+- Cleaned those scripts so future ablation and extension runs evaluate the same random-`z` task and rebuild `scoring/scores.json` only from actual evaluation outputs.
+
 ## Stop Justification
 
 Further progress depends on running the corrected implementation on a compute node. No milestone above `none` is justified until the repaired training and evaluation path completes successfully.

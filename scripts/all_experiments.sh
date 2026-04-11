@@ -39,7 +39,7 @@ if [ -f "$CKPT" ]; then
         --n_eval_samples 6400 --batch_size 64 \
         --n_dims 5 --theta_dist uniform \
         --transformation addlin \
-        --constant_z 14 \
+        --constant_z -1 \
         --model_variant ao \
         --model_name ao_8layer_1head \
         --output_json /home/user/scoring/scores_ao.json
@@ -74,7 +74,7 @@ if [ -f "$CKPT" ]; then
         --n_eval_samples 6400 --batch_size 64 \
         --n_dims 5 --theta_dist uniform \
         --transformation addlin \
-        --constant_z 14 \
+        --constant_z -1 \
         --model_variant mlp \
         --model_type baseline \
         --model_name mlp_only \
@@ -110,7 +110,7 @@ if [ -f "$CKPT" ]; then
         --n_eval_samples 6400 --batch_size 64 \
         --n_dims 5 --theta_dist uniform \
         --transformation tanh \
-        --constant_z 14 \
+        --constant_z -1 \
         --model_variant standard \
         --model_name full_transformer_tanh \
         --output_json /home/user/scoring/scores_tanh.json
@@ -145,7 +145,7 @@ if [ -f "$CKPT" ]; then
         --n_eval_samples 6400 --batch_size 64 \
         --n_dims 5 --theta_dist uniform \
         --transformation sigmoid \
-        --constant_z 14 \
+        --constant_z -1 \
         --model_variant standard \
         --model_name full_transformer_sigmoid \
         --output_json /home/user/scoring/scores_sigmoid.json
@@ -180,7 +180,7 @@ if [ -f "$CKPT" ]; then
         --n_eval_samples 6400 --batch_size 64 \
         --n_dims 5 --theta_dist uniform \
         --transformation mul \
-        --constant_z 14 \
+        --constant_z -1 \
         --model_variant standard \
         --model_name full_transformer_multiplicative \
         --output_json /home/user/scoring/scores_mul.json

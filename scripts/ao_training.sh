@@ -4,12 +4,6 @@
 set -e
 cd /home/user
 
-if [ -e /dev/nvidia0 ] || [ -e /dev/nvidia-uvm ]; then
-    export CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-0}
-    export CUDA_HOME=${CUDA_HOME:-/usr/local/cuda}
-    export LD_LIBRARY_PATH=${LD_LIBRARY_PATH:-/usr/local/cuda/lib64}
-fi
-
 export PYTHONPATH=/home/user:$PYTHONPATH
 
 echo "[$(date)] GPU training job starting..."
@@ -45,7 +39,7 @@ if [ -f "$AO_CKPT" ]; then
         --checkpoint "$AO_CKPT" \
         --n_eval_samples 6400 --batch_size 64 \
         --n_dims 5 --theta_dist uniform \
-        --transformation addlin --constant_z 14 \
+        --transformation addlin --constant_z -1 \
         --model_variant ao --model_name ao_8layer_1head \
         --output_json /home/user/scoring/scores_ao.json
 fi
@@ -79,7 +73,7 @@ if [ -f "$MLP_CKPT" ]; then
         --checkpoint "$MLP_CKPT" \
         --n_eval_samples 6400 --batch_size 64 \
         --n_dims 5 --theta_dist uniform \
-        --transformation addlin --constant_z 14 \
+        --transformation addlin --constant_z -1 \
         --model_variant mlp --model_type baseline \
         --model_name mlp_only \
         --output_json /home/user/scoring/scores_mlp.json
@@ -89,36 +83,7 @@ fi
 # Merge into final scores.json
 # ============================================================
 echo ""
-echo "[$(date)] Merging results..."
-python3 -c "
-import json, os
-
-base = {
-    'counterfactual_regression_main': {
-        'gpt2_standard': {'mse': 0.0056776112923398615, 'log_mse': -5.1712246642140425}
-    }
-}
-
-files = {
-    'ao_8layer_1head': '/home/user/scoring/scores_ao.json',
-    'mlp_only': '/home/user/scoring/scores_mlp.json',
-}
-
-for name, path in files.items():
-    if os.path.exists(path):
-        data = json.load(open(path))
-        for exp, methods in data.items():
-            if exp not in base:
-                base[exp] = {}
-            for method, metrics in methods.items():
-                base[exp][method] = metrics
-        print(f'  Added {name}')
-    else:
-        print(f'  Missing: {name}')
-
-with open('/home/user/scoring/scores.json', 'w') as f:
-    json.dump(base, f, indent=2)
-print('Final scores.json written!')
-"
+echo "[$(date)] Rebuilding results..."
+bash /home/user/scripts/evaluate.sh
 
 echo "[$(date)] GPU job complete!"

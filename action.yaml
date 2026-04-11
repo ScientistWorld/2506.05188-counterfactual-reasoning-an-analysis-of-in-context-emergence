@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: none
-notes: "Fix container build by replacing the unavailable Apptainer library bootstrap with a Docker Ubuntu base, then run the corrected no-target-leak repair job to produce valid scores."
+notes: "Run the corrected no-target-leak repair job for the main Transformer and MLP-only baseline, with helper scripts cleaned to avoid fixed-z evaluation, manual GPU pinning, and hardcoded score merges."
