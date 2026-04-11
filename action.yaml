@@ -3,6 +3,6 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: submit
 gpus: 1
-test: false
+test: true
 milestone: none
-notes: "Retry the corrected 8-layer/1-head training suite using a slimmer Ubuntu base plus uv-managed Python environment, then rebuild scoring/scores.json through scripts/evaluate.sh."
+notes: "GPU smoke retry after fixing cleanenv Python resolution in the runtime scripts; confirm the corrected 8-layer/1-head suite now starts training and can reach evaluation code."
