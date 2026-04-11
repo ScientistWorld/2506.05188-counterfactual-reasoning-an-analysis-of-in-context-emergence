@@ -3,25 +3,13 @@
 # Build:  apptainer build container.sif container.def
 #
 # Keep this limited to OS-level packages. Python packages belong in setup.sh.
-# Use a small Ubuntu base to stay within the builder's disk quota.
+# Use a minimal Python base to stay within the builder's disk quota.
 
 Bootstrap: docker
-From: ubuntu:22.04
+From: python:3.10-slim
 
 %post
-    export DEBIAN_FRONTEND=noninteractive
-    apt-get update
-    apt-get install -y --no-install-recommends \
-        python3 \
-        python3-pip \
-        python3-dev \
-        git \
-        ca-certificates \
-        wget \
-        curl
-    ln -sf /usr/bin/python3 /usr/bin/python
-    apt-get clean
-    rm -rf /var/lib/apt/lists/*
+    ln -sf /usr/local/bin/python3 /usr/local/bin/python || true
 
 %environment
     export HOME=/home/user
