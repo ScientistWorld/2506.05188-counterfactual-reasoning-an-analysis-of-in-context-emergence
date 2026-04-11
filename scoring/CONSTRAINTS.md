@@ -12,11 +12,11 @@
 - Keep the standard linear benchmark at embedding dimension 5, uniform latent sampling, and 35-example scoring for the primary result.
 - For nonlinear extensions, stay within the shipped transformation family already scored in the workspace.
 
-## Model family
+## Allowed solution scope
 
-- Stay within decoder-only Transformer variants for the proposed method and its ablations.
-- Do not substitute pretrained language models, external retrieval, or unrelated recurrent architectures for the proposed result.
-- Baselines may differ only where the scored experiment explicitly defines a baseline variant.
+- Solve the task from the prompt itself rather than with oracle access to the latent variables or the data generator internals.
+- Do not use closed-form counterfactual calculators, symbolic shortcuts, retrieval systems, or external pretrained systems as the main scored solution.
+- Baselines may differ only where a scored experiment explicitly defines a comparison point.
 
 ## Training and evaluation
 

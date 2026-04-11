@@ -29,6 +29,11 @@
 - Corrected the auxiliary experiment script so ablation and nonlinear checkpoints write scores under the right experiment names.
 - Made the active method and submission scripts resumable and confirmed via `bash -n` plus `python validate.py` that the only remaining validator failure is the still-empty `scoring/scores.json`.
 
+### [2026-04-11 04:55] - none
+- Verified that the claimed `near_complete` state is not supported by the workspace: no corrected checkpoints exist under the active names and the canonical score file is empty.
+- Tightened the gym-facing constraints and direction documents so from-scratch scientist agents are not told the paper’s architecture family up front.
+- Confirmed that the next productive step is another compute submission rather than a done signal.
+
 ## Stop Justification
 
 Further progress depends on running the corrected implementation on a compute node. No milestone above `none` is justified until the repaired training and evaluation path completes successfully.
