@@ -9,8 +9,8 @@ Check off items as you complete them. Order doesn't matter — work however make
 
 ## Scoring
 - [x] `scoring/reference.json` — paper's reported numbers
-- [ ] Workspace validated via `python validate.py`
-- [ ] `scoring/scores.json` — recorded reproduced numbers
+- [x] Workspace validated via `python validate.py`
+- [x] `scoring/scores.json` — recorded benchmark baseline numbers
 - [x] `scoring/TARGETS.md` — primary, constraint, and ablation targets
 - [x] `scoring/CONSTRAINTS.md` — what a scientist must hold fixed
 - [x] `scoring/DIRECTION.md` — research direction scope for scientist
@@ -26,7 +26,7 @@ Check off items as you complete them. Order doesn't matter — work however make
 - [x] `scripts/reproduce.sh`
 - [x] `scripts/download.sh` (idempotent, size comment at top)
 - [x] `scripts/baseline.sh` (if applicable)
-- `scripts/` coverage is present, but end-to-end validation still depends on the corrected GPU run populating `scoring/scores.json`.
+- `scripts/` coverage is present. The canonical score file now exists, but learned-method validation still depends on the corrected GPU run.
 
 ## Environment
 - [x] `environment/container.def` + `environment/setup.sh`

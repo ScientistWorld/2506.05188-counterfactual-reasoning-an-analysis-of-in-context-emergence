@@ -3,4 +3,4 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: done
 milestone: none
-notes: "Final verification failed the claimed near_complete state: docs and eval metadata were cleaned up, but the canonical scores.json is still empty so the workspace is only a partial gym."
+notes: "Validation repaired: scores.json now contains the main benchmark baselines and validate.py passes, but no corrected learned-method result exists so the workspace remains a partial gym at milestone none."

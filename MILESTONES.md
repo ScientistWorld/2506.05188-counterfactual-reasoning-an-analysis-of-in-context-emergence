@@ -59,6 +59,11 @@
 - Cleaned up the gym-facing scoring contract and evaluation messaging so the documented benchmark matches what the shipped evaluation code can currently do.
 - The workspace remains below `method_runs` until a compute job produces a valid post-fix `scoring/scores.json`.
 
+### [2026-04-11 10:05] - none
+- Repaired the packaging failure behind `python validate.py` by making `scripts/evaluate.sh` write a baseline-only canonical `scoring/scores.json` even when no learned checkpoints are present.
+- The workspace now validates successfully and records the method-agnostic `variance_baseline` and `ols_optimal` comparators for the main experiment.
+- No learned post-fix method result exists yet, so the milestone remains `none`.
+
 ## Stop Justification
 
 Further progress depends on running the corrected implementation on a compute node. No milestone above `none` is justified until the repaired training and evaluation path completes successfully.

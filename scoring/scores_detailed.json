@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-04-11 09:53:27.567128",
+  "device": "cpu",
+  "n_eval_samples": 6400,
+  "batch_size": 64,
+  "primary_n_points": 35,
+  "constant_z": -1,
+  "contains_proposed_method": false,
+  "notes": [
+    "No corrected learned checkpoints were found. The canonical scores file currently contains only method-agnostic benchmark comparators generated from the evaluation distribution."
+  ],
+  "suite": []
+}

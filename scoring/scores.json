@@ -1,1 +1,12 @@
-{}
+{
+  "counterfactual_regression_main": {
+    "variance_baseline": {
+      "mse": 166.71560132809878,
+      "log_mse": 5.11628937462889
+    },
+    "ols_optimal": {
+      "mse": 0.7720334778204129,
+      "log_mse": -0.2587273647157212
+    }
+  }
+}
