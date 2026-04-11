@@ -49,6 +49,11 @@
 - Trimmed the environment to the packaged runtime minimum by removing unused upstream analysis dependencies from setup; only managed Python, the CUDA PyTorch wheel, and `numpy` remain.
 - A fresh smoke submission is still required before any method milestone can advance.
 
+### [2026-04-11 09:42] - none
+- Investigated the setup timeout further and confirmed that trying to pre-cache the split CUDA wheel dependency stack locally is not viable under the current disk pressure.
+- Reworked the container packaging around the official `pytorch/pytorch:2.5.1-cuda12.1-cudnn9-runtime` base image so Torch, CUDA runtime libraries, and Python are present before `setup.sh` runs.
+- Replaced the next submission payload with a short smoke run on the paper's published 12-layer/8-head linear Transformer shape; another compute submission is still required before any milestone can advance.
+
 ## Stop Justification
 
 Further progress depends on running the corrected implementation on a compute node. No milestone above `none` is justified until the repaired training and evaluation path completes successfully.

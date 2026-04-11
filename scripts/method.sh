@@ -1,6 +1,9 @@
 #!/bin/bash
-# Run the paper's proposed method slice used by the current workspace:
-# corrected 8-layer/1-head full Transformer plus attention-only ablation.
+# Run the current reduced reproduction sweep.
+#
+# Note: the paper's published main linear benchmark uses the standard
+# Transformer at 12 layers / 8 heads / d_model 256. This helper still targets
+# the smaller repaired slice currently used during debugging.
 #
 # Usage:
 #   bash scripts/method.sh
@@ -31,8 +34,8 @@ run_training() {
     "${PYTHON_BIN}" method/train.py "$@"
 }
 
-# Train GPT-2 standard model (main experiment)
-echo "Training GPT-2 standard (8L/1H)..."
+# Train GPT-2 standard model on the reduced debug slice
+echo "Training GPT-2 standard (8L/1H debug slice)..."
 run_training "gpt2_standard_8l_1h_fixed" \
     --n_dims 5 \
     --n_positions 50 \

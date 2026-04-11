@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "GPU smoke retry after trimming setup.sh to the packaged runtime minimum (managed Python, CUDA torch wheel, numpy); confirm environment setup finishes within 20 minutes and the corrected suite launches."
+notes: "Smoke-test the new PyTorch runtime container and the corrected 12L/8H linear path: expect torch import, a short 200-step training run, and eval output under /home/user/tmp."

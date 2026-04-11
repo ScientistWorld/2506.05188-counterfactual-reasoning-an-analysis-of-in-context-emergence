@@ -2,12 +2,18 @@
 #
 # Build:  apptainer build container.sif container.def
 #
-# Keep this limited to OS-level packages. Python and all Python packages belong
-# in setup.sh. Under the current inode quota pressure, a plain Ubuntu base is
-# materially smaller to unpack than Python or PyTorch images.
+# The active smoke path uses PyTorch 2.5.1 with CUDA 12.1. The official runtime
+# image already contains Python, CUDA user-space libraries, cuDNN, and Torch,
+# which avoids the setup-time timeout we were hitting while bootstrapping that
+# stack inside the overlay.
 
 Bootstrap: docker
-From: ubuntu:22.04
+From: pytorch/pytorch:2.5.1-cuda12.1-cudnn9-runtime
+
+%post
+    apt-get update
+    apt-get install -y --no-install-recommends ca-certificates
+    rm -rf /var/lib/apt/lists/*
 
 %environment
     export HOME=/home/user

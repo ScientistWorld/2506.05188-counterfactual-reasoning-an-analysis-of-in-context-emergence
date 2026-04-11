@@ -26,8 +26,9 @@ else
 fi
 echo "Using device: $DEVICE"
 
-# Baseline: MLP-only Transformer (should fail at variance level)
-# Per the paper: MLP-only cannot perform counterfactual reasoning and stays at Var(Y^CF) ≈ 169
+# Baseline: MLP-only Transformer on the reduced debug slice.
+# The paper reports this ablation near the variance baseline because it cannot
+# perform the required counterfactual reasoning from context.
 echo "=== Training MLP-only baseline (8L/1H) ==="
 "${PYTHON_BIN}" method/train.py \
     --n_dims 5 \

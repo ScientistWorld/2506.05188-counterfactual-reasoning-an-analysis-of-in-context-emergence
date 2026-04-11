@@ -8,9 +8,10 @@ Current state: `none`
 
 - The synthetic task setup, training loop, and evaluation separation are in place.
 - The core implementation now predicts `y^CF` from the `x^CF` token, which matches the original repo’s autoregressive formulation instead of leaking the answer token.
-- A corrected repair run has been prepared in [scripts/run.sh](/home/user/scripts/run.sh) for a coherent 8-layer/1-head slice: full Transformer, attention-only Transformer, and MLP-only baseline.
+- The active submission script [scripts/run.sh](/home/user/scripts/run.sh) is now a bounded smoke test on the paper’s published main linear architecture shape (12 layers, 8 heads, `d_model=256`) so the next job validates the corrected method path on the right model family before longer runs.
 - Score aggregation now computes the variance and OLS baselines from generated evaluation samples instead of copying paper-reported numbers into `scores.json`.
 - Auxiliary experiment scripts have been cleaned so they no longer pin GPUs manually, force a fixed `z` during evaluation, or point at stale checkpoint names.
+- The packaging path no longer depends on bootstrapping Python and CUDA Torch into the overlay during setup. [environment/container.def](/home/user/environment/container.def) now uses the official `pytorch/pytorch:2.5.1-cuda12.1-cudnn9-runtime` base image, while [environment/setup.sh](/home/user/environment/setup.sh) only ensures the minimal Python-side runtime remains present.
 
 ## Results Achieved
 
@@ -34,14 +35,17 @@ Current state: `none`
 - Removed `CUDA_VISIBLE_DEVICES` overrides from helper scripts, changed their eval calls from `constant_z = 14` to `constant_z = -1`, and routed score rebuilding through [scripts/evaluate.sh](/home/user/scripts/evaluate.sh) rather than hardcoded inline JSON.
 - Fixed metadata and packaging drift in the auxiliary scripts: `scripts/download.sh` now reflects the vendored upstream repo and actual dependency set, `scripts/all_experiments.sh` now tags ablation/nonlinear outputs with the correct experiment names, and `briefing/overview.md` no longer overclaims completed reproductions.
 - Made the active run scripts resumable by skipping already-finished checkpoints before retraining, which is important under the 5 GPU-hour budget.
+- Investigated the repeated setup-time failures further and found that prefetching the full split CUDA wheel stack locally is not practical under the current disk pressure (`No space left on device` while downloading `nvidia_cudnn_cu12`).
+- Switched the container base image to the official PyTorch CUDA runtime so the scheduler no longer needs to install Torch, CUDA user-space libraries, and cuDNN into the overlay during setup.
+- Simplified the runtime interpreter resolution to target the base-image Python directly (`/opt/conda/bin/python` or system `python3`) instead of a managed overlay-local interpreter.
+- Replaced the next submission payload with a single short standard-Transformer smoke run on the paper’s 12L/8H/256d linear setting, plus a direct eval write to `tmp/`, so the next test-node result answers whether the corrected method truly runs end-to-end inside the packaged environment.
 
 ## What Remains
 
-- Re-run the corrected test-node job now that the runtime scripts can locate the managed interpreter inside the container.
-- Verify that the reworked `/usr/local/uvpython` install survives the runtime bind mount and that `scripts/run.sh` reaches the torch import and smoke test.
-- Confirm that the trimmed environment setup completes within the scheduler timeout.
-- Run the corrected main experiment and ablations on the now more faithful local architecture.
-- Run the corrected main experiment, attention-only ablation, and MLP-only baseline on a GPU node.
+- Re-run the corrected test-node job with the new PyTorch runtime base image and confirm the container both builds and reaches the short 12L/8H training loop.
+- Confirm that the smoke job produces a real checkpoint and evaluation JSON under `/home/user/tmp/`, which would justify upgrading to `method_runs`.
+- After the smoke job passes, promote `scripts/method.sh`, `scripts/baseline.sh`, and the score aggregation path from the reduced 8L/1H debug slice toward the paper’s actual main comparison suite.
+- Run the corrected main experiment and ablations on a GPU node once the packaged environment is stable.
 - Inspect the corrected MSE values against the variance baseline and the paper’s reported scale.
 - If the fixed run succeeds, update `scoring/scores.json`, milestone tracking, and the broader experiment suite accordingly.
 - Re-run `python validate.py` after the repair job populates `scoring/scores.json`.
@@ -49,7 +53,6 @@ Current state: `none`
 
 ## Deviations from Paper
 
-- This workspace uses smaller models than the paper’s largest 12-layer, 8-head GPT-2 configuration to fit the available budget.
-- The current repair run targets the main linear setup first using 8-layer/1-head variants that are closer to the paper’s ablation family than the previous 6-layer/4-head repair plan.
+- The reusable helper scripts outside the active smoke path still target a reduced 8-layer/1-head slice for debugging, even though the paper’s main linear benchmark is the 12-layer/8-head standard Transformer. That drift is documented and remains to be repaired before claiming `core_claim`.
 - The active `scores.json` before the GPU rerun contains only method-agnostic baselines for the main experiment; ablation scores will be restored once corrected checkpoints have been recomputed.
 - Additional depth, diversity, nonlinear, and SDE experiments will only be reinstated after the corrected core pipeline is validated.

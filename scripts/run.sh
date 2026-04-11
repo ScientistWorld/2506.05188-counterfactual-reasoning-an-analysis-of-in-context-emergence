@@ -1,29 +1,18 @@
 #!/bin/bash
-# GPU repair job: retrain the corrected autoregressive setup for a coherent
-# paper-aligned ablation slice: full Transformer, attention-only Transformer,
-# and MLP-only Transformer, all with 8 layers / 1 head.
+# GPU smoke job: verify the corrected autoregressive pipeline inside the
+# packaged container using the paper's published main linear architecture
+# (12 layers, 8 heads, d_model 256), but only for a short step budget.
 set -e
 cd /home/user
 
-echo "[$(date)] GPU repair job starting..."
+echo "[$(date)] GPU smoke job starting..."
 export PYTHONPATH=/home/user:$PYTHONPATH
 source /home/user/scripts/python_env.sh
 echo "[$(date)] Using Python: ${PYTHON_BIN}"
 
-run_training() {
-    local exp_name="$1"
-    shift
-    local final_ckpt="/home/user/checkpoints/${exp_name}/model_final.pt"
-    if [ -f "$final_ckpt" ]; then
-        echo "[$(date)] Skipping ${exp_name}; checkpoint already exists."
-        return 0
-    fi
-    "${PYTHON_BIN}" method/train.py "$@"
-}
-
 "${PYTHON_BIN}" -c "import torch; print(f'torch {torch.__version__}, CUDA: {torch.cuda.is_available()}')" || exit 1
 
-# Quick smoke test
+# Quick import/data-path smoke test
 "${PYTHON_BIN}" -c "
 import sys; sys.path.insert(0, '/home/user')
 from method.model import build_model
@@ -35,103 +24,38 @@ pred, loss = model(seq)
 print(f'Smoke: input={seq.shape}, pred={pred.shape}, loss={loss.item():.4f} -- PASSED')
 "
 
-# Main paper method: full Transformer
+# Short training run with the paper's main linear-model shape.
 echo ""
-echo "=== Training corrected GPT-2 standard (8L/1H) ==="
-run_training "gpt2_standard_8l_1h_fixed" \
-    --n_dims 5 --n_positions 50 --d_model 128 \
-    --n_layer 8 --n_head 1 \
+echo "=== Training short GPT-2 standard smoke run (12L/8H/256d) ==="
+"${PYTHON_BIN}" method/train.py \
+    --n_dims 5 --n_positions 50 \
+    --d_model 256 \
+    --n_layer 12 --n_head 8 \
     --variant standard \
     --theta_dist uniform --transformation addlin \
     --constant_z -1 --resid_dropout 0.0 \
-    --train_steps 50000 --batch_size 64 \
+    --train_steps 200 --batch_size 16 \
     --learning_rate 0.0001 --weight_decay 0.01 \
-    --warmup_steps 500 \
-    --eval_every 5000 --save_every 10000 \
-    --log_every 500 \
-    --n_eval_samples 1280 \
+    --warmup_steps 20 \
+    --eval_every 50 --save_every 200 \
+    --log_every 25 \
+    --n_eval_samples 256 \
     --output_dir /home/user/checkpoints \
-    --exp_name "gpt2_standard_8l_1h_fixed" \
+    --exp_name "gpt2_standard_12l_8h_smoke" \
     --seed 42 --device cuda
 
-if [ -f "/home/user/checkpoints/gpt2_standard_8l_1h_fixed/model_final.pt" ]; then
-    echo "[$(date)] Evaluating corrected GPT-2 standard..."
+if [ -f "/home/user/checkpoints/gpt2_standard_12l_8h_smoke/model_final.pt" ]; then
+    echo "[$(date)] Evaluating GPT-2 standard smoke checkpoint..."
     "${PYTHON_BIN}" eval/evaluate.py \
-        --checkpoint /home/user/checkpoints/gpt2_standard_8l_1h_fixed/model_final.pt \
-        --n_eval_samples 6400 --batch_size 64 \
+        --checkpoint /home/user/checkpoints/gpt2_standard_12l_8h_smoke/model_final.pt \
+        --n_eval_samples 512 --batch_size 16 \
         --n_dims 5 --theta_dist uniform \
         --transformation addlin --constant_z -1 \
-        --model_variant standard --model_name gpt2_standard \
+        --model_variant standard --model_name gpt2_standard_12l_8h_smoke \
         --experiment counterfactual_regression_main \
-        --output_json /home/user/scoring/scores_standard_fixed.json
-    echo "[$(date)] corrected GPT-2 standard done"
-fi
-
-# Attention-only ablation
-echo ""
-echo "=== Training corrected AO baseline (8L/1H) ==="
-run_training "ao_8l_1h_fixed" \
-    --n_dims 5 --n_positions 50 --d_model 128 \
-    --n_layer 8 --n_head 1 \
-    --variant ao \
-    --theta_dist uniform --transformation addlin \
-    --constant_z -1 --resid_dropout 0.0 \
-    --train_steps 50000 --batch_size 64 \
-    --learning_rate 0.0001 --weight_decay 0.01 \
-    --warmup_steps 500 \
-    --eval_every 5000 --save_every 10000 \
-    --log_every 500 \
-    --n_eval_samples 1280 \
-    --output_dir /home/user/checkpoints \
-    --exp_name "ao_8l_1h_fixed" \
-    --seed 42 --device cuda
-
-if [ -f "/home/user/checkpoints/ao_8l_1h_fixed/model_final.pt" ]; then
-    echo "[$(date)] Evaluating corrected AO baseline..."
-    "${PYTHON_BIN}" eval/evaluate.py \
-        --checkpoint /home/user/checkpoints/ao_8l_1h_fixed/model_final.pt \
-        --n_eval_samples 6400 --batch_size 64 \
-        --n_dims 5 --theta_dist uniform \
-        --transformation addlin --constant_z -1 \
-        --model_variant ao --model_name ao_8layer_1head \
-        --experiment attention_ablation \
-        --output_json /home/user/scoring/scores_ao_fixed.json
-    echo "[$(date)] corrected AO baseline done"
-fi
-
-# Context-blind baseline
-echo ""
-echo "=== Training corrected MLP-only baseline (8L/1H) ==="
-run_training "mlp_only_8l_1h_fixed" \
-    --n_dims 5 --n_positions 50 --d_model 128 \
-    --n_layer 8 --n_head 1 \
-    --variant mlp \
-    --theta_dist uniform --transformation addlin \
-    --constant_z -1 --resid_dropout 0.0 \
-    --train_steps 50000 --batch_size 64 \
-    --learning_rate 0.0001 --weight_decay 0.01 \
-    --warmup_steps 500 \
-    --eval_every 5000 --save_every 10000 \
-    --log_every 500 \
-    --n_eval_samples 1280 \
-    --output_dir /home/user/checkpoints \
-    --exp_name "mlp_only_8l_1h_fixed" \
-    --seed 42 --device cuda
-
-if [ -f "/home/user/checkpoints/mlp_only_8l_1h_fixed/model_final.pt" ]; then
-    echo "[$(date)] Evaluating corrected MLP-only baseline..."
-    "${PYTHON_BIN}" eval/evaluate.py \
-        --checkpoint /home/user/checkpoints/mlp_only_8l_1h_fixed/model_final.pt \
-        --n_eval_samples 6400 --batch_size 64 \
-        --n_dims 5 --theta_dist uniform \
-        --transformation addlin --constant_z -1 \
-        --model_variant mlp --model_name mlp_only \
-        --experiment attention_ablation \
-        --output_json /home/user/scoring/scores_mlp_fixed.json
-    echo "[$(date)] corrected MLP-only baseline done"
+        --output_json /home/user/tmp/gpt2_standard_12l_8h_smoke_scores.json
+    echo "[$(date)] GPT-2 standard smoke run finished"
 fi
 
 echo ""
-echo "[$(date)] Consolidating repaired scores..."
-bash /home/user/scripts/evaluate.sh
-echo "[$(date)] Repair job complete."
+echo "[$(date)] Smoke job complete."
