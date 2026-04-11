@@ -7,8 +7,6 @@
 
 set -euo pipefail
 
-PY_ROOT=/usr/local/uvpython
-PY_BIN="${PY_ROOT}/bin/python3.10"
 UV_BIN="$(command -v uv)"
 
 if [ -z "${UV_BIN}" ]; then
@@ -16,9 +14,16 @@ if [ -z "${UV_BIN}" ]; then
     exit 1
 fi
 
+find_managed_python() {
+    "${UV_BIN}" python find --managed-python 3.10 2>/dev/null || true
+}
+
 have_all_packages() {
-    [ -x "${PY_BIN}" ] || return 1
-    "${PY_BIN}" - <<'PY'
+    local py_bin
+    py_bin="$(find_managed_python)"
+    [ -n "${py_bin}" ] || return 1
+    [ -x "${py_bin}" ] || return 1
+    "${py_bin}" - <<'PY'
 import importlib.util
 import sys
 mods = [
@@ -45,13 +50,16 @@ if have_all_packages; then
 fi
 
 echo "Installing managed Python 3.10 via uv..."
-"${UV_BIN}" python install 3.10 --install-dir "${PY_ROOT}" --force
+"${UV_BIN}" python install 3.10 --force
 
-if [ ! -x "${PY_BIN}" ]; then
-    echo "Managed Python was not installed at ${PY_BIN}." >&2
+PY_BIN="$(find_managed_python)"
+
+if [ -z "${PY_BIN}" ] || [ ! -x "${PY_BIN}" ]; then
+    echo "Managed Python could not be located after uv install." >&2
     exit 1
 fi
 
+mkdir -p /usr/local/bin
 ln -sf "${PY_BIN}" /usr/local/bin/python3
 ln -sf "${PY_BIN}" /usr/local/bin/python
 
