@@ -8,8 +8,6 @@
 set -e
 
 # Check if packages already exist in overlay.
-# PyTorch comes from the base container; setup.sh only installs the lighter
-# Python dependencies needed by the reproduction code and vendored reference.
 if python3 - <<'PY'
 import importlib.util
 import sys
@@ -34,20 +32,13 @@ then
     exit 0
 fi
 
-# Fail fast if the base image does not provide torch; installing GPU torch via
-# setup.sh has been unreliable and is intentionally avoided.
-python3 - <<'PY'
-import importlib.util
-import sys
-if importlib.util.find_spec("torch") is None:
-    raise SystemExit("Base container is missing torch; check environment/container.def.")
-PY
+# Install PyTorch first from the direct CUDA wheel to avoid pulling the
+# split nvidia-* dependency stack that previously failed in setup.
+echo "Installing PyTorch from direct CUDA wheel..."
+python3 -m pip install \
+  "https://download.pytorch.org/whl/cu121/torch-2.5.1%2Bcu121-cp310-cp310-linux_x86_64.whl"
 
-# Install the remaining Python packages directly via uv pip.
-echo "Installing Python packages via uv pip..."
-if command -v uv >/dev/null 2>&1; then
-    uv pip install --system numpy scipy transformers pandas funcy tqdm matplotlib seaborn pyyaml munch
-else
-    python3 -m pip install numpy scipy transformers pandas funcy tqdm matplotlib seaborn pyyaml munch
-fi
+# Install the remaining Python packages.
+echo "Installing remaining Python packages..."
+python3 -m pip install numpy scipy transformers pandas funcy tqdm matplotlib seaborn pyyaml munch
 echo "Packages installed successfully."
