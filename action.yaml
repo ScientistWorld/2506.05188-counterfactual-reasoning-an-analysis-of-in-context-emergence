@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "GPU smoke retry after moving managed Python into /usr/local/uvpython in the overlay; confirm the corrected 8-layer/1-head suite now launches inside cleanenv and reaches evaluation."
+notes: "GPU smoke retry after trimming setup.sh to the packaged runtime minimum (managed Python, CUDA torch wheel, numpy); confirm environment setup finishes within 20 minutes and the corrected suite launches."

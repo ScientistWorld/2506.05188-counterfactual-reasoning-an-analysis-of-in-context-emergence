@@ -44,6 +44,11 @@
 - Reworked setup to install Python under `/usr/local/uvpython` in the overlay and updated runtime discovery to prefer that overlay-owned location.
 - Another smoke submission is required before any training result or milestone change can be claimed.
 
+### [2026-04-11 05:32] - none
+- The follow-up submission did not reach the job phase because `setup.sh` hit the scheduler's 20-minute timeout.
+- Trimmed the environment to the packaged runtime minimum by removing unused upstream analysis dependencies from setup; only managed Python, the CUDA PyTorch wheel, and `numpy` remain.
+- A fresh smoke submission is still required before any method milestone can advance.
+
 ## Stop Justification
 
 Further progress depends on running the corrected implementation on a compute node. No milestone above `none` is justified until the repaired training and evaluation path completes successfully.

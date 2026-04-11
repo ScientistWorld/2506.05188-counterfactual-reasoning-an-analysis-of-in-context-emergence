@@ -23,6 +23,7 @@ Current state: `none`
 - Added a shared runtime interpreter resolver in [scripts/python_env.sh](/home/user/scripts/python_env.sh) and updated the shipped entrypoints ([scripts/run.sh](/home/user/scripts/run.sh), [scripts/evaluate.sh](/home/user/scripts/evaluate.sh), [scripts/method.sh](/home/user/scripts/method.sh), [scripts/baseline.sh](/home/user/scripts/baseline.sh)) to use the managed Python explicitly instead of assuming `python3` is available from the shell environment.
 - Investigated the second GPU smoke submission (`4c46d085-b79`) and confirmed the remaining issue: the managed Python was being installed under `/home/user/.local`, which is hidden at runtime by the workspace bind mount.
 - Moved the managed Python installation target back under overlay-owned `/usr/local/uvpython` in [environment/setup.sh](/home/user/environment/setup.sh) and updated [scripts/python_env.sh](/home/user/scripts/python_env.sh) to resolve interpreters from that overlay path first.
+- The next submission was blocked by a 20-minute environment timeout rather than a runtime error. To get under the scheduler budget, [environment/setup.sh](/home/user/environment/setup.sh) now installs only the exact shipped runtime dependencies (`torch` and `numpy`) instead of the broader unused upstream analysis stack.
 - Aligned the local delimiter token with the upstream code: the sequence now stores the raw 0-based `z` index at position `-3` instead of a shifted `z+1` encoding.
 - Replaced the local MLP-only surrogate block with a pre-norm residual MLP block that matches the released ablation more closely.
 - Removed the extra final layer normalization from the local/eval Transformer implementations to better match the released `iccr` models.
@@ -38,6 +39,7 @@ Current state: `none`
 
 - Re-run the corrected test-node job now that the runtime scripts can locate the managed interpreter inside the container.
 - Verify that the reworked `/usr/local/uvpython` install survives the runtime bind mount and that `scripts/run.sh` reaches the torch import and smoke test.
+- Confirm that the trimmed environment setup completes within the scheduler timeout.
 - Run the corrected main experiment and ablations on the now more faithful local architecture.
 - Run the corrected main experiment, attention-only ablation, and MLP-only baseline on a GPU node.
 - Inspect the corrected MSE values against the variance baseline and the paper’s reported scale.

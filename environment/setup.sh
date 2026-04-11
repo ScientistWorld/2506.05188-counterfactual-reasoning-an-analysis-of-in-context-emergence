@@ -9,6 +9,8 @@ set -euo pipefail
 
 UV_BIN="$(command -v uv)"
 PY_INSTALL_DIR=/usr/local/uvpython
+TORCH_WHEEL_URL="https://download.pytorch.org/whl/cu121/torch-2.5.1%2Bcu121-cp310-cp310-linux_x86_64.whl"
+NUMPY_VERSION="1.26.4"
 
 if [ -z "${UV_BIN}" ]; then
     echo "uv is required during environment setup but was not found on PATH." >&2
@@ -40,15 +42,6 @@ import sys
 mods = [
     "torch",
     "numpy",
-    "scipy",
-    "transformers",
-    "pandas",
-    "funcy",
-    "tqdm",
-    "matplotlib",
-    "seaborn",
-    "yaml",
-    "munch",
 ]
 missing = [m for m in mods if importlib.util.find_spec(m) is None]
 sys.exit(1 if missing else 0)
@@ -80,11 +73,14 @@ ln -sf "${PY_BIN}" /usr/local/bin/python
 # Install PyTorch first from the direct CUDA wheel to avoid the split
 # nvidia-* dependency stack that previously failed under uv's system install.
 echo "Installing PyTorch from direct CUDA wheel..."
-"${UV_BIN}" pip install --python "${PY_BIN}" \
-  "https://download.pytorch.org/whl/cu121/torch-2.5.1%2Bcu121-cp310-cp310-linux_x86_64.whl"
+"${UV_BIN}" pip install --python "${PY_BIN}" --no-deps \
+  "${TORCH_WHEEL_URL}"
 
 echo "Installing remaining Python packages..."
+# Keep this minimal: the shipped run/eval path uses only torch + numpy.
+# The larger upstream repository under method/iccr/ is preserved for reference,
+# but its optional analysis dependencies are not required for the packaged gym.
 "${UV_BIN}" pip install --python "${PY_BIN}" \
-  numpy scipy transformers pandas funcy tqdm matplotlib seaborn pyyaml munch
+  "numpy==${NUMPY_VERSION}"
 
 echo "Packages installed successfully."
