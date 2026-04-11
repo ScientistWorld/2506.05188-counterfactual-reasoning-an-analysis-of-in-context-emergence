@@ -7,7 +7,7 @@
 # scheduler does not need to unpack a larger Docker base under tight quota.
 
 Bootstrap: localimage
-From: /home/user/environment/bootstrap_base.sif
+From: /home/user/scratch/AgentWorkspaces/workspaces/2506.05188/environment/bootstrap_base.sif
 
 %environment
     export HOME=/home/user
