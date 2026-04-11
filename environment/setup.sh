@@ -8,19 +8,30 @@
 set -euo pipefail
 
 UV_BIN="$(command -v uv)"
+PY_INSTALL_DIR=/usr/local/uvpython
 
 if [ -z "${UV_BIN}" ]; then
     echo "uv is required during environment setup but was not found on PATH." >&2
     exit 1
 fi
 
-find_managed_python() {
-    "${UV_BIN}" python find --managed-python 3.10 2>/dev/null || true
+find_installed_python() {
+    local candidate
+    for candidate in \
+        "${PY_INSTALL_DIR}"/cpython-*/bin/python3.10 \
+        "${PY_INSTALL_DIR}"/python3.10*/bin/python3.10 \
+        "${PY_INSTALL_DIR}"/bin/python3.10; do
+        if [ -x "${candidate}" ]; then
+            echo "${candidate}"
+            return 0
+        fi
+    done
+    return 1
 }
 
 have_all_packages() {
     local py_bin
-    py_bin="$(find_managed_python)"
+    py_bin="$(find_installed_python || true)"
     [ -n "${py_bin}" ] || return 1
     [ -x "${py_bin}" ] || return 1
     "${py_bin}" - <<'PY'
@@ -50,14 +61,17 @@ if have_all_packages; then
 fi
 
 echo "Installing managed Python 3.10 via uv..."
-"${UV_BIN}" python install 3.10 --force
+mkdir -p "${PY_INSTALL_DIR}"
+"${UV_BIN}" python install 3.10 --install-dir "${PY_INSTALL_DIR}" --force
 
-PY_BIN="$(find_managed_python)"
+PY_BIN="$(find_installed_python || true)"
 
 if [ -z "${PY_BIN}" ] || [ ! -x "${PY_BIN}" ]; then
     echo "Managed Python could not be located after uv install." >&2
     exit 1
 fi
+
+echo "Using managed Python at ${PY_BIN}"
 
 mkdir -p /usr/local/bin
 ln -sf "${PY_BIN}" /usr/local/bin/python3

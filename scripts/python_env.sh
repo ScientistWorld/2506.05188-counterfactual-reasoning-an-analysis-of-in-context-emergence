@@ -6,13 +6,20 @@ set -euo pipefail
 export PATH="/home/user/.local/bin:/usr/local/bin:${PATH}"
 
 resolve_python_bin() {
+    local candidate
+    for candidate in \
+        /usr/local/uvpython/cpython-*/bin/python3.10 \
+        /usr/local/uvpython/python3.10*/bin/python3.10 \
+        /usr/local/uvpython/bin/python3.10 \
+        /home/user/.local/bin/python3.10; do
+        if [ -x "${candidate}" ]; then
+            echo "${candidate}"
+            return 0
+        fi
+    done
+
     if command -v python3 >/dev/null 2>&1; then
         command -v python3
-        return 0
-    fi
-
-    if [ -x /home/user/.local/bin/python3.10 ]; then
-        echo /home/user/.local/bin/python3.10
         return 0
     fi
 
@@ -25,7 +32,6 @@ resolve_python_bin() {
         fi
     fi
 
-    local candidate
     for candidate in /home/user/.local/share/uv/python/*/bin/python3.10; do
         if [ -x "${candidate}" ]; then
             echo "${candidate}"

@@ -21,6 +21,8 @@ Current state: `none`
 
 - Investigated the first corrected GPU test-node submission (`5ab7d8d8-fa0`) and confirmed the environment build now succeeds; the job failed immediately at runtime because `python3` was not on `PATH` inside the clean container.
 - Added a shared runtime interpreter resolver in [scripts/python_env.sh](/home/user/scripts/python_env.sh) and updated the shipped entrypoints ([scripts/run.sh](/home/user/scripts/run.sh), [scripts/evaluate.sh](/home/user/scripts/evaluate.sh), [scripts/method.sh](/home/user/scripts/method.sh), [scripts/baseline.sh](/home/user/scripts/baseline.sh)) to use the managed Python explicitly instead of assuming `python3` is available from the shell environment.
+- Investigated the second GPU smoke submission (`4c46d085-b79`) and confirmed the remaining issue: the managed Python was being installed under `/home/user/.local`, which is hidden at runtime by the workspace bind mount.
+- Moved the managed Python installation target back under overlay-owned `/usr/local/uvpython` in [environment/setup.sh](/home/user/environment/setup.sh) and updated [scripts/python_env.sh](/home/user/scripts/python_env.sh) to resolve interpreters from that overlay path first.
 - Aligned the local delimiter token with the upstream code: the sequence now stores the raw 0-based `z` index at position `-3` instead of a shifted `z+1` encoding.
 - Replaced the local MLP-only surrogate block with a pre-norm residual MLP block that matches the released ablation more closely.
 - Removed the extra final layer normalization from the local/eval Transformer implementations to better match the released `iccr` models.
@@ -35,6 +37,7 @@ Current state: `none`
 ## What Remains
 
 - Re-run the corrected test-node job now that the runtime scripts can locate the managed interpreter inside the container.
+- Verify that the reworked `/usr/local/uvpython` install survives the runtime bind mount and that `scripts/run.sh` reaches the torch import and smoke test.
 - Run the corrected main experiment and ablations on the now more faithful local architecture.
 - Run the corrected main experiment, attention-only ablation, and MLP-only baseline on a GPU node.
 - Inspect the corrected MSE values against the variance baseline and the paper’s reported scale.

@@ -39,6 +39,11 @@
 - The first runtime attempt failed before training because `python3` was missing from `PATH` under `cleanenv`, so no method result or milestone advancement is justified yet.
 - Added a shared interpreter-resolution helper and updated all shipped run/eval entrypoints to call the managed Python explicitly before resubmitting.
 
+### [2026-04-11 05:12] - none
+- The second smoke run narrowed the runtime failure further: the managed Python was still being installed under the bind-mounted `/home/user` tree, so the interpreter vanished inside the job container.
+- Reworked setup to install Python under `/usr/local/uvpython` in the overlay and updated runtime discovery to prefer that overlay-owned location.
+- Another smoke submission is required before any training result or milestone change can be claimed.
+
 ## Stop Justification
 
 Further progress depends on running the corrected implementation on a compute node. No milestone above `none` is justified until the repaired training and evaluation path completes successfully.

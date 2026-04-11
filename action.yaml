@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "GPU smoke retry after fixing cleanenv Python resolution in the runtime scripts; confirm the corrected 8-layer/1-head suite now starts training and can reach evaluation code."
+notes: "GPU smoke retry after moving managed Python into /usr/local/uvpython in the overlay; confirm the corrected 8-layer/1-head suite now launches inside cleanenv and reaches evaluation."
