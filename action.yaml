@@ -1,5 +1,5 @@
 action: submit
 gpus: 1
-test: false
+test: true
 milestone: none
-notes: "Resubmit the official ICCR GPT-2 main experiment after fixing setup dependency conflicts: install explicit compatible runtime deps, then install quinine 0.3.0 with --no-deps before running the 12-layer/8-head/50k-step main job."
+notes: "GPU smoke resubmission after repairing the interrupted environment install: force-reinstall transformers, force-reinstall quinine, run setup smoke imports, then relaunch the official 12-layer/8-head/50k-step main ICCR job."

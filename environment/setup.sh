@@ -22,7 +22,7 @@ fi
 
 have_all_packages() {
     "${PY_BIN}" - <<'PY'
-import importlib.util
+import importlib
 from importlib.metadata import PackageNotFoundError, version
 import sys
 
@@ -43,9 +43,15 @@ mods = [
     "wandb",
     "yaml",
 ]
-missing = [m for m in mods if importlib.util.find_spec(m) is None]
-if missing:
-    sys.exit(1)
+critical_imports = mods + [
+    "quinine.common.argparse",
+    "transformers.dependency_versions_table",
+]
+for mod_name in critical_imports:
+    try:
+        importlib.import_module(mod_name)
+    except Exception:
+        sys.exit(1)
 
 required_versions = {
     "Cerberus": "1.3.8",
@@ -82,6 +88,7 @@ fi
 echo "Using base-image Python at ${PY_BIN}"
 echo "Installing runtime Python packages for the official ICCR code..."
 "${UV_BIN}" pip install --system \
+  --reinstall-package "transformers" \
   "Cerberus==1.3.8" \
   "cytoolz==1.1.0" \
   "funcy==1.15" \
@@ -96,6 +103,25 @@ echo "Installing runtime Python packages for the official ICCR code..."
   "tqdm==4.67.1" \
   "transformers==4.17.0" \
   "wandb==0.16.6"
-"${UV_BIN}" pip install --system --no-deps "quinine==0.3.0"
+"${UV_BIN}" pip install --system --reinstall --no-deps "quinine==0.3.0"
+
+"${PY_BIN}" - <<'PY'
+import importlib
+
+for name in [
+    "torch",
+    "transformers",
+    "transformers.dependency_versions_table",
+    "quinine",
+    "quinine.common.argparse",
+    "scipy",
+    "pandas",
+    "wandb",
+    "yaml",
+]:
+    importlib.import_module(name)
+
+print("Environment smoke passed.")
+PY
 
 echo "Packages installed successfully."

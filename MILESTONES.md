@@ -111,5 +111,10 @@
 - Fixed the package set by restoring the `munch==2.5.0` version that `quinine` expects and tightened the setup preflight so future submissions only skip install when the required package versions are actually present.
 - Another submission is required; no method checkpoint or learned score exists yet, so the milestone remains `none`.
 
+### [2026-04-12 15:12] - none
+- The next GPU smoke job got through environment setup but failed before training on `ModuleNotFoundError: transformers.dependency_versions_table`, which indicates the overlay contained a broken partial `transformers` install rather than a paper-method failure.
+- Hardened `environment/setup.sh` again so setup now imports critical runtime submodules, force-reinstalls `transformers`, force-reinstalls `quinine`, and runs an explicit post-install smoke import before a job can launch.
+- Another submission is still required; the paper method has not begun training yet, so the milestone remains `none`.
+
 ## Stop Justification
 - Reproduction ongoing; the next action is a GPU submission of the official main experiment.
