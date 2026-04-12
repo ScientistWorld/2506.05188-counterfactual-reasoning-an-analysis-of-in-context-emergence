@@ -9,7 +9,7 @@ set -euo pipefail
 cd /home/user
 source /home/user/scripts/python_env.sh
 
-export PYTHONPATH="/home/user/method/iccr/src:/home/user/method:/home/user:${PYTHONPATH:-}"
+export PYTHONPATH="/home/user/method/vendor:/home/user/method/iccr/src:/home/user/method:/home/user:${PYTHONPATH:-}"
 
 echo "[$(date)] Official ICCR main job starting..."
 echo "[$(date)] Using Python: ${PYTHON_BIN}"
@@ -40,7 +40,9 @@ mods = [
 ]
 for name in mods:
     importlib.import_module(name)
+import transformers
 print("Dependency smoke passed:", ", ".join(mods))
+print("Transformers import path:", transformers.__file__)
 PY
 
 export CONFIG_PATH="${CONFIG_PATH:-/home/user/method/iccr/src/conf/counterfactual.yaml}"

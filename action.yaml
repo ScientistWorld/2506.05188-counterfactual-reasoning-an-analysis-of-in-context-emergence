@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "GPU smoke resubmission after repairing the interrupted environment install: force-reinstall transformers, force-reinstall quinine, run setup smoke imports, then relaunch the official 12-layer/8-head/50k-step main ICCR job."
+notes: "GPU smoke resubmission with vendored transformers 4.17.0 on PYTHONPATH and a lighter setup step. The next job should bypass the broken overlay transformers package, pass dependency smoke, and finally reach the official 12-layer/8-head main ICCR training run."

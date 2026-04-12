@@ -29,24 +29,27 @@ import sys
 mods = [
     "cerberus",
     "cytoolz",
+    "filelock",
     "funcy",
     "gin",
+    "huggingface_hub",
     "munch",
     "numpy",
+    "packaging",
     "pandas",
     "quinine",
+    "regex",
+    "requests",
+    "sacremoses",
     "scipy",
+    "tokenizers",
     "toposort",
     "torch",
     "tqdm",
-    "transformers",
     "wandb",
     "yaml",
 ]
-critical_imports = mods + [
-    "quinine.common.argparse",
-    "transformers.dependency_versions_table",
-]
+critical_imports = mods + ["quinine.common.argparse"]
 for mod_name in critical_imports:
     try:
         importlib.import_module(mod_name)
@@ -67,7 +70,6 @@ required_versions = {
     "scipy": "1.11.4",
     "toposort": "1.10",
     "tqdm": "4.67.1",
-    "transformers": "4.17.0",
     "wandb": "0.16.6",
 }
 for dist_name, expected in required_versions.items():
@@ -88,7 +90,6 @@ fi
 echo "Using base-image Python at ${PY_BIN}"
 echo "Installing runtime Python packages for the official ICCR code..."
 "${UV_BIN}" pip install --system \
-  --reinstall-package "transformers" \
   "Cerberus==1.3.8" \
   "cytoolz==1.1.0" \
   "funcy==1.15" \
@@ -103,19 +104,23 @@ echo "Installing runtime Python packages for the official ICCR code..."
   "tqdm==4.67.1" \
   "transformers==4.17.0" \
   "wandb==0.16.6"
-"${UV_BIN}" pip install --system --reinstall --no-deps "quinine==0.3.0"
+"${UV_BIN}" pip install --system --no-deps "quinine==0.3.0"
 
 "${PY_BIN}" - <<'PY'
 import importlib
 
 for name in [
-    "torch",
-    "transformers",
-    "transformers.dependency_versions_table",
+    "filelock",
+    "huggingface_hub",
+    "packaging",
     "quinine",
     "quinine.common.argparse",
+    "regex",
+    "requests",
+    "sacremoses",
     "scipy",
     "pandas",
+    "tokenizers",
     "wandb",
     "yaml",
 ]:

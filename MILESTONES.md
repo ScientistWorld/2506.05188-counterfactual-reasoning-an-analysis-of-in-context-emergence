@@ -116,5 +116,10 @@
 - Hardened `environment/setup.sh` again so setup now imports critical runtime submodules, force-reinstalls `transformers`, force-reinstalls `quinine`, and runs an explicit post-install smoke import before a job can launch.
 - Another submission is still required; the paper method has not begun training yet, so the milestone remains `none`.
 
+### [2026-04-12 16:02] - none
+- The follow-up environment build timed out at 20 minutes, so force-reinstalling `transformers` inside setup is too expensive for this overlay and cannot be the active repair path.
+- Switched to a cheaper deterministic workaround: extracted the known-good `transformers==4.17.0` wheel into `method/vendor/transformers`, updated the runtime `PYTHONPATH` to prefer that vendored package, and trimmed setup back to dependency installation plus light import checks.
+- Another GPU smoke submission is still required; no training has started yet, so the milestone remains `none`.
+
 ## Stop Justification
 - Reproduction ongoing; the next action is a GPU submission of the official main experiment.

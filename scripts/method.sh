@@ -10,7 +10,7 @@ set -euo pipefail
 cd /home/user
 source /home/user/scripts/python_env.sh
 
-export PYTHONPATH="/home/user/method/iccr/src:/home/user/method:/home/user:${PYTHONPATH:-}"
+export PYTHONPATH="/home/user/method/vendor:/home/user/method/iccr/src:/home/user/method:/home/user:${PYTHONPATH:-}"
 export WANDB_MODE="${WANDB_MODE:-offline}"
 export WANDB_SILENT="${WANDB_SILENT:-true}"
 

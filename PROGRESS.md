@@ -28,6 +28,7 @@ Current state: `none`
 - The vendored training path still had a hard import failure: `method/iccr/src/train.py` imported `eval.py`, and `eval.py` imported a missing `directories` module.
 - The active method wrapper was aimed at the auxiliary depth-comparison slice, so even a successful run would not have populated the benchmark's main scored experiment.
 - The first environment-fixed GPU submission still failed before training because the overlay contained a broken `transformers` install missing `dependency_versions_table.py`.
+- The attempted environment-side repair then timed out, so reinstalling `transformers` inside setup is too slow for this overlay budget.
 
 ## Issues Fixed In This Turn
 
@@ -37,6 +38,8 @@ Current state: `none`
 - Replaced the old one-head smoke wrapper in [scripts/run.sh](/home/user/scripts/run.sh) with a resumable main-experiment submission that preflight-imports the vendored ICCR modules before training starts.
 - Fixed the environment build break in [environment/setup.sh](/home/user/environment/setup.sh) by restoring the `munch==2.5.0` pin required by `quinine==0.3.0` and making the setup preflight version-aware so incompatible partially installed overlays are not treated as valid.
 - Hardened [environment/setup.sh](/home/user/environment/setup.sh) against interrupted installs by making the health check import critical runtime submodules, force-reinstalling `transformers`, force-reinstalling `quinine`, and running a post-install smoke import before the scheduler launches a job.
+- Replaced that too-slow environment repair with a vendored runtime override: [method/vendor/transformers](/home/user/method/vendor/transformers) now contains the known-good `transformers==4.17.0` wheel contents, and [scripts/run.sh](/home/user/scripts/run.sh) plus [scripts/method.sh](/home/user/scripts/method.sh) prepend `/home/user/method/vendor` to `PYTHONPATH` so jobs import the workspace copy before the broken overlay package.
+- Trimmed [environment/setup.sh](/home/user/environment/setup.sh) back to lightweight dependency checks and installation, while still smoke-importing `quinine`, `tokenizers`, and `huggingface_hub`.
 
 ## What Remains
 
