@@ -74,6 +74,12 @@
 - Tightened the gym scoring contract so `log_mse` remains a reported diagnostic but no longer contributes separate score weight alongside `mse`, which would otherwise double-count the same error improvement.
 - The workspace ends this paper as a partial gym artifact rather than a completed reproduction, so the milestone remains `none`.
 
+### [2026-04-12 07:05] - none
+- Re-audited the workspace against the paper and the vendored upstream ICCR code before spending more GPU budget.
+- Removed the stale merged `setup.sh` payload from `environment/container.def` so the environment split is again compliant: OS-level setup only in `container.def`, Python package installation only in `environment/setup.sh`.
+- Hardened `environment/setup.sh` to resolve the base-image interpreter more robustly and install the minimal runtime dependency with `uv pip install --system`.
+- Confirmed the active next step is still a GPU smoke submission on the repaired packaged environment; no learned-method checkpoint exists yet, so the milestone remains `none`.
+
 ## Stop Justification
 
 Further progress depends on running the corrected implementation on a compute node. No milestone above `none` is justified until the repaired training and evaluation path completes successfully.

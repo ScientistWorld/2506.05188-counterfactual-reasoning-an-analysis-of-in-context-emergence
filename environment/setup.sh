@@ -8,7 +8,7 @@
 set -euo pipefail
 
 UV_BIN="$(command -v uv)"
-PY_BIN="${PY_BIN:-$(command -v python3 || true)}"
+PY_BIN="${PY_BIN:-$(command -v python || command -v python3 || true)}"
 NUMPY_VERSION="1.26.4"
 
 if [ -z "${UV_BIN}" ]; then
@@ -17,7 +17,7 @@ if [ -z "${UV_BIN}" ]; then
 fi
 
 if [ -z "${PY_BIN}" ] || [ ! -x "${PY_BIN}" ]; then
-    echo "python3 is required in the base container but was not found." >&2
+    echo "A Python interpreter is required in the base container but was not found." >&2
     exit 1
 fi
 
@@ -41,7 +41,7 @@ fi
 
 echo "Using base-image Python at ${PY_BIN}"
 echo "Installing minimal runtime Python packages..."
-"${UV_BIN}" pip install --python "${PY_BIN}" \
+"${UV_BIN}" pip install --system \
   "numpy==${NUMPY_VERSION}"
 
 echo "Packages installed successfully."

@@ -21,6 +21,10 @@ Current state: `none`
 
 ## Issues Fixed In This Turn
 
+- Re-audited the local method against the paper and the vendored upstream ICCR release to confirm the active target is still the paper’s additive counterfactual regression algorithm rather than a surrogate.
+- Removed the invalid merged Python-install block from [environment/container.def](/home/user/environment/container.def) so the container definition is again limited to the base image and OS-level packages only.
+- Tightened [environment/setup.sh](/home/user/environment/setup.sh) to resolve the base-image interpreter more robustly (`python` or `python3`) and to install the minimal runtime dependency with `uv pip install --system`, which matches the workspace packaging rules.
+- Confirmed the current smoke submission path in [scripts/run.sh](/home/user/scripts/run.sh) is pointed at the paper’s main 12-layer, 8-head, 256-hidden standard Transformer and imports the benchmark generator from [data/dataset.py](/home/user/data/dataset.py), so the next compute result should answer runtime correctness rather than package layout drift.
 - Final verification confirmed the workspace should remain at milestone `none`: the canonical score file still contains only baseline comparators and no corrected learned-method result.
 - Adjusted the gym scoring contract in [scoring/reference.json](/home/user/scoring/reference.json) so `log_mse` is kept as a reported diagnostic but no longer carries separate score weight; otherwise the main experiment would double-count the same underlying error signal.
 - Removed the invalid merged Python-install logic from [environment/container.def](/home/user/environment/container.def) so the container definition again respects the required split: OS packages in `container.def`, Python packages in `setup.sh`.
@@ -50,6 +54,7 @@ Current state: `none`
 
 ## What Remains
 
+- Submit the repaired GPU smoke job with the cleaned container definition and updated setup script so the scheduler rebuilds the environment from the compliant split.
 - Re-run the corrected test-node job with the repaired PyTorch runtime container and confirm the job both builds and reaches the short 12L/8H training loop.
 - Confirm that the smoke job produces a real checkpoint and writes a proposed-method entry into canonical `scoring/scores.json`, which would justify upgrading to `method_runs`.
 - Run the corrected main experiment and ablations on a GPU node once the packaged environment is stable.

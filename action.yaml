@@ -1,3 +1,5 @@
-action: done
+action: submit
+gpus: 1
+test: true
 milestone: none
-notes: "Final verification completed: validator-clean partial gym, but no corrected learned-method score exists, so the milestone remains none."
+notes: "GPU smoke run on the repaired packaged environment to verify the corrected 12L/8H standard Transformer trains and writes a learned-method score."
