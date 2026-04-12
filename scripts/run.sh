@@ -9,7 +9,7 @@ set -euo pipefail
 cd /home/user
 source /home/user/scripts/python_env.sh
 
-export PYTHONPATH="/home/user/method/iccr/src:/home/user:${PYTHONPATH:-}"
+export PYTHONPATH="/home/user/method/iccr/src:/home/user/method:/home/user:${PYTHONPATH:-}"
 
 echo "[$(date)] Official ICCR main job starting..."
 echo "[$(date)] Using Python: ${PYTHON_BIN}"

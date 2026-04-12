@@ -8,7 +8,7 @@ Current state: `none`
 
 - The workspace contains the paper-specific benchmark scaffold: synthetic data generation, method-agnostic evaluation, and baseline scoring for the linear counterfactual regression task.
 - The official ICCR code release is vendored under [method/iccr](/home/user/method/iccr) and the active submission path now routes through that code instead of the local simplified scaffold.
-- The vendored ICCR utilities now have the missing workspace-local [directories.py](/home/user/directories.py) shim they expect for run discovery and probing outputs.
+- The vendored ICCR utilities now have the missing workspace-local [directories.py](/home/user/method/directories.py) shim they expect for run discovery and probing outputs.
 - [scripts/run.sh](/home/user/scripts/run.sh) now targets the paper's main GPT-2 regression setting and preflight-imports the actual vendored ICCR modules before it calls [scripts/method.sh](/home/user/scripts/method.sh).
 - [scripts/evaluate.sh](/home/user/scripts/evaluate.sh) still rebuilds the canonical baseline entries and now merges method JSON outputs rather than replacing the whole score file.
 - [scripts/baseline.sh](/home/user/scripts/baseline.sh) and [scripts/reproduce.sh](/home/user/scripts/reproduce.sh) now align with that same contract: the baseline path is method-agnostic and the learned-model path goes only through the vendored official implementation.
@@ -31,7 +31,7 @@ Current state: `none`
 ## Issues Fixed In This Turn
 
 - Re-audited the workspace against the paper and the vendored upstream release before spending more GPU budget.
-- Added [directories.py](/home/user/directories.py) so the released `eval.py` and `write_eval.py` path helpers resolve inside this workspace without changing the vendored git submodule.
+- Added [directories.py](/home/user/method/directories.py) under `method/` so the released `eval.py` and `write_eval.py` path helpers resolve inside this workspace without putting raw helper code in the repo root.
 - Repointed [scripts/method.sh](/home/user/scripts/method.sh) at the paper's main `conf/counterfactual.yaml` setup and aligned its default run id, training horizon, and score target with `counterfactual_regression_main -> gpt2_standard`.
 - Replaced the old one-head smoke wrapper in [scripts/run.sh](/home/user/scripts/run.sh) with a resumable main-experiment submission that preflight-imports the vendored ICCR modules before training starts.
 

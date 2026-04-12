@@ -101,5 +101,10 @@
 - Repointed the active method wrapper from the auxiliary one-head depth slice to the paper's main GPT-2 linear counterfactual regression setting (`counterfactual.yaml`, 12 layers, 8 heads, 256 hidden size, 50k steps).
 - Tightened `scripts/run.sh` to preflight-import the actual vendored ICCR modules before training and prepared a resumable main-experiment submission that should write `counterfactual_regression_main -> gpt2_standard` into `scoring/scores.json` if successful.
 
+### [2026-04-12 10:35] - none
+- Final verification confirmed that the incoming `near_complete` claim is still unsupported: `scoring/scores.json` contains only the comparator baselines and `checkpoints/` still has no learned checkpoint.
+- Moved the runtime `directories.py` helper out of the repo root and under `method/`, updated the vendored-method `PYTHONPATH`, and removed root-level crash residue so the workspace layout better matches the gym contract.
+- The workspace remains a partial benchmark artifact pending the first successful official main-experiment run, so the milestone stays `none`.
+
 ## Stop Justification
 - Reproduction ongoing; the next action is a GPU submission of the official main experiment.
