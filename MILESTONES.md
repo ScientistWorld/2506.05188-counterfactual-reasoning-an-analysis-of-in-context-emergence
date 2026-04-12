@@ -80,6 +80,12 @@
 - Hardened `environment/setup.sh` to resolve the base-image interpreter more robustly and install the minimal runtime dependency with `uv pip install --system`.
 - Confirmed the active next step is still a GPU smoke submission on the repaired packaged environment; no learned-method checkpoint exists yet, so the milestone remains `none`.
 
+### [2026-04-12 07:20] - none
+- Final verification rejected the external `near_complete` claim as unsupported by the workspace state.
+- Confirmed that the canonical score file still contains only comparator baselines and that no learned checkpoint exists under `checkpoints/`.
+- Tightened benchmark-facing documentation so the problem and research-direction files remain method-agnostic for from-scratch scientist agents.
+- Closed the paper as a partial gym artifact at milestone `none`.
+
 ## Stop Justification
 
 Further progress depends on running the corrected implementation on a compute node. No milestone above `none` is justified until the repaired training and evaluation path completes successfully.

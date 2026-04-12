@@ -16,7 +16,7 @@ Candidate methods are evaluated on held-out synthetic counterfactual regression 
 ## Comparison points
 
 - A variance-level guesser captures the error of ignoring the prompt.
-- A simple closed-form regression estimator captures how well the linear task can be solved without a learned in-context mechanism.
+- A simple analytic baseline provides a strong non-learned comparison point on the same benchmark.
 - Any proposed method should be judged against those comparators while staying on the same benchmark definition.
 
 ## Evaluation procedure

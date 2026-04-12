@@ -18,6 +18,7 @@ Current state: `none`
 
 - No valid reproduced results are currently claimed.
 - The previous checkpoint metrics and aggregate score table are invalidated by the discovered label leakage and should not be used as evidence for any milestone.
+- The current canonical [scoring/scores.json](/home/user/scoring/scores.json) is usable as a benchmark scaffold, but it still contains only `variance_baseline` and `ols_optimal` for `counterfactual_regression_main`.
 
 ## Issues Fixed In This Turn
 
@@ -54,13 +55,9 @@ Current state: `none`
 
 ## What Remains
 
-- Submit the repaired GPU smoke job with the cleaned container definition and updated setup script so the scheduler rebuilds the environment from the compliant split.
-- Re-run the corrected test-node job with the repaired PyTorch runtime container and confirm the job both builds and reaches the short 12L/8H training loop.
-- Confirm that the smoke job produces a real checkpoint and writes a proposed-method entry into canonical `scoring/scores.json`, which would justify upgrading to `method_runs`.
-- Run the corrected main experiment and ablations on a GPU node once the packaged environment is stable.
-- Inspect the corrected MSE values against the variance baseline and the paper’s reported scale.
-- If the fixed run succeeds, update `scoring/scores.json`, milestone tracking, and the broader experiment suite accordingly.
-- Re-run `python validate.py` after the repair job populates `scoring/scores.json`.
+- Submit and complete the repaired GPU smoke job with the cleaned container definition and updated setup script.
+- Confirm that a corrected learned checkpoint is produced and that it writes a proposed-method entry into canonical `scoring/scores.json`; without that, no milestone above `none` is supported.
+- If the smoke run succeeds, scale to the main experiment and ablations, then update the score file and milestone tracking accordingly.
 - Tighten `scoring/reference.json` against direct paper values where currently marked as visually approximated.
 
 ## Deviations from Paper

@@ -17,7 +17,7 @@ These targets describe what future scientist agents should try to improve. The s
 ### `counterfactual_regression_main`
 
 - The candidate method should clearly outperform `variance_baseline`, which represents ignoring the prompt.
-- The candidate method should stay competitive with `ols_optimal`, which is a strong non-learned comparator for the additive linear task.
+- The candidate method should stay competitive with `ols_optimal`, which is a strong non-learned benchmark reference on the same task.
 - These comparison points are benchmark references within the same experiment, not extra outputs that a scientist must provide for a new method.
 
 ## Extended Targets

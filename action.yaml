@@ -1,5 +1,3 @@
-action: submit
-gpus: 1
-test: true
+action: done
 milestone: none
-notes: "GPU smoke run on the repaired packaged environment to verify the corrected 12L/8H standard Transformer trains and writes a learned-method score."
+notes: "Audit complete: the workspace does not justify near_complete because no learned-method checkpoint or reproduced score exists."
