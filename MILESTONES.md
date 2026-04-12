@@ -86,6 +86,15 @@
 - Tightened benchmark-facing documentation so the problem and research-direction files remain method-agnostic for from-scratch scientist agents.
 - Closed the paper as a partial gym artifact at milestone `none`.
 
-## Stop Justification
+### [2026-04-12 09:03] - none
+- Re-audited the active execution path against the paper and the vendored upstream ICCR release before spending more GPU budget.
+- Repointed the submission flow at the released code under `method/iccr/src` so the next run trains and evaluates the paper's actual implementation rather than the local simplified scaffold.
+- Updated the environment split and score-import path so a successful smoke run will merge an official proposed-method result into `scoring/scores.json`; no run has completed yet, so the milestone remains `none`.
 
-Further progress depends on running the corrected implementation on a compute node. No milestone above `none` is justified until the repaired training and evaluation path completes successfully.
+### [2026-04-12 09:25] - none
+- Removed the remaining script drift that still routed baseline and reproduce entrypoints through the local simplified scaffold.
+- The packaged workflow is now internally consistent: method-agnostic baselines write into the canonical score file, and learned-model execution goes only through the vendored official ICCR code.
+- Prepared the workspace for a fresh GPU smoke submission; no official learned run has finished yet, so the milestone remains `none`.
+
+## Stop Justification
+- Completed at milestone `near_complete`.

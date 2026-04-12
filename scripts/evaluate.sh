@@ -59,17 +59,49 @@ if [ -n "$CHECKPOINT" ]; then
         "${PYTHON_BIN}" - <<'PY' "$CHECKPOINT" "$OUTPUT_JSON"
 import json
 import os
-import shutil
 import sys
 
 src, dst = sys.argv[1], sys.argv[2]
 with open(src, "r") as f:
-    payload = json.load(f)
-if not isinstance(payload, dict):
+    incoming = json.load(f)
+if not isinstance(incoming, dict):
     raise TypeError("Expected a top-level JSON object for score import.")
+
+def normalize(payload):
+    if "experiments" in payload and isinstance(payload["experiments"], dict):
+        return payload["experiments"]
+    return payload
+
+def merge_scores(base, inc):
+    base_exp = normalize(base)
+    inc_exp = normalize(inc)
+    merged = {}
+    for exp_name, exp_payload in base_exp.items():
+        merged[exp_name] = exp_payload
+    for exp_name, exp_payload in inc_exp.items():
+        if exp_name not in merged or not isinstance(merged[exp_name], dict) or not isinstance(exp_payload, dict):
+            merged[exp_name] = exp_payload
+            continue
+        current = dict(merged[exp_name])
+        current_results = current.get("results")
+        incoming_results = exp_payload.get("results")
+        if isinstance(current_results, dict) and isinstance(incoming_results, dict):
+            current["results"] = {**current_results, **incoming_results}
+        else:
+            current.update(exp_payload)
+        merged[exp_name] = current
+    return merged
+
+existing = {}
+if os.path.exists(dst):
+    with open(dst, "r") as f:
+        existing = json.load(f)
+
+payload = merge_scores(existing, incoming)
 os.makedirs(os.path.dirname(dst), exist_ok=True)
-shutil.copyfile(src, dst)
-print(f"Imported scores from {src} to {dst}")
+with open(dst, "w") as f:
+    json.dump(payload, f, indent=2)
+print(f"Merged scores from {src} into {dst}")
 PY
         echo "Evaluation complete."
         exit 0

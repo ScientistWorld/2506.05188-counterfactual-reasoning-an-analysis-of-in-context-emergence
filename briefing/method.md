@@ -7,9 +7,9 @@ The key computational requirement is noise abduction. Given a factual pair `(x_z
 The reproduced implementation keeps the paper’s approach family:
 
 - synthetic latent-variable data generation with indexed factual examples,
-- decoder-only Transformer variants for the proposed model and ablations,
+- the authors' released decoder-only Transformer and recurrent-model variants vendored under `method/iccr/`,
 - autoregressive training with MSE on the counterfactual target,
 - the paper’s main architectural comparisons: full Transformer, attention-only, MLP-only, and depth/head reallocations,
 - the paper’s nonlinear extensions for alternative causal mechanisms.
 
-The workspace also vendors the paper authors’ released repository in [method/iccr](/home/user/method/iccr) for reference and reproduces the benchmark with a local implementation in [method](/home/user/method).
+The authoritative method path in this workspace is the vendored release in [method/iccr](/home/user/method/iccr). The lighter local code in [method](/home/user/method) is retained only as auxiliary scaffold and is not the active path used for milestone claims.

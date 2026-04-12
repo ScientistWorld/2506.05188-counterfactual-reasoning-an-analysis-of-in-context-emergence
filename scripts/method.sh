@@ -1,83 +1,72 @@
 #!/bin/bash
-# Run the paper's main linear-regression method.
+# Run the paper's released ICCR method on the core linear counterfactual task.
 #
-# This script targets the published standard Transformer setting from the paper:
-# 12 layers, 8 heads, hidden size 256, trained for 50k steps on the additive
-# counterfactual regression benchmark.
-#
-# Usage:
-#   bash scripts/method.sh
+# This entrypoint intentionally routes through the vendored upstream code under
+# method/iccr/src rather than the local simplified scaffold.
 
-set -e
+set -euo pipefail
 
 cd /home/user
-
-export PYTHONPATH=/home/user:$PYTHONPATH
 source /home/user/scripts/python_env.sh
 
-# Check for GPU
-if "${PYTHON_BIN}" -c "import torch; assert torch.cuda.is_available()" 2>/dev/null; then
-    DEVICE="cuda"
-else
-    DEVICE="cpu"
-fi
-echo "Using device: $DEVICE"
+export PYTHONPATH="/home/user/method/iccr/src:/home/user:${PYTHONPATH:-}"
+export WANDB_MODE="${WANDB_MODE:-offline}"
+export WANDB_SILENT="${WANDB_SILENT:-true}"
 
-run_training() {
-    local exp_name="$1"
-    shift
-    local final_ckpt="/home/user/checkpoints/${exp_name}/model_final.pt"
-    if [ -f "$final_ckpt" ]; then
-        echo "Skipping ${exp_name}; checkpoint already exists."
-        return 0
-    fi
-    "${PYTHON_BIN}" method/train.py "$@"
-}
+RUN_ID="${RUN_ID:-official_one_head_smoke}"
+RUN_ROOT="${RUN_ROOT:-/home/user/checkpoints/iccr_runs}"
+RUN_DIR="${RUN_ROOT}/${RUN_ID}"
+TRAIN_STEPS="${TRAIN_STEPS:-201}"
+SAVE_EVERY_STEPS="${SAVE_EVERY_STEPS:-100}"
+BATCH_SIZE="${BATCH_SIZE:-32}"
+DIVERSITY="${DIVERSITY:-1000}"
+EVAL_STEPS="${EVAL_STEPS:-20}"
+N_POINTS="${N_POINTS:-35}"
+MODEL_NAME="${MODEL_NAME:-full_8layer_1head}"
+EXPERIMENT_NAME="${EXPERIMENT_NAME:-depth_comparison}"
+DETAIL_JSON="${DETAIL_JSON:-/home/user/tmp/${RUN_ID}_details.json}"
+TMP_JSON="${TMP_JSON:-/home/user/tmp/${RUN_ID}_scores.json}"
 
-# Train the main GPT-2 standard model from the paper.
-echo "Training GPT-2 standard (12L/8H main setting)..."
-run_training "gpt2_standard_12l_8h_main" \
-    --n_dims 5 \
-    --n_positions 50 \
-    --d_model 256 \
-    --n_layer 12 \
-    --n_head 8 \
-    --variant standard \
-    --theta_dist uniform \
-    --transformation addlin \
-    --constant_z -1 \
-    --resid_dropout 0.0 \
-    --train_steps 50000 \
-    --batch_size 64 \
-    --learning_rate 0.0001 \
-    --weight_decay 0.01 \
-    --warmup_steps 500 \
-    --eval_every 2000 \
-    --save_every 10000 \
-    --log_every 500 \
-    --n_eval_samples 6400 \
-    --output_dir /home/user/checkpoints \
-    --exp_name "gpt2_standard_12l_8h_main" \
-    --seed 42 \
-    --device $DEVICE
+mkdir -p "${RUN_ROOT}" /home/user/tmp
 
-# Evaluate the trained model.
-CKPT="/home/user/checkpoints/gpt2_standard_12l_8h_main/model_final.pt"
-if [ -f "$CKPT" ]; then
-    echo "Evaluating GPT-2 standard..."
-    "${PYTHON_BIN}" eval/evaluate.py \
-        --checkpoint "$CKPT" \
-        --n_eval_samples 6400 \
-        --batch_size 64 \
-        --n_dims 5 \
-        --theta_dist uniform \
-        --transformation addlin \
-        --constant_z -1 \
-        --model_variant standard \
-        --model_name gpt2_standard \
-        --experiment counterfactual_regression_main \
-        --output_json /home/user/scoring/scores.json \
-        --seed 42
+echo "Running official ICCR method"
+echo "  run_id: ${RUN_ID}"
+echo "  run_dir: ${RUN_DIR}"
+echo "  train_steps: ${TRAIN_STEPS}"
+echo "  eval_steps: ${EVAL_STEPS}"
+
+"${PYTHON_BIN}" /home/user/method/iccr/src/train.py \
+    --config /home/user/method/iccr/src/conf/one_head.yaml \
+    --out_dir "${RUN_ROOT}" \
+    --training.resume_id "${RUN_ID}" \
+    --wandb.name "${RUN_ID}" \
+    --wandb.project "iccr-reproduction" \
+    --wandb.entity "offline" \
+    --wandb.notes "Offline smoke run for the official ICCR implementation." \
+    --wandb.log_every_steps 25 \
+    --training.train_steps "${TRAIN_STEPS}" \
+    --training.save_every_steps "${SAVE_EVERY_STEPS}" \
+    --training.batch_size "${BATCH_SIZE}" \
+    --training.eval_steps "${EVAL_STEPS}" \
+    --training.diversity "${DIVERSITY}"
+
+if [ ! -f "${RUN_DIR}/state.pt" ]; then
+    echo "ERROR: official ICCR run did not produce ${RUN_DIR}/state.pt" >&2
+    exit 1
 fi
 
-echo "Method complete!"
+"${PYTHON_BIN}" /home/user/method/iccr_eval_official.py \
+    --run_dir "${RUN_DIR}" \
+    --experiment "${EXPERIMENT_NAME}" \
+    --model_name "${MODEL_NAME}" \
+    --n_points "${N_POINTS}" \
+    --eval_steps "${EVAL_STEPS}" \
+    --batch_size "${BATCH_SIZE}" \
+    --output_json "${TMP_JSON}" \
+    --detail_json "${DETAIL_JSON}"
+
+# Rebuild the baseline scaffold, then merge in the official-model result.
+bash /home/user/scripts/evaluate.sh
+bash /home/user/scripts/evaluate.sh "${TMP_JSON}" /home/user/scoring/scores.json
+
+echo "Official ICCR method complete."

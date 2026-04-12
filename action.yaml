@@ -1,3 +1,5 @@
-action: done
+action: submit
+gpus: 1
+test: true
 milestone: none
-notes: "Audit complete: the workspace does not justify near_complete because no learned-method checkpoint or reproduced score exists."
+notes: "GPU smoke run for the vendored official ICCR one-head Transformer. Train a short offline checkpoint with the released code and write a proposed-method score into scoring/scores.json."

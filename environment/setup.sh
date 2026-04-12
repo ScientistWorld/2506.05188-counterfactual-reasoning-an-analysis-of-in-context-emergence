@@ -9,7 +9,6 @@ set -euo pipefail
 
 UV_BIN="$(command -v uv)"
 PY_BIN="${PY_BIN:-$(command -v python || command -v python3 || true)}"
-NUMPY_VERSION="1.26.4"
 
 if [ -z "${UV_BIN}" ]; then
     echo "uv is required during environment setup but was not found on PATH." >&2
@@ -25,9 +24,19 @@ have_all_packages() {
     "${PY_BIN}" - <<'PY'
 import importlib.util
 import sys
+
 mods = [
-    "torch",
+    "funcy",
+    "munch",
     "numpy",
+    "pandas",
+    "quinine",
+    "scipy",
+    "torch",
+    "tqdm",
+    "transformers",
+    "wandb",
+    "yaml",
 ]
 missing = [m for m in mods if importlib.util.find_spec(m) is None]
 sys.exit(1 if missing else 0)
@@ -40,8 +49,18 @@ if have_all_packages; then
 fi
 
 echo "Using base-image Python at ${PY_BIN}"
-echo "Installing minimal runtime Python packages..."
+echo "Installing runtime Python packages for the official ICCR code..."
 "${UV_BIN}" pip install --system \
-  "numpy==${NUMPY_VERSION}"
+  "funcy==2.0" \
+  "munch==4.0.0" \
+  "numpy==1.26.4" \
+  "pandas==2.2.3" \
+  "protobuf==3.20.3" \
+  "PyYAML==6.0.2" \
+  "quinine==0.3.0" \
+  "scipy==1.11.4" \
+  "tqdm==4.67.1" \
+  "transformers==4.17.0" \
+  "wandb==0.16.6"
 
 echo "Packages installed successfully."
