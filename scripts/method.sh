@@ -1,9 +1,9 @@
 #!/bin/bash
-# Run the current reduced reproduction sweep.
+# Run the paper's main linear-regression method.
 #
-# Note: the paper's published main linear benchmark uses the standard
-# Transformer at 12 layers / 8 heads / d_model 256. This helper still targets
-# the smaller repaired slice currently used during debugging.
+# This script targets the published standard Transformer setting from the paper:
+# 12 layers, 8 heads, hidden size 256, trained for 50k steps on the additive
+# counterfactual regression benchmark.
 #
 # Usage:
 #   bash scripts/method.sh
@@ -34,33 +34,35 @@ run_training() {
     "${PYTHON_BIN}" method/train.py "$@"
 }
 
-# Train GPT-2 standard model on the reduced debug slice
-echo "Training GPT-2 standard (8L/1H debug slice)..."
-run_training "gpt2_standard_8l_1h_fixed" \
+# Train the main GPT-2 standard model from the paper.
+echo "Training GPT-2 standard (12L/8H main setting)..."
+run_training "gpt2_standard_12l_8h_main" \
     --n_dims 5 \
     --n_positions 50 \
-    --d_model 128 \
-    --n_layer 8 \
-    --n_head 1 \
+    --d_model 256 \
+    --n_layer 12 \
+    --n_head 8 \
     --variant standard \
     --theta_dist uniform \
     --transformation addlin \
     --constant_z -1 \
+    --resid_dropout 0.0 \
     --train_steps 50000 \
     --batch_size 64 \
     --learning_rate 0.0001 \
     --weight_decay 0.01 \
+    --warmup_steps 500 \
     --eval_every 2000 \
     --save_every 10000 \
     --log_every 500 \
     --n_eval_samples 6400 \
     --output_dir /home/user/checkpoints \
-    --exp_name "gpt2_standard_8l_1h_fixed" \
+    --exp_name "gpt2_standard_12l_8h_main" \
     --seed 42 \
     --device $DEVICE
 
-# Evaluate the trained model
-CKPT="/home/user/checkpoints/gpt2_standard_8l_1h_fixed/model_final.pt"
+# Evaluate the trained model.
+CKPT="/home/user/checkpoints/gpt2_standard_12l_8h_main/model_final.pt"
 if [ -f "$CKPT" ]; then
     echo "Evaluating GPT-2 standard..."
     "${PYTHON_BIN}" eval/evaluate.py \
@@ -69,37 +71,13 @@ if [ -f "$CKPT" ]; then
         --batch_size 64 \
         --n_dims 5 \
         --theta_dist uniform \
+        --transformation addlin \
         --constant_z -1 \
+        --model_variant standard \
+        --model_name gpt2_standard \
+        --experiment counterfactual_regression_main \
         --output_json /home/user/scoring/scores.json \
         --seed 42
 fi
-
-# Train AO ablation
-echo "Training AO Transformer (8L/1H)..."
-run_training "ao_8l_1h_fixed" \
-    --n_dims 5 \
-    --n_positions 50 \
-    --d_model 128 \
-    --n_layer 8 \
-    --n_head 1 \
-    --variant ao \
-    --theta_dist uniform \
-    --transformation addlin \
-    --constant_z -1 \
-    --train_steps 50000 \
-    --batch_size 64 \
-    --learning_rate 0.0001 \
-    --weight_decay 0.01 \
-    --eval_every 2000 \
-    --save_every 10000 \
-    --log_every 500 \
-    --n_eval_samples 6400 \
-    --output_dir /home/user/checkpoints \
-    --exp_name "ao_8l_1h_fixed" \
-    --seed 42 \
-    --device $DEVICE
-
-echo "Rebuilding aggregate scores..."
-bash /home/user/scripts/evaluate.sh
 
 echo "Method complete!"

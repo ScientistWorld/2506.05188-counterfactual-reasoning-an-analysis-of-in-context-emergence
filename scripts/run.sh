@@ -54,6 +54,9 @@ if [ -f "/home/user/checkpoints/gpt2_standard_12l_8h_smoke/model_final.pt" ]; th
         --model_variant standard --model_name gpt2_standard_12l_8h_smoke \
         --experiment counterfactual_regression_main \
         --output_json /home/user/tmp/gpt2_standard_12l_8h_smoke_scores.json
+    bash /home/user/scripts/evaluate.sh \
+        /home/user/tmp/gpt2_standard_12l_8h_smoke_scores.json \
+        /home/user/scoring/scores.json
     echo "[$(date)] GPT-2 standard smoke run finished"
 fi
 

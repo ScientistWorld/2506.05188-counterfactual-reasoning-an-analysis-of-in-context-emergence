@@ -1,6 +1,5 @@
-# IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
-# Do NOT sleep, poll, or wait for jobs. The system reads this file
-# only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+action: submit
+gpus: 1
+test: true
 milestone: none
-notes: "Validation repaired: scores.json now contains the main benchmark baselines and validate.py passes, but no corrected learned-method result exists so the workspace remains a partial gym at milestone none."
+notes: "GPU smoke submission for the corrected 12-layer/8-head standard Transformer path after repairing the container/setup split. The job should validate runtime startup, produce a short learned checkpoint, and import a canonical smoke score into scoring/scores.json if successful."

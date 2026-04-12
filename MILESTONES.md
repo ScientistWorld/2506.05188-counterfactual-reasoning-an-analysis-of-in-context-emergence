@@ -64,6 +64,11 @@
 - The workspace now validates successfully and records the method-agnostic `variance_baseline` and `ols_optimal` comparators for the main experiment.
 - No learned post-fix method result exists yet, so the milestone remains `none`.
 
+### [2026-04-12 02:17] - none
+- Removed the invalid Python-install logic from `environment/container.def` so the environment split is again compliant: OS packages in `container.def`, Python packages in `environment/setup.sh`.
+- Promoted the main method script to the paper's published 12-layer/8-head/256d standard Transformer setting and aligned checkpoint naming across the method, baseline, and aggregate-eval paths.
+- Prepared a fresh GPU test-node submission that should either produce the first corrected learned checkpoint and canonical score entry or expose the next remaining runtime issue.
+
 ## Stop Justification
 
 Further progress depends on running the corrected implementation on a compute node. No milestone above `none` is justified until the repaired training and evaluation path completes successfully.

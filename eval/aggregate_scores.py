@@ -15,7 +15,7 @@ SUITE = [
     {
         "experiment": "counterfactual_regression_main",
         "model_name": "gpt2_standard",
-        "checkpoint": "/home/user/checkpoints/gpt2_standard_8l_1h_fixed/model_final.pt",
+        "checkpoint": "/home/user/checkpoints/gpt2_standard_12l_8h_main/model_final.pt",
         "variant": "standard",
         "transformation": "addlin",
         "theta_dist": "uniform",
@@ -23,7 +23,7 @@ SUITE = [
     {
         "experiment": "attention_ablation",
         "model_name": "gpt2_standard",
-        "checkpoint": "/home/user/checkpoints/gpt2_standard_8l_1h_fixed/model_final.pt",
+        "checkpoint": "/home/user/checkpoints/gpt2_standard_12l_8h_main/model_final.pt",
         "variant": "standard",
         "transformation": "addlin",
         "theta_dist": "uniform",
@@ -31,7 +31,7 @@ SUITE = [
     {
         "experiment": "attention_ablation",
         "model_name": "ao_8layer_1head",
-        "checkpoint": "/home/user/checkpoints/ao_8l_1h_fixed/model_final.pt",
+        "checkpoint": "/home/user/checkpoints/ao_8l_1h_ablation/model_final.pt",
         "variant": "ao",
         "transformation": "addlin",
         "theta_dist": "uniform",
@@ -39,7 +39,7 @@ SUITE = [
     {
         "experiment": "attention_ablation",
         "model_name": "mlp_only",
-        "checkpoint": "/home/user/checkpoints/mlp_only_8l_1h_fixed/model_final.pt",
+        "checkpoint": "/home/user/checkpoints/mlp_only_8l_1h_ablation/model_final.pt",
         "variant": "mlp",
         "transformation": "addlin",
         "theta_dist": "uniform",

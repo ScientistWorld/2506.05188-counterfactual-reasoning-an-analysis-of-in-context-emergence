@@ -8,10 +8,11 @@ Current state: `none`
 
 - The synthetic task setup, training loop, and evaluation separation are in place.
 - The core implementation now predicts `y^CF` from the `x^CF` token, which matches the original repo’s autoregressive formulation instead of leaking the answer token.
-- The active submission script [scripts/run.sh](/home/user/scripts/run.sh) is now a bounded smoke test on the paper’s published main linear architecture shape (12 layers, 8 heads, `d_model=256`) so the next job validates the corrected method path on the right model family before longer runs.
+- The active submission script [scripts/run.sh](/home/user/scripts/run.sh) is a bounded smoke test on the paper’s published main linear architecture shape (12 layers, 8 heads, `d_model=256`) and now imports the resulting smoke score JSON into the canonical [scoring/scores.json](/home/user/scoring/scores.json) if the checkpoint is produced.
 - Score aggregation now computes the variance and OLS baselines from generated evaluation samples instead of copying paper-reported numbers into `scores.json`.
+- A concrete baseline implementation now exists under [baseline/ols.py](/home/user/baseline/ols.py) for the closed-form OLS comparator on the additive linear task.
 - Auxiliary experiment scripts have been cleaned so they no longer pin GPUs manually, force a fixed `z` during evaluation, or point at stale checkpoint names.
-- The packaging path no longer depends on bootstrapping Python and CUDA Torch into the overlay during setup. [environment/container.def](/home/user/environment/container.def) now uses the official `pytorch/pytorch:2.5.1-cuda12.1-cudnn9-runtime` base image, while [environment/setup.sh](/home/user/environment/setup.sh) only ensures the minimal Python-side runtime remains present.
+- The packaging path no longer depends on bootstrapping Python and CUDA Torch into the overlay during setup. [environment/container.def](/home/user/environment/container.def) now uses the official `pytorch/pytorch:2.5.1-cuda12.1-cudnn9-runtime` base image and has been repaired to contain OS-level setup only, while [environment/setup.sh](/home/user/environment/setup.sh) handles the minimal Python-side runtime.
 
 ## Results Achieved
 
@@ -20,6 +21,11 @@ Current state: `none`
 
 ## Issues Fixed In This Turn
 
+- Removed the invalid merged Python-install logic from [environment/container.def](/home/user/environment/container.def) so the container definition again respects the required split: OS packages in `container.def`, Python packages in `setup.sh`.
+- Promoted [scripts/method.sh](/home/user/scripts/method.sh) from the stale 8-layer/1-head debug slice to the paper’s main 12-layer/8-head/256d standard Transformer setting for the primary benchmark.
+- Updated [eval/aggregate_scores.py](/home/user/eval/aggregate_scores.py) and [scripts/baseline.sh](/home/user/scripts/baseline.sh) to use consistent checkpoint names for the main model and the MLP-only ablation.
+- Added [baseline/ols.py](/home/user/baseline/ols.py) as a reusable closed-form baseline implementation.
+- Reworked [scripts/run.sh](/home/user/scripts/run.sh) so a successful smoke checkpoint is evaluated and imported into the canonical score path instead of only writing a scratch JSON under `tmp/`.
 - Investigated the first corrected GPU test-node submission (`5ab7d8d8-fa0`) and confirmed the environment build now succeeds; the job failed immediately at runtime because `python3` was not on `PATH` inside the clean container.
 - Added a shared runtime interpreter resolver in [scripts/python_env.sh](/home/user/scripts/python_env.sh) and updated the shipped entrypoints ([scripts/run.sh](/home/user/scripts/run.sh), [scripts/evaluate.sh](/home/user/scripts/evaluate.sh), [scripts/method.sh](/home/user/scripts/method.sh), [scripts/baseline.sh](/home/user/scripts/baseline.sh)) to use the managed Python explicitly instead of assuming `python3` is available from the shell environment.
 - Investigated the second GPU smoke submission (`4c46d085-b79`) and confirmed the remaining issue: the managed Python was being installed under `/home/user/.local`, which is hidden at runtime by the workspace bind mount.
@@ -42,9 +48,8 @@ Current state: `none`
 
 ## What Remains
 
-- Re-run the corrected test-node job with the new PyTorch runtime base image and confirm the container both builds and reaches the short 12L/8H training loop.
-- Confirm that the smoke job produces a real checkpoint and evaluation JSON under `/home/user/tmp/`, which would justify upgrading to `method_runs`.
-- After the smoke job passes, promote `scripts/method.sh`, `scripts/baseline.sh`, and the score aggregation path from the reduced 8L/1H debug slice toward the paper’s actual main comparison suite.
+- Re-run the corrected test-node job with the repaired PyTorch runtime container and confirm the job both builds and reaches the short 12L/8H training loop.
+- Confirm that the smoke job produces a real checkpoint and writes a proposed-method entry into canonical `scoring/scores.json`, which would justify upgrading to `method_runs`.
 - Run the corrected main experiment and ablations on a GPU node once the packaged environment is stable.
 - Inspect the corrected MSE values against the variance baseline and the paper’s reported scale.
 - If the fixed run succeeds, update `scoring/scores.json`, milestone tracking, and the broader experiment suite accordingly.
