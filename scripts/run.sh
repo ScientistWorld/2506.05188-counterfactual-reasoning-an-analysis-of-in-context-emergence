@@ -1,9 +1,8 @@
 #!/bin/bash
-# GPU smoke job for the released ICCR implementation.
+# Main official-method job for the released ICCR implementation.
 #
-# This validates the vendored upstream one-head Transformer slice on the core
-# linear counterfactual task and writes a proposed-method score into the
-# canonical scoring file if training and evaluation both succeed.
+# This submits the paper's published GPT-2 counterfactual regression setup and
+# evaluates the resulting checkpoint into the canonical benchmark score file.
 
 set -euo pipefail
 
@@ -12,17 +11,49 @@ source /home/user/scripts/python_env.sh
 
 export PYTHONPATH="/home/user/method/iccr/src:/home/user:${PYTHONPATH:-}"
 
-echo "[$(date)] Official ICCR smoke job starting..."
+echo "[$(date)] Official ICCR main job starting..."
 echo "[$(date)] Using Python: ${PYTHON_BIN}"
 
 "${PYTHON_BIN}" - <<'PY'
 import importlib
-mods = ["torch", "transformers", "quinine", "scipy", "pandas", "wandb"]
+import sys
+
+sys.path.insert(0, "/home/user/method/iccr/src")
+
+mods = [
+    "torch",
+    "transformers",
+    "quinine",
+    "scipy",
+    "pandas",
+    "wandb",
+    "yaml",
+    "munch",
+    "curriculum",
+    "dataset",
+    "directories",
+    "eval",
+    "models",
+    "schema",
+    "tasks",
+    "train",
+]
 for name in mods:
     importlib.import_module(name)
 print("Dependency smoke passed:", ", ".join(mods))
 PY
 
+export CONFIG_PATH="${CONFIG_PATH:-/home/user/method/iccr/src/conf/counterfactual.yaml}"
+export RUN_ID="${RUN_ID:-official_gpt2_standard_main}"
+export TRAIN_STEPS="${TRAIN_STEPS:-50000}"
+export SAVE_EVERY_STEPS="${SAVE_EVERY_STEPS:-1000}"
+export BATCH_SIZE="${BATCH_SIZE:-64}"
+export DIVERSITY="${DIVERSITY:-16000000}"
+export EVAL_STEPS="${EVAL_STEPS:-100}"
+export N_POINTS="${N_POINTS:-35}"
+export EXPERIMENT_NAME="${EXPERIMENT_NAME:-counterfactual_regression_main}"
+export MODEL_NAME="${MODEL_NAME:-gpt2_standard}"
+
 bash /home/user/scripts/method.sh
 
-echo "[$(date)] Official ICCR smoke job complete."
+echo "[$(date)] Official ICCR main job complete."

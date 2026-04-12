@@ -26,7 +26,7 @@ Check off items as you complete them. Order doesn't matter — work however make
 - [x] `scripts/reproduce.sh`
 - [x] `scripts/download.sh` (idempotent, size comment at top)
 - [x] `scripts/baseline.sh` (if applicable)
-- `scripts/` coverage is present. The canonical score file now exists, but learned-method validation still depends on the corrected GPU run.
+- `scripts/` coverage is present. The canonical score file now exists, but learned-method validation still depends on the main official GPT-2 GPU run.
 
 ## Environment
 - [x] `environment/container.def` + `environment/setup.sh`

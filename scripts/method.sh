@@ -1,8 +1,9 @@
 #!/bin/bash
 # Run the paper's released ICCR method on the core linear counterfactual task.
 #
-# This entrypoint intentionally routes through the vendored upstream code under
-# method/iccr/src rather than the local simplified scaffold.
+# Defaults are aligned with the paper's main GPT-2 regression experiment:
+# decoder-only Transformer, 12 layers, 8 heads, width 256, trained for 50k
+# steps on the additive linear counterfactual SCM.
 
 set -euo pipefail
 
@@ -13,30 +14,32 @@ export PYTHONPATH="/home/user/method/iccr/src:/home/user:${PYTHONPATH:-}"
 export WANDB_MODE="${WANDB_MODE:-offline}"
 export WANDB_SILENT="${WANDB_SILENT:-true}"
 
-RUN_ID="${RUN_ID:-official_one_head_smoke}"
+CONFIG_PATH="${CONFIG_PATH:-/home/user/method/iccr/src/conf/counterfactual.yaml}"
+RUN_ID="${RUN_ID:-official_gpt2_standard_main}"
 RUN_ROOT="${RUN_ROOT:-/home/user/checkpoints/iccr_runs}"
 RUN_DIR="${RUN_ROOT}/${RUN_ID}"
-TRAIN_STEPS="${TRAIN_STEPS:-201}"
-SAVE_EVERY_STEPS="${SAVE_EVERY_STEPS:-100}"
-BATCH_SIZE="${BATCH_SIZE:-32}"
-DIVERSITY="${DIVERSITY:-1000}"
-EVAL_STEPS="${EVAL_STEPS:-20}"
+TRAIN_STEPS="${TRAIN_STEPS:-50000}"
+SAVE_EVERY_STEPS="${SAVE_EVERY_STEPS:-1000}"
+BATCH_SIZE="${BATCH_SIZE:-64}"
+DIVERSITY="${DIVERSITY:-16000000}"
+EVAL_STEPS="${EVAL_STEPS:-100}"
 N_POINTS="${N_POINTS:-35}"
-MODEL_NAME="${MODEL_NAME:-full_8layer_1head}"
-EXPERIMENT_NAME="${EXPERIMENT_NAME:-depth_comparison}"
+MODEL_NAME="${MODEL_NAME:-gpt2_standard}"
+EXPERIMENT_NAME="${EXPERIMENT_NAME:-counterfactual_regression_main}"
 DETAIL_JSON="${DETAIL_JSON:-/home/user/tmp/${RUN_ID}_details.json}"
 TMP_JSON="${TMP_JSON:-/home/user/tmp/${RUN_ID}_scores.json}"
 
 mkdir -p "${RUN_ROOT}" /home/user/tmp
 
 echo "Running official ICCR method"
+echo "  config_path: ${CONFIG_PATH}"
 echo "  run_id: ${RUN_ID}"
 echo "  run_dir: ${RUN_DIR}"
 echo "  train_steps: ${TRAIN_STEPS}"
 echo "  eval_steps: ${EVAL_STEPS}"
 
 "${PYTHON_BIN}" /home/user/method/iccr/src/train.py \
-    --config /home/user/method/iccr/src/conf/one_head.yaml \
+    --config "${CONFIG_PATH}" \
     --out_dir "${RUN_ROOT}" \
     --training.resume_id "${RUN_ID}" \
     --wandb.name "${RUN_ID}" \

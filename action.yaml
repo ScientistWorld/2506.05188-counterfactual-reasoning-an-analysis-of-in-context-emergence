@@ -1,5 +1,5 @@
 action: submit
 gpus: 1
-test: true
+test: false
 milestone: none
-notes: "GPU smoke run for the vendored official ICCR one-head Transformer. Train a short offline checkpoint with the released code and write a proposed-method score into scoring/scores.json."
+notes: "Run the vendored official ICCR GPT-2 main experiment on the linear counterfactual regression task (12 layers, 8 heads, 50k steps) and write gpt2_standard into scoring/scores.json. Includes vendored-module preflight imports and resumable checkpointing."

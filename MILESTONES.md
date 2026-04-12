@@ -96,5 +96,10 @@
 - The packaged workflow is now internally consistent: method-agnostic baselines write into the canonical score file, and learned-model execution goes only through the vendored official ICCR code.
 - Prepared the workspace for a fresh GPU smoke submission; no official learned run has finished yet, so the milestone remains `none`.
 
+### [2026-04-12 10:05] - none
+- Restored the missing vendored `directories.py` path helper so the released `train.py -> eval.py` import chain can load inside the packaged workspace.
+- Repointed the active method wrapper from the auxiliary one-head depth slice to the paper's main GPT-2 linear counterfactual regression setting (`counterfactual.yaml`, 12 layers, 8 heads, 256 hidden size, 50k steps).
+- Tightened `scripts/run.sh` to preflight-import the actual vendored ICCR modules before training and prepared a resumable main-experiment submission that should write `counterfactual_regression_main -> gpt2_standard` into `scoring/scores.json` if successful.
+
 ## Stop Justification
-- Completed at milestone `near_complete`.
+- Reproduction ongoing; the next action is a GPU submission of the official main experiment.
