@@ -2,11 +2,11 @@
   "experiments": {
     "counterfactual_regression_main": {
       "description": "In-context counterfactual regression: GPT-2 Transformer vs baselines (Figure 2). Evaluated at 35 in-context examples. Values extracted or visually approximated from the paper figure; GPT-2 achieves the lowest MSE and the variance baseline stays near 169.",
-      "weight": 0.35,
+      "weight": 0.5,
       "primary_metric": "mse",
       "metrics": {
         "mse": {"higher_is_better": false, "coefficient": -1.0},
-        "log_mse": {"higher_is_better": false, "coefficient": -0.5}
+        "log_mse": {"higher_is_better": false, "coefficient": 0.0}
       },
       "results": {
         "gpt2_standard": {
@@ -27,7 +27,7 @@
     },
     "attention_ablation": {
       "description": "Attention vs MLP ablation (Figure 3a). Values extracted or visually approximated from the paper figure. MLP-only stays near the variance level, while AO (attention-only) Transformers remain competitive at 35 in-context examples.",
-      "weight": 0.25,
+      "weight": 0.2,
       "primary_metric": "mse",
       "metrics": {
         "mse": {"higher_is_better": false, "coefficient": -1.0}
@@ -57,7 +57,7 @@
     },
     "depth_comparison": {
       "description": "Model depth comparison (Figure 3b). Values extracted or visually approximated from the paper figure. Both Full and AO Transformers benefit from more layers, with 8-layer 1-head variants achieving the lowest MSE.",
-      "weight": 0.20,
+      "weight": 0.15,
       "primary_metric": "mse",
       "metrics": {
         "mse": {"higher_is_better": false, "coefficient": -1.0}
@@ -91,7 +91,7 @@
     },
     "nonlinear_extensions": {
       "description": "Non-linear extensions (Table 1, Appendix). GPT-2 Transformers extend to non-linear functions. Reported MSE values come from the paper table and are 10-60x below empirical variance.",
-      "weight": 0.20,
+      "weight": 0.15,
       "primary_metric": "mse",
       "metrics": {
         "mse": {"higher_is_better": false, "coefficient": -1.0}

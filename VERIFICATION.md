@@ -2,35 +2,31 @@
 
 ## Initial Assessment
 
-The incoming `near_complete` claim was not justified by the workspace state on disk. The canonical status files already recorded the reproduction as unresolved after a target-leak fix, and there are still no corrected learned checkpoints under the active names. This follow-up repair made the canonical score file validator-clean, but it does not change the underlying reproduction status: no learned method has produced a valid post-fix score yet.
+The incoming `near_complete` claim was not justified by the workspace state on disk. The shipped milestone and progress logs already recorded the reproduction as unresolved after a target-leak fix, and the canonical [scoring/scores.json](/home/user/scoring/scores.json) still contains only the benchmark comparators (`variance_baseline` and `ols_optimal`) rather than any corrected learned-method result.
 
 ## Issues Found
 
-- Critical: the claimed `near_complete` milestone is false. The workspace’s own reproduction tracking already sits at `none`, and no post-fix reproduced results are present in the canonical score file.
-- Critical: the no-argument evaluation path advertised broader coverage than it can actually provide. [scripts/evaluate.sh](/home/user/scripts/evaluate.sh) and [eval/aggregate_scores.py](/home/user/eval/aggregate_scores.py) described a “full” or “published” suite even though only a narrower reproduced subset is wired up and no checkpoints currently exist.
-- Major: the canonical score file was empty at the start of verification, so the workspace failed `python validate.py` and could not serve as a gym artifact until that packaging issue was fixed.
-- Minor: the gym-facing scoring docs mixed benchmark definition with reproduction-history notes and blurred the difference between benchmark comparators and metrics.
-- Minor: [eval/checkpoint_evaluation.py](/home/user/eval/checkpoint_evaluation.py) was a stale hardcoded helper that pointed at a missing checkpoint directory.
+- Critical: the claimed `near_complete` milestone is false. No corrected post-fix learned-method score is present, so the workspace cannot claim any reproduction milestone above `none`.
+- Major: the active main experiment in [scoring/reference.json](/home/user/scoring/reference.json) separately scored both `mse` and `log_mse`, which are the same underlying error signal on two scales. That would double-reward one improvement axis in the gym.
+- Minor: the pre-existing verification report was stale and no longer reflected the current score file, validator status, or final judgment.
 
 ## Fixes Applied
 
 - Re-checked structure and separation:
   - `eval/` does not import from `method/`.
   - `data/` is independent of `method/`.
-  - [briefing/problem.md](/home/user/briefing/problem.md) is method-agnostic.
-- Tightened the gym-facing contract in [briefing/evaluation.md](/home/user/briefing/evaluation.md), [scoring/TARGETS.md](/home/user/scoring/TARGETS.md), and [scoring/EXPERIMENTS.md](/home/user/scoring/EXPERIMENTS.md):
-  - removed reproduction-history commentary from the benchmark description,
-  - clarified that the scored subset is whatever experiments actually appear in `scoring/scores.json`,
-  - separated benchmark comparators (`variance_baseline`, `ols_optimal`) from actual reported metrics.
-- Corrected misleading evaluation wording in [scripts/evaluate.sh](/home/user/scripts/evaluate.sh) and [eval/aggregate_scores.py](/home/user/eval/aggregate_scores.py) so they describe the current reproduced subset rather than a nonexistent full published suite.
-- Replaced the stale hardcoded helper in [eval/checkpoint_evaluation.py](/home/user/eval/checkpoint_evaluation.py) with a small CLI that evaluates an explicitly provided checkpoint directory.
-- Removed the hard failure in [eval/aggregate_scores.py](/home/user/eval/aggregate_scores.py) when no learned checkpoints exist and added a dependency-light baseline path so `bash scripts/evaluate.sh` can still write a valid canonical [scoring/scores.json](/home/user/scoring/scores.json) on the login node.
-- Regenerated [scoring/scores.json](/home/user/scoring/scores.json) and [scoring/scores_detailed.json](/home/user/scoring/scores_detailed.json); they now contain the method-agnostic `variance_baseline` and `ols_optimal` entries for `counterfactual_regression_main`.
-- Re-ran `python validate.py` and confirmed that the workspace now passes validation.
+  - [briefing/problem.md](/home/user/briefing/problem.md), [briefing/evaluation.md](/home/user/briefing/evaluation.md), and [scoring/EXPERIMENTS.md](/home/user/scoring/EXPERIMENTS.md) are method-agnostic.
+- Re-ran `python validate.py --compare` and confirmed the workspace passes validation with the current canonical score file.
+- Adjusted the scoring rubric in [scoring/reference.json](/home/user/scoring/reference.json):
+  - increased the primary experiment weight so the main counterfactual benchmark dominates future multi-experiment scoring,
+  - set the `log_mse` coefficient to `0.0` so the log-scale view remains reported but does not double-count the same improvement as `mse`.
+- Updated [briefing/evaluation.md](/home/user/briefing/evaluation.md) and [scoring/TARGETS.md](/home/user/scoring/TARGETS.md) to reflect that `log_mse` is diagnostic rather than separately rewarded.
+- Refreshed [MILESTONES.md](/home/user/MILESTONES.md) and [PROGRESS.md](/home/user/PROGRESS.md) so the final recorded state matches the actual workspace state.
+- Rewrote this verification report to reflect the current judgment rather than the earlier intermediate verification pass.
 
 ## Final Judgment
 
-The workspace is only partially ready to serve as a gym. Its task definition, generator, and method-agnostic evaluation framing are usable, and the canonical score file is now validator-clean. But the populated score file still contains only benchmark comparators, not a corrected learned-method result. Until a compute run produces that post-fix method score, the workspace remains a partial gym rather than a finished reproduction.
+The workspace is partially ready to serve as a gym. The task definition, generator, evaluation code, and benchmark-facing documentation are usable for both improve-mode and from-scratch scientist agents, and the validator now passes with a coherent scoring rubric. But the reproduction itself is not complete: the canonical score file still has no corrected learned-method entry, so the benchmark currently exposes only comparator baselines instead of a reproduced paper method.
 
 - Milestone: none
 - Ready for gym use: partial

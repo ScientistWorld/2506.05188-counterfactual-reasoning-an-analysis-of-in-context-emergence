@@ -5,7 +5,7 @@ Candidate methods are evaluated on held-out synthetic counterfactual regression 
 ## Metrics
 
 - `mse`: mean squared error on the counterfactual target at the primary scoring setting of 35 in-context examples.
-- `log_mse`: natural log of MSE. This is a supplemental view of the same error scale because the paper plots results on a log axis.
+- `log_mse`: natural log of MSE. This is a supplemental view of the same error scale because the paper plots results on a log axis, but it should not receive separate score weight because it duplicates `mse`.
 
 ## Experiment contract
 

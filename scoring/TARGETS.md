@@ -8,7 +8,7 @@ These targets describe what future scientist agents should try to improve. The s
 
 - What it tests: whether a candidate method can predict counterfactual outcomes on the benchmark’s main linear task.
 - Primary metric: `mse` at 35 in-context examples.
-- Supplemental metric: `log_mse`, which reports the same error on a log scale.
+- Supplemental metric: `log_mse`, which reports the same error on a log scale and is tracked for readability rather than separate score credit.
 - Direction: lower is better.
 - Evaluation command: `bash scripts/evaluate.sh`
 

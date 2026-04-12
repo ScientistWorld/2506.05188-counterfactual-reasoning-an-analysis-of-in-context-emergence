@@ -69,6 +69,11 @@
 - Promoted the main method script to the paper's published 12-layer/8-head/256d standard Transformer setting and aligned checkpoint naming across the method, baseline, and aggregate-eval paths.
 - Prepared a fresh GPU test-node submission that should either produce the first corrected learned checkpoint and canonical score entry or expose the next remaining runtime issue.
 
+### [2026-04-12 02:23] - none
+- Final verification confirmed that the incoming `near_complete` claim is not supported by the workspace state: `scoring/scores.json` still contains only benchmark comparators and no valid post-fix learned-method result.
+- Tightened the gym scoring contract so `log_mse` remains a reported diagnostic but no longer contributes separate score weight alongside `mse`, which would otherwise double-count the same error improvement.
+- The workspace ends this paper as a partial gym artifact rather than a completed reproduction, so the milestone remains `none`.
+
 ## Stop Justification
 
 Further progress depends on running the corrected implementation on a compute node. No milestone above `none` is justified until the repaired training and evaluation path completes successfully.
