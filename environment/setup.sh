@@ -23,15 +23,20 @@ fi
 have_all_packages() {
     "${PY_BIN}" - <<'PY'
 import importlib.util
+from importlib.metadata import PackageNotFoundError, version
 import sys
 
 mods = [
+    "cerberus",
+    "cytoolz",
     "funcy",
+    "gin",
     "munch",
     "numpy",
     "pandas",
     "quinine",
     "scipy",
+    "toposort",
     "torch",
     "tqdm",
     "transformers",
@@ -39,7 +44,33 @@ mods = [
     "yaml",
 ]
 missing = [m for m in mods if importlib.util.find_spec(m) is None]
-sys.exit(1 if missing else 0)
+if missing:
+    sys.exit(1)
+
+required_versions = {
+    "Cerberus": "1.3.8",
+    "cytoolz": "1.1.0",
+    "funcy": "1.15",
+    "gin-config": "0.5.0",
+    "munch": "2.5.0",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "protobuf": "3.20.3",
+    "PyYAML": "6.0.2",
+    "quinine": "0.3.0",
+    "scipy": "1.11.4",
+    "toposort": "1.10",
+    "tqdm": "4.67.1",
+    "transformers": "4.17.0",
+    "wandb": "0.16.6",
+}
+for dist_name, expected in required_versions.items():
+    try:
+        actual = version(dist_name)
+    except PackageNotFoundError:
+        sys.exit(1)
+    if actual != expected:
+        sys.exit(1)
 PY
 }
 
@@ -51,16 +82,20 @@ fi
 echo "Using base-image Python at ${PY_BIN}"
 echo "Installing runtime Python packages for the official ICCR code..."
 "${UV_BIN}" pip install --system \
-  "funcy==2.0" \
-  "munch==4.0.0" \
+  "Cerberus==1.3.8" \
+  "cytoolz==1.1.0" \
+  "funcy==1.15" \
+  "gin-config==0.5.0" \
+  "munch==2.5.0" \
   "numpy==1.26.4" \
   "pandas==2.2.3" \
   "protobuf==3.20.3" \
   "PyYAML==6.0.2" \
-  "quinine==0.3.0" \
   "scipy==1.11.4" \
+  "toposort==1.10" \
   "tqdm==4.67.1" \
   "transformers==4.17.0" \
   "wandb==0.16.6"
+"${UV_BIN}" pip install --system --no-deps "quinine==0.3.0"
 
 echo "Packages installed successfully."

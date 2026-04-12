@@ -34,6 +34,7 @@ Current state: `none`
 - Added [directories.py](/home/user/method/directories.py) under `method/` so the released `eval.py` and `write_eval.py` path helpers resolve inside this workspace without putting raw helper code in the repo root.
 - Repointed [scripts/method.sh](/home/user/scripts/method.sh) at the paper's main `conf/counterfactual.yaml` setup and aligned its default run id, training horizon, and score target with `counterfactual_regression_main -> gpt2_standard`.
 - Replaced the old one-head smoke wrapper in [scripts/run.sh](/home/user/scripts/run.sh) with a resumable main-experiment submission that preflight-imports the vendored ICCR modules before training starts.
+- Fixed the environment build break in [environment/setup.sh](/home/user/environment/setup.sh) by restoring the `munch==2.5.0` pin required by `quinine==0.3.0` and making the setup preflight version-aware so incompatible partially installed overlays are not treated as valid.
 
 ## What Remains
 

@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: false
 milestone: none
-notes: "Run the vendored official ICCR GPT-2 main experiment on the linear counterfactual regression task (12 layers, 8 heads, 50k steps) and write gpt2_standard into scoring/scores.json. Includes vendored-module preflight imports and resumable checkpointing."
+notes: "Resubmit the official ICCR GPT-2 main experiment after fixing setup dependency conflicts: install explicit compatible runtime deps, then install quinine 0.3.0 with --no-deps before running the 12-layer/8-head/50k-step main job."

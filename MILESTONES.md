@@ -106,5 +106,10 @@
 - Moved the runtime `directories.py` helper out of the repo root and under `method/`, updated the vendored-method `PYTHONPATH`, and removed root-level crash residue so the workspace layout better matches the gym contract.
 - The workspace remains a partial benchmark artifact pending the first successful official main-experiment run, so the milestone stays `none`.
 
+### [2026-04-12 13:49] - none
+- The environment build failure was real and local: `environment/setup.sh` pinned `munch==4.0.0`, which is incompatible with the vendored `quinine==0.3.0` dependency required by the paper's released training code.
+- Fixed the package set by restoring the `munch==2.5.0` version that `quinine` expects and tightened the setup preflight so future submissions only skip install when the required package versions are actually present.
+- Another submission is required; no method checkpoint or learned score exists yet, so the milestone remains `none`.
+
 ## Stop Justification
 - Reproduction ongoing; the next action is a GPU submission of the official main experiment.
