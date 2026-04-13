@@ -1,3 +1,5 @@
-action: done
+action: submit
+gpus: 1
+test: true
 milestone: none
-notes: "Final verification complete: benchmark packaging is usable as a partial gym artifact, but no reproduced learned-method result exists, so the paper closes at milestone none."
+notes: "GPU smoke run of the released ICCR main counterfactual-regression method after fixing the environment split and the smoke diversity mismatch; expected outcome is the first valid official checkpoint or the next concrete runtime blocker."

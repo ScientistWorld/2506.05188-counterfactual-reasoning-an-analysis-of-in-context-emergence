@@ -131,5 +131,11 @@
 - Re-ran `bash scripts/evaluate.sh` and `python validate.py`; both succeed, which confirms the benchmark packaging is usable as a partial gym artifact even though the paper method has not been reproduced end-to-end.
 - Tightened the benchmark constraints wording and recorded the final gym judgment in `VERIFICATION.md`.
 
+### [2026-04-13 09:22] - none
+- Re-opened the paper after finding the workspace had been left in an invalid terminal `done` state without any reproduced learned-method result.
+- Fixed the environment split again by removing the pasted Python-install payload from `environment/container.def`; Python dependency installation now lives only in `environment/setup.sh`, as required by the protocol.
+- Traced the next official-runtime blocker in the released ICCR code path: the smoke wrapper had reduced training to `200` steps and batch size `32` but still kept the full-run `diversity=16000000`, which violates the upstream dataset assertion.
+- Updated `scripts/run.sh` so smoke submissions derive `training.diversity` from the active smoke settings (`train_steps * batch_size * n_dims`), making the next official-method test run consistent with the released code.
+
 ## Stop Justification
-- Completed at milestone `none`.
+- Active work continues. The next step is a GPU test submission of the official ICCR method smoke run; no terminal milestone is justified yet.

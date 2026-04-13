@@ -29,6 +29,7 @@ Current state: `none`
 - The active method wrapper was aimed at the auxiliary depth-comparison slice, so even a successful run would not have populated the benchmark's main scored experiment.
 - The most recent GPU submission still failed before training because `/opt/conda/bin/python` imported a broken overlay `transformers` package missing `dependency_versions_table.py` instead of the vendored runtime copy.
 - The attempted environment-side repair then timed out, so reinstalling `transformers` inside setup is too slow for this overlay budget.
+- The current smoke wrapper had another paper-code mismatch: it shrank `train_steps` and `batch_size` for a quick test but still passed the full-run `training.diversity`, which the released dataset code rejects via an assertion.
 
 ## Issues Fixed In This Turn
 
@@ -45,6 +46,8 @@ Current state: `none`
 - Updated [scripts/method.sh](/home/user/scripts/method.sh) so both the official training call and the official checkpoint evaluation call execute through that launcher instead of invoking the raw scripts directly.
 - Strengthened the import smoke in [scripts/run.sh](/home/user/scripts/run.sh) to reorder `sys.path` inside the interpreter itself and print the actual `transformers` import path at runtime.
 - Recast the next submission as a short official-method end-to-end smoke run (`TRAIN_STEPS=200`, `SAVE_EVERY_STEPS=50`, `BATCH_SIZE=32`, `EVAL_STEPS=20`) so the next job should validate the training/evaluation path rather than just the container setup.
+- Removed the stray merged Python-install block from [environment/container.def](/home/user/environment/container.def), restoring the required split between base-image OS setup and Python dependency installation.
+- Fixed the released-code smoke mismatch in [scripts/run.sh](/home/user/scripts/run.sh) by deriving `DIVERSITY` from the active smoke settings instead of keeping the full 50k-step default.
 
 ## What Remains
 
