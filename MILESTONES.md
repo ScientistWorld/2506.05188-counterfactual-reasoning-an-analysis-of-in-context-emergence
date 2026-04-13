@@ -155,4 +155,4 @@
 - Closed the paper at milestone `none` as a partial benchmark artifact.
 
 ## Stop Justification
-- Final verification found the workspace usable only as a partial gym artifact. The benchmark packaging is valid, but there is still no reproduced learned-method result, so the paper closes at milestone `none`.
+- Completed at milestone `none`.
