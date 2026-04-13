@@ -48,9 +48,9 @@ Current state: `none`
 
 ## What Remains
 
-- Complete the submitted GPU run and confirm it produces `checkpoints/iccr_runs/official_gpt2_standard_main/state.pt`.
+- Produce a valid learned checkpoint under `checkpoints/iccr_runs/official_gpt2_standard_main/state.pt`.
 - Verify that the official evaluation writes a proposed-method result under `counterfactual_regression_main -> gpt2_standard` in [scoring/scores.json](/home/user/scoring/scores.json).
-- If the main run succeeds and meaningfully beats the variance baseline, extend coverage to the attention-only and depth-comparison experiments needed to move beyond the core claim.
+- Only after that result exists can the workspace move beyond `none` and attempt additional paper experiments such as the attention and depth comparisons.
 
 ## Deviations From Paper
 

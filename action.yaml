@@ -1,5 +1,3 @@
-action: submit
-gpus: 1
-test: true
+action: done
 milestone: none
-notes: "GPU smoke resubmission after replacing the fragile PYTHONPATH-only workaround with a deterministic launcher that prepends method/vendor inside the interpreter before train.py and iccr_eval_official.py run. This job uses a short official-method end-to-end run (200 train steps, 20 eval steps) to validate the runtime path and should either produce the first learned score entry or expose the next post-import failure."
+notes: "Final verification complete: benchmark packaging is usable as a partial gym artifact, but no reproduced learned-method result exists, so the paper closes at milestone none."

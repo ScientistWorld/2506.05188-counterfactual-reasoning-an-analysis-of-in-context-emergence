@@ -10,7 +10,7 @@
 
 - Use the benchmark generator in [dataset.py](/home/user/data/dataset.py); do not replace it with a different problem.
 - Keep the standard linear benchmark at embedding dimension 5, uniform latent sampling, and 35-example scoring for the primary result.
-- For nonlinear extensions, stay within the shipped transformation family already scored in the workspace.
+- For nonlinear extensions, stay within the shipped transformation family from the workspace reference suite if those experiments are activated in future scored runs.
 
 ## Allowed solution scope
 

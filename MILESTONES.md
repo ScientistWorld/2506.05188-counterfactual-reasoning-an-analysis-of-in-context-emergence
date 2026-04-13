@@ -126,5 +126,10 @@
 - Replaced the fragile `PYTHONPATH`-only workaround with a deterministic interpreter-side launcher at `method/launch_iccr.py`, and routed both the official train and eval entrypoints through it so vendored `method/vendor/transformers` is inserted at the front of `sys.path` before the released ICCR code imports `transformers`.
 - Converted the next submission to a true end-to-end smoke run of the official method (`TRAIN_STEPS=200`, `SAVE_EVERY_STEPS=50`, `EVAL_STEPS=20`) so the next job should either produce the first valid learned checkpoint and score entry or expose the next runtime failure after import.
 
+### [2026-04-13 00:30] - none
+- Final verification confirmed the workspace is not in the claimed `near_complete` state: `scoring/scores.json` still contains only `variance_baseline` and `ols_optimal`, and no reproduced learned-method checkpoint exists under `checkpoints/`.
+- Re-ran `bash scripts/evaluate.sh` and `python validate.py`; both succeed, which confirms the benchmark packaging is usable as a partial gym artifact even though the paper method has not been reproduced end-to-end.
+- Tightened the benchmark constraints wording and recorded the final gym judgment in `VERIFICATION.md`.
+
 ## Stop Justification
-- Reproduction ongoing; the next action is a GPU submission of the official main experiment.
+- Final verification closes this workspace as a partial gym artifact at milestone `none`: the problem definition, data generator, evaluation pipeline, and baseline comparators are usable, but no valid reproduced learned-method result exists.
