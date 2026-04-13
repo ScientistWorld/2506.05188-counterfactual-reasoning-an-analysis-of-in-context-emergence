@@ -142,5 +142,11 @@
 - Re-ran `bash scripts/evaluate.sh` and `python validate.py`; both passed, and the canonical score file still contains only `variance_baseline` and `ols_optimal` for `counterfactual_regression_main`.
 - Closed the workspace as a partial gym artifact at milestone `none`, because no reproduced learned-method checkpoint or proposed-method score exists.
 
+### [2026-04-13 18:17] - none
+- Re-opened the paper again because the workspace was still left in a terminal `done` state without any learned-method artifact, which would permanently strand the reproduction below `method_runs`.
+- Restored the required packaging split by removing the pasted Python dependency block from `environment/container.def`; Python installation now lives only in `environment/setup.sh`.
+- Hardened the official method path slightly before resubmission by making `environment/setup.sh` install `packaging` explicitly for the vendored `transformers` runtime and by making `method/iccr_eval_official.py` emit both `mse` and `log_mse` into the canonical score contract.
+- Updated the overview to reflect the actual active submission target: the paper's main 12-layer, 8-head linear-regression run, not the older one-head smoke description.
+
 ## Stop Justification
-- Completed at milestone `none`.
+- Active reproduction is in progress at milestone `none`; the next action is a GPU test-node submission of the official main-method smoke run.

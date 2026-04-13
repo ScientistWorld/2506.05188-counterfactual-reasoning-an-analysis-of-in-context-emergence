@@ -115,6 +115,7 @@ def main() -> None:
         args.experiment: {
             args.model_name: {
                 "mse": metrics["mse"],
+                "log_mse": metrics["log_mse"],
             }
         }
     }

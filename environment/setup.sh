@@ -96,6 +96,7 @@ echo "Installing runtime Python packages for the official ICCR code..."
   "gin-config==0.5.0" \
   "munch==2.5.0" \
   "numpy==1.26.4" \
+  "packaging==25.0" \
   "pandas==2.2.3" \
   "protobuf==3.20.3" \
   "PyYAML==6.0.2" \

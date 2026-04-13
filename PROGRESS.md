@@ -49,13 +49,17 @@ Current state: `none`
 - Recast the next submission as a short official-method end-to-end smoke run (`TRAIN_STEPS=200`, `SAVE_EVERY_STEPS=50`, `BATCH_SIZE=32`, `EVAL_STEPS=20`) so the next job should validate the training/evaluation path rather than just the container setup.
 - Removed the stray merged Python-install block from [environment/container.def](/home/user/environment/container.def), restoring the required split between base-image OS setup and Python dependency installation.
 - Fixed the released-code smoke mismatch in [scripts/run.sh](/home/user/scripts/run.sh) by deriving `DIVERSITY` from the active smoke settings instead of keeping the full 50k-step default.
+- Removed the reintroduced merged Python-install payload from [environment/container.def](/home/user/environment/container.def) again after finding the workspace had been left in an invalid terminal state.
+- Made [environment/setup.sh](/home/user/environment/setup.sh) install `packaging` explicitly so the vendored `transformers` runtime does not rely on a transitive dependency being present in the overlay.
+- Updated [method/iccr_eval_official.py](/home/user/method/iccr_eval_official.py) to emit both `mse` and `log_mse`, keeping official-method score output aligned with the main benchmark metrics in [scoring/reference.json](/home/user/scoring/reference.json).
+- Corrected the stale stage description in [briefing/overview.md](/home/user/briefing/overview.md) so it now reflects the active 12-layer, 8-head official main run rather than an obsolete one-head smoke narrative.
 
 ## What Remains
 
 - Produce a valid learned checkpoint under `checkpoints/iccr_runs/official_gpt2_standard_main/state.pt`.
 - Verify that the official evaluation writes a proposed-method result under `counterfactual_regression_main -> gpt2_standard` in [scoring/scores.json](/home/user/scoring/scores.json).
 - Only after that result exists can the workspace move beyond `none` and attempt additional paper experiments such as the attention and depth comparisons.
-- Because this paper is being closed at final verification, that remaining reproduction work is documented rather than queued for another submission.
+- The immediate next step is a fresh GPU test-node submission of the official main-method smoke run; the workspace should not return to `done` until that path either succeeds or exposes the next concrete runtime failure.
 
 ## Deviations From Paper
 

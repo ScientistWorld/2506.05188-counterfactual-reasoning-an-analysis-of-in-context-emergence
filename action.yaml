@@ -1,3 +1,5 @@
-action: done
+action: submit
+gpus: 1
+test: true
 milestone: none
-notes: "Verification complete: the workspace is only a partial gym artifact because no reproduced learned-method score exists."
+notes: "GPU smoke run of the official ICCR main linear-regression path after restoring a clean container/setup split and hardening the vendored transformers runtime dependency path."
