@@ -137,5 +137,10 @@
 - Traced the next official-runtime blocker in the released ICCR code path: the smoke wrapper had reduced training to `200` steps and batch size `32` but still kept the full-run `diversity=16000000`, which violates the upstream dataset assertion.
 - Updated `scripts/run.sh` so smoke submissions derive `training.diversity` from the active smoke settings (`train_steps * batch_size * n_dims`), making the next official-method test run consistent with the released code.
 
+### [2026-04-13 09:45] - none
+- Final verification confirmed the benchmark scaffold is structurally sound but the claimed `near_complete` milestone is unsupported.
+- Re-ran `bash scripts/evaluate.sh` and `python validate.py`; both passed, and the canonical score file still contains only `variance_baseline` and `ols_optimal` for `counterfactual_regression_main`.
+- Closed the workspace as a partial gym artifact at milestone `none`, because no reproduced learned-method checkpoint or proposed-method score exists.
+
 ## Stop Justification
-- Active work continues. The next step is a GPU test submission of the official ICCR method smoke run; no terminal milestone is justified yet.
+- Final verification closed the paper at milestone `none`. The environment is usable as a partial gym scaffold, but the paper method itself was never reproduced into a valid learned-method score, so no higher milestone is defensible.

@@ -19,6 +19,7 @@ Current state: `none`
 - No valid learned-method result is available yet.
 - The canonical [scoring/scores.json](/home/user/scoring/scores.json) currently records only `variance_baseline` and `ols_optimal` for `counterfactual_regression_main`.
 - `python validate.py` passes, so the environment package and score contract are structurally usable even before the first successful official-method run.
+- A fresh `bash scripts/evaluate.sh` verification pass still rebuilds the same baseline-only canonical scores without importing from `method/`, which confirms the shipped evaluator remains usable as a standalone gym entrypoint.
 
 ## Issues Encountered
 
@@ -54,6 +55,7 @@ Current state: `none`
 - Produce a valid learned checkpoint under `checkpoints/iccr_runs/official_gpt2_standard_main/state.pt`.
 - Verify that the official evaluation writes a proposed-method result under `counterfactual_regression_main -> gpt2_standard` in [scoring/scores.json](/home/user/scoring/scores.json).
 - Only after that result exists can the workspace move beyond `none` and attempt additional paper experiments such as the attention and depth comparisons.
+- Because this paper is being closed at final verification, that remaining reproduction work is documented rather than queued for another submission.
 
 ## Deviations From Paper
 

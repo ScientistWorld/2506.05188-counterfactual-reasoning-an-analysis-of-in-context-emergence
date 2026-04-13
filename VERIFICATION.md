@@ -9,13 +9,14 @@ The claimed `near_complete` milestone was not justified. At the start of verific
 - Critical: No reproduced proposed-method score is present, so the workspace has not reached `method_runs` and cannot honestly be labeled `near_complete`.
 - Major: The gym is only partially ready because scientists are improving against comparator baselines rather than against a reproduced paper method.
 - Minor: One constraint line overstated what is currently scored by implying the nonlinear extension family was already active in the benchmark.
+- Minor: The workspace had been left in a non-terminal `submit` state even though this verification pass is closing the paper without a valid learned-method result.
 
 ## Fixes Applied
 
 - Re-ran `bash scripts/evaluate.sh` to confirm the standard evaluation entrypoint still works standalone and writes the canonical score file without touching `method/`.
 - Re-ran `python validate.py` to confirm the workspace passes the packaging and score-contract checks.
 - Tightened [scoring/CONSTRAINTS.md](/home/user/scoring/CONSTRAINTS.md) so it no longer implies the nonlinear extension suite is already scored.
-- Updated [MILESTONES.md](/home/user/MILESTONES.md) and [PROGRESS.md](/home/user/PROGRESS.md) so the recorded state matches the actual artifact being closed.
+- Updated [MILESTONES.md](/home/user/MILESTONES.md), [PROGRESS.md](/home/user/PROGRESS.md), and [action.yaml](/home/user/action.yaml) so the recorded state matches the actual artifact being closed.
 
 ## Final Judgment
 
