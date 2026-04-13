@@ -18,7 +18,15 @@ echo "[$(date)] Using Python: ${PYTHON_BIN}"
 import importlib
 import sys
 
-sys.path.insert(0, "/home/user/method/iccr/src")
+for path in [
+    "/home/user/method/vendor",
+    "/home/user/method/iccr/src",
+    "/home/user/method",
+    "/home/user",
+]:
+    if path in sys.path:
+        sys.path.remove(path)
+    sys.path.insert(0, path)
 
 mods = [
     "torch",
@@ -47,11 +55,11 @@ PY
 
 export CONFIG_PATH="${CONFIG_PATH:-/home/user/method/iccr/src/conf/counterfactual.yaml}"
 export RUN_ID="${RUN_ID:-official_gpt2_standard_main}"
-export TRAIN_STEPS="${TRAIN_STEPS:-50000}"
-export SAVE_EVERY_STEPS="${SAVE_EVERY_STEPS:-1000}"
-export BATCH_SIZE="${BATCH_SIZE:-64}"
+export TRAIN_STEPS="${TRAIN_STEPS:-200}"
+export SAVE_EVERY_STEPS="${SAVE_EVERY_STEPS:-50}"
+export BATCH_SIZE="${BATCH_SIZE:-32}"
 export DIVERSITY="${DIVERSITY:-16000000}"
-export EVAL_STEPS="${EVAL_STEPS:-100}"
+export EVAL_STEPS="${EVAL_STEPS:-20}"
 export N_POINTS="${N_POINTS:-35}"
 export EXPERIMENT_NAME="${EXPERIMENT_NAME:-counterfactual_regression_main}"
 export MODEL_NAME="${MODEL_NAME:-gpt2_standard}"

@@ -121,5 +121,10 @@
 - Switched to a cheaper deterministic workaround: extracted the known-good `transformers==4.17.0` wheel into `method/vendor/transformers`, updated the runtime `PYTHONPATH` to prefer that vendored package, and trimmed setup back to dependency installation plus light import checks.
 - Another GPU smoke submission is still required; no training has started yet, so the milestone remains `none`.
 
+### [2026-04-13 00:00] - none
+- Inspected the most recent GPU test job log under `/home/user/jobs/4c735a56-6bd` and identified the live blocker: the job reaches `scripts/run.sh` but still imports the broken overlay `transformers` package from `/opt/conda/lib/python3.11/site-packages`.
+- Replaced the fragile `PYTHONPATH`-only workaround with a deterministic interpreter-side launcher at `method/launch_iccr.py`, and routed both the official train and eval entrypoints through it so vendored `method/vendor/transformers` is inserted at the front of `sys.path` before the released ICCR code imports `transformers`.
+- Converted the next submission to a true end-to-end smoke run of the official method (`TRAIN_STEPS=200`, `SAVE_EVERY_STEPS=50`, `EVAL_STEPS=20`) so the next job should either produce the first valid learned checkpoint and score entry or expose the next runtime failure after import.
+
 ## Stop Justification
 - Reproduction ongoing; the next action is a GPU submission of the official main experiment.

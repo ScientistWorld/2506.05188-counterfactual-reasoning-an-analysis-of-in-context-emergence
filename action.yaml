@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "GPU smoke resubmission with vendored transformers 4.17.0 on PYTHONPATH and a lighter setup step. The next job should bypass the broken overlay transformers package, pass dependency smoke, and finally reach the official 12-layer/8-head main ICCR training run."
+notes: "GPU smoke resubmission after replacing the fragile PYTHONPATH-only workaround with a deterministic launcher that prepends method/vendor inside the interpreter before train.py and iccr_eval_official.py run. This job uses a short official-method end-to-end run (200 train steps, 20 eval steps) to validate the runtime path and should either produce the first learned score entry or expose the next post-import failure."

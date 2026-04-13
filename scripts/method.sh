@@ -38,7 +38,7 @@ echo "  run_dir: ${RUN_DIR}"
 echo "  train_steps: ${TRAIN_STEPS}"
 echo "  eval_steps: ${EVAL_STEPS}"
 
-"${PYTHON_BIN}" /home/user/method/iccr/src/train.py \
+"${PYTHON_BIN}" /home/user/method/launch_iccr.py /home/user/method/iccr/src/train.py \
     --config "${CONFIG_PATH}" \
     --out_dir "${RUN_ROOT}" \
     --training.resume_id "${RUN_ID}" \
@@ -58,7 +58,7 @@ if [ ! -f "${RUN_DIR}/state.pt" ]; then
     exit 1
 fi
 
-"${PYTHON_BIN}" /home/user/method/iccr_eval_official.py \
+"${PYTHON_BIN}" /home/user/method/launch_iccr.py /home/user/method/iccr_eval_official.py \
     --run_dir "${RUN_DIR}" \
     --experiment "${EXPERIMENT_NAME}" \
     --model_name "${MODEL_NAME}" \

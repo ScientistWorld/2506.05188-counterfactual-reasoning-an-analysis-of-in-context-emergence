@@ -27,7 +27,7 @@ Current state: `none`
 - The active score import path previously overwrote `scoring/scores.json`, which would have discarded baseline entries after a successful method run.
 - The vendored training path still had a hard import failure: `method/iccr/src/train.py` imported `eval.py`, and `eval.py` imported a missing `directories` module.
 - The active method wrapper was aimed at the auxiliary depth-comparison slice, so even a successful run would not have populated the benchmark's main scored experiment.
-- The first environment-fixed GPU submission still failed before training because the overlay contained a broken `transformers` install missing `dependency_versions_table.py`.
+- The most recent GPU submission still failed before training because `/opt/conda/bin/python` imported a broken overlay `transformers` package missing `dependency_versions_table.py` instead of the vendored runtime copy.
 - The attempted environment-side repair then timed out, so reinstalling `transformers` inside setup is too slow for this overlay budget.
 
 ## Issues Fixed In This Turn
@@ -40,6 +40,11 @@ Current state: `none`
 - Hardened [environment/setup.sh](/home/user/environment/setup.sh) against interrupted installs by making the health check import critical runtime submodules, force-reinstalling `transformers`, force-reinstalling `quinine`, and running a post-install smoke import before the scheduler launches a job.
 - Replaced that too-slow environment repair with a vendored runtime override: [method/vendor/transformers](/home/user/method/vendor/transformers) now contains the known-good `transformers==4.17.0` wheel contents, and [scripts/run.sh](/home/user/scripts/run.sh) plus [scripts/method.sh](/home/user/scripts/method.sh) prepend `/home/user/method/vendor` to `PYTHONPATH` so jobs import the workspace copy before the broken overlay package.
 - Trimmed [environment/setup.sh](/home/user/environment/setup.sh) back to lightweight dependency checks and installation, while still smoke-importing `quinine`, `tokenizers`, and `huggingface_hub`.
+- Inspected the latest job artifacts under `/home/user/jobs/4c735a56-6bd` and confirmed the failure occurs inside the initial dependency smoke in [scripts/run.sh](/home/user/scripts/run.sh), before the official method starts training.
+- Added [method/launch_iccr.py](/home/user/method/launch_iccr.py), a deterministic launcher that inserts `/home/user/method/vendor`, `/home/user/method/iccr/src`, and the workspace paths at the front of `sys.path` before executing the released ICCR scripts.
+- Updated [scripts/method.sh](/home/user/scripts/method.sh) so both the official training call and the official checkpoint evaluation call execute through that launcher instead of invoking the raw scripts directly.
+- Strengthened the import smoke in [scripts/run.sh](/home/user/scripts/run.sh) to reorder `sys.path` inside the interpreter itself and print the actual `transformers` import path at runtime.
+- Recast the next submission as a short official-method end-to-end smoke run (`TRAIN_STEPS=200`, `SAVE_EVERY_STEPS=50`, `BATCH_SIZE=32`, `EVAL_STEPS=20`) so the next job should validate the training/evaluation path rather than just the container setup.
 
 ## What Remains
 
