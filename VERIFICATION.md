@@ -2,21 +2,19 @@
 
 ## Initial Assessment
 
-The claimed `near_complete` milestone was not justified. At the start of verification, the workspace already had a coherent benchmark scaffold, method-agnostic problem/evaluation documents, and a working evaluation entrypoint, but the reproduced result set still lacked any learned-method output. The canonical [scoring/scores.json](/home/user/scoring/scores.json) contained only `variance_baseline` and `ols_optimal` for `counterfactual_regression_main`, and [checkpoints/](/home/user/checkpoints) did not contain an official learned checkpoint.
+The claimed `near_complete` milestone was not justified. The workspace is structurally solid as a benchmark scaffold, and the method-agnostic split is intact, but the reproduced result set still lacks any learned-method artifact. The canonical [scoring/scores.json](/home/user/scoring/scores.json) contains only `variance_baseline` and `ols_optimal` for `counterfactual_regression_main`, and [checkpoints/](/home/user/checkpoints) does not contain a reproduced official checkpoint.
 
 ## Issues Found
 
 - Critical: No reproduced proposed-method score is present, so the workspace has not reached `method_runs` and cannot honestly be labeled `near_complete`.
-- Major: The gym is only partially ready because scientists are improving against comparator baselines rather than against a reproduced paper method.
-- Minor: One constraint line overstated what is currently scored by implying the nonlinear extension family was already active in the benchmark.
-- Minor: The workspace had been left in a non-terminal `submit` state even though this verification pass is closing the paper without a valid learned-method result.
+- Major: The gym is only partial because scientists are improving against comparator baselines rather than against a reproduced paper method.
+- Minor: The workspace was left in a non-terminal `submit` state even though the evidence does not support another milestone claim.
 
 ## Fixes Applied
 
 - Re-ran `bash scripts/evaluate.sh` to confirm the standard evaluation entrypoint still works standalone and writes the canonical score file without touching `method/`.
-- Re-ran `python validate.py` to confirm the workspace passes the packaging and score-contract checks.
-- Tightened [scoring/CONSTRAINTS.md](/home/user/scoring/CONSTRAINTS.md) so it no longer implies the nonlinear extension suite is already scored.
-- Updated [MILESTONES.md](/home/user/MILESTONES.md), [PROGRESS.md](/home/user/PROGRESS.md), and [action.yaml](/home/user/action.yaml) so the recorded state matches the actual artifact being closed.
+- Re-ran `python validate.py --compare` to confirm the workspace still passes the packaging and score-contract checks and to verify that only comparator baselines are reproduced.
+- Updated [MILESTONES.md](/home/user/MILESTONES.md), [PROGRESS.md](/home/user/PROGRESS.md), and [action.yaml](/home/user/action.yaml) so the recorded terminal state matches the actual artifact being closed.
 
 ## Final Judgment
 

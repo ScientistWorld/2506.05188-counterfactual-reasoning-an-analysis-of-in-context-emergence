@@ -148,5 +148,11 @@
 - Hardened the official method path slightly before resubmission by making `environment/setup.sh` install `packaging` explicitly for the vendored `transformers` runtime and by making `method/iccr_eval_official.py` emit both `mse` and `log_mse` into the canonical score contract.
 - Updated the overview to reflect the actual active submission target: the paper's main 12-layer, 8-head linear-regression run, not the older one-head smoke description.
 
+### [2026-04-13 18:25] - none
+- Final verification re-checked the workspace as a gym artifact rather than a reproduction-in-progress.
+- Confirmed that `python validate.py --compare` passes, `bash scripts/evaluate.sh` still works standalone, and the method-agnostic problem/evaluation split remains clean.
+- Confirmed that the claimed `near_complete` milestone is unsupported because `scoring/scores.json` still contains only `variance_baseline` and `ols_optimal`, with no reproduced proposed-method score or learned checkpoint.
+- Closed the paper at milestone `none` as a partial benchmark artifact.
+
 ## Stop Justification
-- Active reproduction is in progress at milestone `none`; the next action is a GPU test-node submission of the official main-method smoke run.
+- Final verification found the workspace usable only as a partial gym artifact. The benchmark packaging is valid, but there is still no reproduced learned-method result, so the paper closes at milestone `none`.

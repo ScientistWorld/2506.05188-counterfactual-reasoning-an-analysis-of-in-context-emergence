@@ -59,7 +59,7 @@ Current state: `none`
 - Produce a valid learned checkpoint under `checkpoints/iccr_runs/official_gpt2_standard_main/state.pt`.
 - Verify that the official evaluation writes a proposed-method result under `counterfactual_regression_main -> gpt2_standard` in [scoring/scores.json](/home/user/scoring/scores.json).
 - Only after that result exists can the workspace move beyond `none` and attempt additional paper experiments such as the attention and depth comparisons.
-- The immediate next step is a fresh GPU test-node submission of the official main-method smoke run; the workspace should not return to `done` until that path either succeeds or exposes the next concrete runtime failure.
+- No further work is being queued in this verification pass; the paper closes as a partial gym artifact because the learned-method reproduction never completed.
 
 ## Deviations From Paper
 
