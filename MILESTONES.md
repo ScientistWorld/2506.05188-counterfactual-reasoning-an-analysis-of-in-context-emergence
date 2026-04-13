@@ -143,4 +143,4 @@
 - Closed the workspace as a partial gym artifact at milestone `none`, because no reproduced learned-method checkpoint or proposed-method score exists.
 
 ## Stop Justification
-- Final verification closed the paper at milestone `none`. The environment is usable as a partial gym scaffold, but the paper method itself was never reproduced into a valid learned-method score, so no higher milestone is defensible.
+- Completed at milestone `none`.
