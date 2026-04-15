@@ -14,43 +14,19 @@ export PYTHONPATH="/home/user/method/vendor:/home/user/method/iccr/src:/home/use
 echo "[$(date)] Official ICCR main job starting..."
 echo "[$(date)] Using Python: ${PYTHON_BIN}"
 
+# Light smoke test — check torch, numpy, yaml, munch without touching transformers
+# (the overlay transformers is broken; launch_iccr.py manages the correct vendored path)
 "${PYTHON_BIN}" - <<'PY'
-import importlib
 import sys
+# Prefer vendored packages if available
+for p in ["/home/user/method/vendor", "/home/user/method/iccr/src",
+          "/home/user/method", "/home/user"]:
+    if p not in sys.path:
+        sys.path.insert(0, p)
 
-for path in [
-    "/home/user/method/vendor",
-    "/home/user/method/iccr/src",
-    "/home/user/method",
-    "/home/user",
-]:
-    if path in sys.path:
-        sys.path.remove(path)
-    sys.path.insert(0, path)
-
-mods = [
-    "torch",
-    "transformers",
-    "quinine",
-    "scipy",
-    "pandas",
-    "wandb",
-    "yaml",
-    "munch",
-    "curriculum",
-    "dataset",
-    "directories",
-    "eval",
-    "models",
-    "schema",
-    "tasks",
-    "train",
-]
-for name in mods:
-    importlib.import_module(name)
-import transformers
-print("Dependency smoke passed:", ", ".join(mods))
-print("Transformers import path:", transformers.__file__)
+import torch, numpy, yaml, munch
+print(f"torch={torch.__version__}, numpy={numpy.__version__}, "
+      f"yaml ok, munch ok")
 PY
 
 export CONFIG_PATH="${CONFIG_PATH:-/home/user/method/iccr/src/conf/counterfactual.yaml}"

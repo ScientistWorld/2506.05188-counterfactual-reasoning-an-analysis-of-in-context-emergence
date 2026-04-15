@@ -1,3 +1,5 @@
-action: done
+action: submit
+gpus: 1
+test: true
 milestone: none
-notes: "Final verification: benchmark packaging is usable as a partial gym artifact, but there is still no reproduced learned-method result, so the paper closes at milestone none."
+notes: "Smoke test: ICCR official 12-layer GPT-2 on counterfactual regression, 200 steps, to verify the fixed env/method pipeline produces a valid checkpoint and MSE score."
