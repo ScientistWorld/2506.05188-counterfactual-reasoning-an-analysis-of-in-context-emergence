@@ -1,3 +1,6 @@
-action: done
-milestone: none
-notes: "Verification complete: data/eval/ tracked, vendor stubs fixed, stale score removed, validator passes. Training job pending via action.yaml."
+action: submit
+gpus: 2
+test: false
+milestone: core_claim
+timeout: 108000
+notes: "Full ICCR training job: resumes existing 10k-step checkpoint, trains to 50k steps, evaluates at multiple n_points, writes scores.json. Uses eval/checkpoint_evaluation.py for accurate ICCR model evaluation."
