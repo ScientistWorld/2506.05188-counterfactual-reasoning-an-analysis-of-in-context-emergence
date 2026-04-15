@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "Fix sys.path ordering: src_dir now inserted last so it ends up FIRST in sys.path, fixing dataset.py shadowing issue. Config loaded OK but train.py couldn't import get_data_sampler from dataset. Resubmitting."
+notes: "Fix scipy compatibility: add .numpy() before norm.pdf and uniform.pdf calls in dataset.py. Newer scipy can't process torch tensors. Training started and hit this on first data generation. Resubmitting."

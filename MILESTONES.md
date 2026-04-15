@@ -170,5 +170,10 @@
 - Fixed launch_iccr.py sys.path ordering: `src_dir` is now inserted last so it ends up FIRST in sys.path, giving ICCR modules precedence over local scaffolds
 - Resubmitting GPU smoke test
 
+### [2026-04-15 11:00] - none
+- GPU smoke test: sys.path fix worked (config loaded OK), but `ValueError: object __array__ method not producing an array` in `scipy.stats.uniform.pdf(values)` — newer scipy can't process torch tensors directly
+- Fixed dataset.py: added `.numpy()` before `norm.pdf()` and `uniform.pdf()` calls so torch tensors are converted before scipy processing
+- Resubmitting GPU smoke test
+
 ## Stop Justification
 - Completed at milestone `none`.
