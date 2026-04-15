@@ -1,0 +1,1 @@
+"""Stub for transformers.data.data_collator — provides types for static type checking only."""

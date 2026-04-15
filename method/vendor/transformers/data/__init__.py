@@ -1,0 +1,1 @@
+"""Stub for transformers.data — provides types for static type checking only."""

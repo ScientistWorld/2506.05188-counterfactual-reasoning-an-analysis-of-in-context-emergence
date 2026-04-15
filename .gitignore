@@ -196,4 +196,3 @@ core.[0-9]*
 # data/  <-- removed: bare data/ must not be gitignored, only data/downloads/
 
 # Auto-added by swarm
-data/
