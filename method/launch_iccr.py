@@ -25,7 +25,9 @@ def main() -> None:
     vendor_dir = method_dir / "vendor"
     script_path = Path(sys.argv[1]).resolve()
 
-    for path in [vendor_dir, src_dir, method_dir, workspace]:
+    # Insert most-specific paths last so they end up FIRST in sys.path,
+    # giving them priority over less-specific paths that shadow names.
+    for path in [workspace, method_dir, vendor_dir, src_dir]:
         prepend_sys_path(path)
 
     sys.argv = [str(script_path)] + sys.argv[2:]
