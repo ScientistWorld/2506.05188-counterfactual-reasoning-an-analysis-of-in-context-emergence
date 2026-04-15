@@ -1,0 +1,9 @@
+inherit:
+    - counterfactual.yaml
+
+model:
+    family: "lstm"
+    n_layer: 3
+
+wandb:
+    name: "lstm"

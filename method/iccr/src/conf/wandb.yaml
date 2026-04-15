@@ -1,0 +1,5 @@
+wandb:
+    project: in-context-learning
+    entity: your-entity
+    notes: your-notes
+    log_every_steps: 100

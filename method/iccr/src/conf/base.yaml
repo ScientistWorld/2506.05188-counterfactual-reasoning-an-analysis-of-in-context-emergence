@@ -1,0 +1,9 @@
+inherit:
+    - models/standard.yaml
+    - wandb.yaml
+
+training:
+    data: gaussian
+    task_kwargs: {}
+    learning_rate: 0.0001
+    number_events: null

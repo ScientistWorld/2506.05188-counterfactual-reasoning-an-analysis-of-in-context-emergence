@@ -1,0 +1,9 @@
+inherit:
+    - counterfactual.yaml
+
+model:
+    family: "gru"
+    n_layer: 3
+
+wandb:
+    name: "gru"
