@@ -1,8 +1,8 @@
 {
-  "timestamp": "2026-04-13 18:18:45.889395",
+  "timestamp": "2026-04-15 02:10:46.000125",
   "device": "cpu",
-  "n_eval_samples": 6400,
-  "batch_size": 64,
+  "n_eval_samples": 100,
+  "batch_size": 32,
   "primary_n_points": 35,
   "constant_z": -1,
   "contains_proposed_method": false,

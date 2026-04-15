@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "Smoke test: ICCR official 12-layer GPT-2 on counterfactual regression, 200 steps, to verify the fixed env/method pipeline produces a valid checkpoint and MSE score."
+notes: "Verification pass: fixed data/ gitignore (was blocking fresh clones), confirmed validate.py passes, evaluate.sh works standalone. Smoke test pending GPU job to validate official ICCR training pipeline."
