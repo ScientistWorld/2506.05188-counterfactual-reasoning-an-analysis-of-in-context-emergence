@@ -161,5 +161,12 @@
 - Fix 2: Rewrote `run.sh` smoke test to check `torch`, `numpy`, `yaml`, `munch` only — vendored `transformers` path is managed by `launch_iccr.py` for actual method execution
 - Committed changes and preparing GPU smoke submission
 
+### [2026-04-15 HH:mm] - none
+- GPU smoke test ran: `CerberusError: number_events null value not allowed` — schema.py had `default(None)` but lacked `nullable`, so explicit null failed cerberus validation at config load time
+- Fixed schema.py: added `nullable` to `number_events` field (was the only nullable-default integer field missing `nullable`)
+- Fixed base.yaml: added `number_events: null` for explicit null compatibility
+- Fixed: `method/iccr/` was a broken git submodule entry (160000 mode, no URL) — removed submodule entry and added all vendored files as regular tracked files so the schema fix is committed
+- Resubmitting GPU smoke test with the schema fix
+
 ## Stop Justification
 - Completed at milestone `none`.
