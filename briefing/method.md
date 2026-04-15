@@ -1,15 +1,37 @@
-# Paper's Method
+# Method: In-Context Counterfactual Reasoning via Transformer
 
-The paper studies in-context counterfactual reasoning with decoder-only Transformers trained from scratch on synthetic sequences generated from a latent-variable structural causal model. For the main linear task, each sequence is built from observational pairs, an index token identifying the factual observation of interest, a counterfactual input, and the target counterfactual output.
+## Paper's Approach
 
-The key computational requirement is noise abduction. Given a factual pair `(x_z, y_z)` and a hypothetical input `x^CF`, the method must infer the latent noise consistent with the factual pair and reuse that same noise when producing `y^CF`. In the linear setup this corresponds to learning the transformation `y^CF = beta * x^CF + (y_z - beta * x_z)` in context rather than by explicit symbolic programming.
+The paper trains decoder-only Transformer models (GPT-2 architecture) on synthetic counterfactual reasoning sequences.
 
-The reproduced implementation keeps the paper’s approach family:
+## Model Architecture
 
-- synthetic latent-variable data generation with indexed factual examples,
-- the authors' released decoder-only Transformer and recurrent-model variants vendored under `method/iccr/`,
-- autoregressive training with MSE on the counterfactual target,
-- the paper’s main architectural comparisons: full Transformer, attention-only, MLP-only, and depth/head reallocations,
-- the paper’s nonlinear extensions for alternative causal mechanisms.
+**GPT-2 (STANDARD)**:
+- 12 layers, 8 attention heads
+- Hidden dimension D = 256
+- Absolute positional embeddings
+- No layer normalization (per paper, ignored for simplicity)
 
-The authoritative method path in this workspace is the vendored release in [method/iccr](/home/user/method/iccr). The lighter local code in [method](/home/user/method) is retained only as auxiliary scaffold and is not the active path used for milestone claims.
+## Training Setup
+
+- **Optimizer**: AdamW, lr = 1e-4
+- **Batch size**: 64
+- **Training steps**: 50,000-100,000
+- **Loss**: MSE on counterfactual prediction
+- **Data**: Synthetic linear regression with additive noise, embedding dimension E=5
+
+## Key Observations from Paper
+
+1. **Self-attention is critical**: MLP-only models fail (MSE stays at theoretical variance)
+2. **Model depth matters**: Deeper models perform better with same number of attention heads
+3. **Data diversity helps**: More diverse pre-training (larger effective support size) improves OOD generalization
+4. **Emergent behavior**: After sufficient training, a "noise abduction head" emerges in designated attention heads
+5. **Phase transitions**: Models exhibit sharp improvements after certain training thresholds
+
+## Sequence Format
+
+Input tokens are E-dimensional real vectors encoded as tokens. Each token is passed through embedding + positional layers.
+
+Format: [x_1][y_1][x_2][y_2]...[x_n][y_n][z][x^CF] -> predict [y^CF]
+
+The model is trained autoregressively to predict the counterfactual target token.

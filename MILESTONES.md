@@ -170,10 +170,16 @@
 - Fixed launch_iccr.py sys.path ordering: `src_dir` is now inserted last so it ends up FIRST in sys.path, giving ICCR modules precedence over local scaffolds
 - Resubmitting GPU smoke test
 
-### [2026-04-15 11:00] - none
-- GPU smoke test: sys.path fix worked (config loaded OK), but `ValueError: object __array__ method not producing an array` in `scipy.stats.uniform.pdf(values)` — newer scipy can't process torch tensors directly
-- Fixed dataset.py: added `.numpy()` before `norm.pdf()` and `uniform.pdf()` calls so torch tensors are converted before scipy processing
-- Resubmitting GPU smoke test
-
-## Stop Justification
-- Completed at milestone `core_claim`.
+### [2026-04-15 12:00] - none
+- Full review of inherited workspace: paper is "Counterfactual reasoning: an analysis of in-context emergence" (Miller et al., NeurIPS 2025)
+- Task: train GPT-2 Transformer on synthetic counterfactual reasoning sequences (linear regression with additive noise), predict y^CF from context
+- All critical fixes already applied from previous turns:
+  - schema.py: `number_events` field now has `nullable`
+  - dataset.py: `.numpy()` calls before `scipy.stats` functions
+  - launch_iccr.py: `src_dir` inserted last so it takes precedence over local scaffolds
+  - container.def: OS-level only, no Python install merged in
+  - run.sh: smoke test imports only torch/numpy/yaml/munch
+- Workspace has vendored ICCR code, trained checkpoint (114MB at iccr_runs/official_gpt2_standard_main/state.pt), but from a smoke run
+- The old job (8380101b-fe3) is running the full 50k-step training but will likely timeout
+- New submission through action.yaml submits proper training run
+- Milestone remains `none` until training completes and produces valid score

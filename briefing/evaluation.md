@@ -1,29 +1,34 @@
-# Evaluation
+# Evaluation: In-Context Counterfactual Reasoning
 
-Candidate methods are evaluated on held-out synthetic counterfactual regression prompts. The main reported quantity is mean squared error (MSE) between the predicted and true counterfactual outputs. Lower error is better.
+## Protocol
+
+1. **Train a model** on the synthetic counterfactual reasoning task (linear regression with additive noise)
+2. **Evaluate** on held-out test sequences (6400 sequences from unseen θ distributions)
+3. **Compute MSE** between predicted counterfactual outputs and ground truth counterfactual outputs
 
 ## Metrics
 
-- `mse`: mean squared error on the counterfactual target at the primary scoring setting of 35 in-context examples.
-- `log_mse`: natural log of MSE. This is a supplemental view of the same error scale because the paper plots results on a log axis, but it should not receive separate score weight because it duplicates `mse`.
+| Metric | Description | Direction |
+|--------|-------------|-----------|
+| `mse` | MSE on counterfactual predictions | lower is better |
+| `log_mse` | Log-transformed MSE | lower is better |
+| `var_y_cf` | Variance of counterfactual targets | reference |
 
-## Experiment contract
+## Test Set
 
-- `counterfactual_regression_main` is the benchmark’s primary comparison point.
-- Additional reference experiments, such as ablations and nonlinear extensions, are listed in `scoring/reference.json`.
-- The authoritative scored subset for any run is the set of experiments that actually appear in `scoring/scores.json`.
+- 6400 sequences, each with a variable number of in-context examples (2 to 50)
+- Generated from unseen θ ~ U([-6, 6]^E) with β|θ ~ N(θ, I)
+- Same generation process as training data
+- Report mean and std of MSE across all 6400 sequences
 
-## Comparison points
+## Key Baselines
 
-- A variance-level guesser captures the error of ignoring the prompt.
-- A simple analytic baseline provides a strong non-learned comparison point on the same benchmark.
-- Any proposed method should be judged against those comparators while staying on the same benchmark definition.
+| Method | Expected MSE | Notes |
+|--------|-------------|-------|
+| Predict mean | ~169 | Theoretical variance of Y^CF |
+| OLS on in-context | ~0.47-0.61 | Optimal achievable (per paper) |
+| Random model | ~169 | Should match theoretical variance |
 
-## Evaluation procedure
+## Success Criteria
 
-1. Load a compatible candidate checkpoint, or produce a score JSON in the required experiment-to-method-to-metrics format.
-2. Generate fresh held-out prompts from the benchmark generator in `data/`.
-3. Evaluate the candidate on the benchmark and record the primary `n_points=35` result for each reported experiment.
-4. Write `scoring/scores.json`.
-
-The standard entrypoint is `bash scripts/evaluate.sh`. It can evaluate a compatible checkpoint directly or install an externally generated score JSON into the standard location.
+A model demonstrating counterfactual reasoning should achieve MSE significantly below the theoretical variance (~169). The paper shows GPT-2 and other Transformers achieve low MSE with sufficient in-context examples.

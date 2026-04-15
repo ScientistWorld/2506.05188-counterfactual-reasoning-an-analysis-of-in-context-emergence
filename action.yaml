@@ -1,6 +1,6 @@
 action: submit
-gpus: 1
+gpus: 2
 test: false
-milestone: core_claim
-timeout: 100000
-notes: "Full 50k-step training on paper's main GPT-2 linear counterfactual regression setting. run.sh was defaulting to TRAIN_STEPS=200 (smoke) — fixed to TRAIN_STEPS=50000, BATCH_SIZE=64, SAVE_EVERY=1000, EVAL_STEPS=100. Training + eval should complete in ~1 day and produce MSE near paper's ~0.05."
+milestone: none
+timeout: 90000
+notes: "Submitting full training job for ICCR counterfactual reasoning. run.sh trains GPT-2 (12L, 8H, 256d) for 50k steps on linear counterfactual regression using the paper's vendored ICCR code. Evaluation writes to scoring/scores.json."

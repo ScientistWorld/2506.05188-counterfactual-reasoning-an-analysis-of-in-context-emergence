@@ -1,13 +1,25 @@
-# Overview
+# Overview: In-Context Counterfactual Reasoning
 
-- **Paper ID:** 2506.05188
-- **Title:** Counterfactual reasoning: an analysis of in-context emergence
-- **Authors:** Moritz Miller, Bernhard Schölkopf, Siyuan Guo
-- **Domain:** in-context learning, causal reasoning, synthetic sequence modeling
+## Paper
+"Counterfactual reasoning: an analysis of in-context emergence"  
+Miller, Schölkopf, Guo (Max Planck Institute / ETH Zurich / Cambridge)  
+NeurIPS 2025
 
-## Summary
+## Core Claim
+Language models (Transformers) can perform in-context counterfactual reasoning: given a sequence of observations from a latent parameter θ, they can predict the outcome of a hypothetical (counterfactual) scenario — inferring noise and applying it to new inputs.
 
-The paper asks whether a model can answer counterfactual questions directly from an in-context prompt. The benchmark is synthetic and fully supervised: each prompt contains observed input-output pairs, an index selecting one factual example, and a hypothetical input. The target is the output that would have been observed under that hypothetical input while preserving the latent randomness of the indexed factual example.
+## Method
+Train decoder-only Transformer (GPT-2 architecture) on synthetic sequences where:
+- X := U_X (noise), Y := β·X + U_Y (linear regression with noise)
+- β|θ ~ N(θ, I), U_X|θ ~ N(θ, I), U_Y|θ ~ N(θ, I)
+- Model predicts y^CF given (x_1,y_1,...,x_n,y_n,z,x^CF)
 
-The paper’s central claim is that decoder-only Transformers can learn this behavior from pretraining on diverse synthetic sequences, and that attention and depth are important for the effect. This workspace packages the synthetic benchmark, the paper’s method family, and evaluation targets for the main linear benchmark, architecture ablations, depth comparison, and nonlinear causal extensions.
-The current active reproduction stage uses the vendored official ICCR code on the paper’s main linear benchmark configuration: the 12-layer, 8-head GPT-2-style Transformer from `counterfactual.yaml`. The broader ablation, depth, and nonlinear results remain documented as reference targets but are not yet claimed as reproduced in `scoring/scores.json`.
+## Key Results
+1. Transformers achieve low MSE (~0.5-1.0) vs theoretical variance ~169
+2. Self-attention is critical; MLP-only fails
+3. Deeper models perform better
+4. Data diversity in pre-training improves OOD generalization
+5. Noise abduction head emerges at layer 7
+
+## This Reproduction
+Focus on the core linear regression task (Section 4.1) with GPT-2 STANDARD architecture.

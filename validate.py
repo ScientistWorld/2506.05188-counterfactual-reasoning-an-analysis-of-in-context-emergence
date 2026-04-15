@@ -493,6 +493,28 @@ def main():
             if args.compare and not scores_errors and filename == "scores.json":
                 compare_scores(scores_data, ref_data)
 
+        # 2b. Designer-produced shell entry points: if the designer wrote a
+        # scores_train.json / scores_test.json, a matching evaluate_train.sh /
+        # evaluate_test.sh must also exist alongside scripts/evaluate.sh. Only
+        # checked when the corresponding score file is present, so pre-designer
+        # iterations don't get flagged.
+        scripts_dir = WORKSPACE_DIR / "scripts"
+        for score_name, script_name in (
+            ("scores_train.json", "evaluate_train.sh"),
+            ("scores_test.json", "evaluate_test.sh"),
+        ):
+            if not (SCORING_DIR / score_name).exists():
+                continue
+            script_path = scripts_dir / script_name
+            if not script_path.exists():
+                print(
+                    f"  ✗ scripts/{script_name} missing "
+                    f"(required when scoring/{score_name} is present)"
+                )
+                ok = False
+            else:
+                print(f"  scripts/{script_name} — OK")
+
     # 3. Import separation
     print("\n── Structure ──")
     sep_errors = check_import_separation()
