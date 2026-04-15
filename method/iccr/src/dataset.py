@@ -18,7 +18,7 @@ def effective_support_size(n_values, dist = "uniform", seed = None, lwr = -6, up
     if dist == "norm":
         mean, std = 0, np.sqrt(12)
         values = torch.randn(n_values, generator=generator) * std + mean
-        pdfs = norm.pdf(values, loc = mean, scale = std)
+        pdfs = norm.pdf(values.numpy(), loc = mean, scale = std)
         shannon_weights = torch.tensor(pdfs / sum(pdfs))
         weights = torch.full_like(values, 1 / n_values)                         # among all those sampled according to the Gaussian density, we choose all with equal probability
         shannon = - torch.sum(shannon_weights * torch.log(shannon_weights))     # shannon_weights to compute entropy of the actual distribution: this is not to be confused with the weights used for sampling
@@ -26,7 +26,7 @@ def effective_support_size(n_values, dist = "uniform", seed = None, lwr = -6, up
         values = torch.rand(n_values, generator=generator)
         values = torch.mul(values, (lwr - upr))
         values = values.add(upr)
-        pdfs = uniform.pdf(values, loc = lwr, scale = upr - lwr)
+        pdfs = uniform.pdf(values.numpy(), loc = lwr, scale = upr - lwr)
         weights = torch.tensor(pdfs / sum(pdfs))
         shannon = - torch.sum(weights * torch.log(weights))
     else: raise NotImplementedError
