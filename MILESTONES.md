@@ -176,4 +176,4 @@
 - Resubmitting GPU smoke test
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Completed at milestone `core_claim`.

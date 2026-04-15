@@ -193,4 +193,7 @@ protocol.md
 core.[0-9]*
 
 # Auto-added by swarm
+# data/  <-- removed: bare data/ must not be gitignored, only data/downloads/
+
+# Auto-added by swarm
 data/

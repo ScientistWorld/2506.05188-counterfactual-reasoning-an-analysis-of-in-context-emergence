@@ -2,4 +2,5 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Full 50k-step training run on the paper's main GPT-2 linear counterfactual regression setting. Smoke test at 200 steps produced MSE=83.65 vs paper target ~0.05, confirming training works. Full run should bring MSE below OLS baseline (~0.77) to validate the paper's central claim."
+timeout: 100000
+notes: "Full 50k-step training on paper's main GPT-2 linear counterfactual regression setting. run.sh was defaulting to TRAIN_STEPS=200 (smoke) — fixed to TRAIN_STEPS=50000, BATCH_SIZE=64, SAVE_EVERY=1000, EVAL_STEPS=100. Training + eval should complete in ~1 day and produce MSE near paper's ~0.05."

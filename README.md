@@ -971,4 +971,4 @@ GPU job 0279b0f6-5a0 completed. Results at n=35:
 **Current: none**
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Completed at milestone `core_claim`.
