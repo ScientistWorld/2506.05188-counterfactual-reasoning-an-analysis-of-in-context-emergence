@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "Verification pass: fixed data/ gitignore (was blocking fresh clones), confirmed validate.py passes, evaluate.sh works standalone. Smoke test pending GPU job to validate official ICCR training pipeline."
+notes: "Fix: CerberusError number_events null not allowed — added nullable to schema.py, added number_events: null to base.yaml. Also tracked ICCR vendored files as regular git files (was broken submodule). Resubmitting GPU smoke test."
