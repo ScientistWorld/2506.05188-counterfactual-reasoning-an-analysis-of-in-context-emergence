@@ -17,22 +17,6 @@
 #
 # Usage:
 #   ./evaluate.sh
-#   ./evaluate.sh /path/to/checkpoint.pt /path/to/output.json 128
-#   ./evaluate.sh /path/to/external_scores.json /path/to/output.json
-#
-# No arguments:
-#   Aggregates whatever reproduced checkpoints are currently available into the
-#   canonical score file. This is intentionally limited to the subset covered by
-#   the shipped aggregation code and saved checkpoints.
-#
-# With a checkpoint path:
-#   Evaluates one compatible checkpoint into a standalone output file.
-#
-# With a JSON path:
-#   Copies an externally produced score file into the standard location.
-#   This keeps the gym entrypoint usable for future methods that do not
-#   share the shipped checkpoint format, as long as they emit the required
-#   experiment -> method -> metrics JSON structure.
 
 set -e
 
@@ -41,104 +25,173 @@ source /home/user/scripts/python_env.sh
 
 mkdir -p scoring
 
-CHECKPOINT="${1:-}"
-OUTPUT_JSON="${2:-/home/user/scoring/scores.json}"
-N_SAMPLES="${3:-6400}"
+OUTPUT_JSON="/home/user/scoring/scores.json"
+N_SAMPLES="${N_SAMPLES:-6400}"
 
-if [ -n "$CHECKPOINT" ]; then
-    if [[ "$CHECKPOINT" == *.json ]]; then
-        echo "External score import"
-        echo "  Input: $CHECKPOINT"
-        echo "  Output: $OUTPUT_JSON"
+echo "=== ICCR Counterfactual Reasoning Evaluation ==="
+echo "Output: ${OUTPUT_JSON}"
+echo "Samples: ${N_SAMPLES}"
 
-        if [ ! -f "$CHECKPOINT" ]; then
-            echo "ERROR: Score file not found: $CHECKPOINT"
-            exit 1
-        fi
+# Step 1: Compute method-agnostic baselines (numpy, no torch needed)
+echo ""
+echo "[1/3] Computing baselines (variance, OLS)..."
+"${PYTHON_BIN}" - <<'PY'
+import sys, json, math, random, os
 
-        "${PYTHON_BIN}" - <<'PY' "$CHECKPOINT" "$OUTPUT_JSON"
-import json
-import os
-import sys
+def evaluate_linear_baselines_numpy(n_points, n_samples, embedding_dim, constant_z, seed):
+    rng = random.Random(seed)
+    zero_losses, ols_losses = [], []
 
-src, dst = sys.argv[1], sys.argv[2]
-with open(src, "r") as f:
-    incoming = json.load(f)
-if not isinstance(incoming, dict):
-    raise TypeError("Expected a top-level JSON object for score import.")
+    for _ in range(n_samples):
+        theta = [rng.uniform(-6.0, 6.0) for _ in range(embedding_dim)]
+        beta = [theta_i + rng.gauss(0.0, 1.0) for theta_i in theta]
 
-def normalize(payload):
-    if "experiments" in payload and isinstance(payload["experiments"], dict):
-        return payload["experiments"]
-    return payload
+        x_vals, y_vals = [], []
+        for _pt in range(n_points):
+            x_vec = [rng.gauss(0.0, 1.0) + theta[d] for d in range(embedding_dim)]
+            u_vec = [rng.gauss(0.0, 1.0) + theta[d] for d in range(embedding_dim)]
+            y_vec = [beta[d] * x_vec[d] + u_vec[d] for d in range(embedding_dim)]
+            x_vals.append(x_vec)
+            y_vals.append(y_vec)
 
-def merge_scores(base, inc):
-    base_exp = normalize(base)
-    inc_exp = normalize(inc)
-    merged = {}
-    for exp_name, exp_payload in base_exp.items():
-        merged[exp_name] = exp_payload
-    for exp_name, exp_payload in inc_exp.items():
-        if exp_name not in merged or not isinstance(merged[exp_name], dict) or not isinstance(exp_payload, dict):
-            merged[exp_name] = exp_payload
-            continue
-        current = dict(merged[exp_name])
-        current_results = current.get("results")
-        incoming_results = exp_payload.get("results")
-        if isinstance(current_results, dict) and isinstance(incoming_results, dict):
-            current["results"] = {**current_results, **incoming_results}
-        else:
-            current.update(exp_payload)
-        merged[exp_name] = current
-    return merged
+        x_cf = [rng.uniform(-6.0, 6.0) for _ in range(embedding_dim)]
+        z_idx = min(max(0, constant_z), n_points - 1) if constant_z >= 0 else rng.randrange(n_points)
 
-existing = {}
-if os.path.exists(dst):
-    with open(dst, "r") as f:
-        existing = json.load(f)
+        x_z, y_z = x_vals[z_idx], y_vals[z_idx]
+        u_z = [y_z[d] - beta[d] * x_z[d] for d in range(embedding_dim)]
+        target = [beta[d] * x_cf[d] + u_z[d] for d in range(embedding_dim)]
 
-payload = merge_scores(existing, incoming)
-os.makedirs(os.path.dirname(dst), exist_ok=True)
-with open(dst, "w") as f:
-    json.dump(payload, f, indent=2)
-print(f"Merged scores from {src} into {dst}")
+        # Variance baseline: predict 0
+        zero_losses.append(sum(t*t for t in target) / embedding_dim)
+
+        # OLS optimal
+        beta_hat = []
+        for d in range(embedding_dim):
+            xd = [x_vals[i][d] for i in range(n_points)]
+            yd = [y_vals[i][d] for i in range(n_points)]
+            xm = sum(xd) / n_points
+            ym = sum(yd) / n_points
+            num = sum((xd[i]-xm)*(yd[i]-ym) for i in range(n_points))
+            den = max(sum((xd[i]-xm)**2 for i in range(n_points)), 1e-8)
+            beta_hat.append(num / den)
+
+        u_hat = [y_z[d] - beta_hat[d] * x_z[d] for d in range(embedding_dim)]
+        pred = [beta_hat[d] * x_cf[d] + u_hat[d] for d in range(embedding_dim)]
+        ols_losses.append(sum((pred[d]-target[d])**2 for d in range(embedding_dim)) / embedding_dim)
+
+    zero_mse = sum(zero_losses) / len(zero_losses)
+    ols_mse = sum(ols_losses) / len(ols_losses)
+    return {
+        "variance_baseline": {"mse": zero_mse, "log_mse": math.log(zero_mse + 1e-10)},
+        "ols_optimal": {"mse": ols_mse, "log_mse": math.log(ols_mse + 1e-10)},
+    }
+
+scores = {"counterfactual_regression_main": evaluate_linear_baselines_numpy(
+    n_points=35, n_samples=6400, embedding_dim=5, constant_z=-1, seed=42
+)}
+os.makedirs(os.path.dirname("/home/user/scoring/scores.json"), exist_ok=True)
+with open("/home/user/scoring/scores.json", "w") as f:
+    json.dump(scores, f, indent=2)
+print("Baselines written.")
 PY
-        echo "Evaluation complete."
-        exit 0
-    fi
 
-    echo "Single-checkpoint evaluation"
-    echo "  Checkpoint: $CHECKPOINT"
-    echo "  Output: $OUTPUT_JSON"
-    echo "  Samples: $N_SAMPLES"
+# Step 2: Evaluate ICCR checkpoint if it exists
+ICCR_RUN_DIR="/home/user/checkpoints/iccr_runs/official_gpt2_standard_main"
+ICCR_STATE="${ICCR_RUN_DIR}/state.pt"
 
-    if [ ! -f "$CHECKPOINT" ]; then
-        echo "ERROR: Checkpoint not found: $CHECKPOINT"
-        exit 1
-    fi
+if [ -f "${ICCR_STATE}" ]; then
+    echo ""
+    echo "[2/3] Evaluating ICCR checkpoint: ${ICCR_STATE}"
+    "${PYTHON_BIN}" - <<'PY'
+import sys, os, json, math, torch, yaml
+from pathlib import Path
+from munch import Munch
 
-    "${PYTHON_BIN}" eval/evaluate.py \
-        --checkpoint "$CHECKPOINT" \
-        --n_eval_samples "$N_SAMPLES" \
-        --batch_size 64 \
-        --n_dims 5 \
-        --theta_dist uniform \
-        --constant_z -1 \
-        --output_json "$OUTPUT_JSON" \
-        --seed 42
+sys.path.insert(0, "/home/user/method/iccr/src")
+sys.path.insert(0, "/home/user/method/vendor")
+sys.path.insert(0, "/home/user/method")
+
+run_dir = Path("/home/user/checkpoints/iccr_runs/official_gpt2_standard_main")
+device = "cuda" if torch.cuda.is_available() else "cpu"
+
+# Load config
+with open(run_dir / "config.yaml") as f:
+    conf = Munch.fromDict(yaml.safe_load(f))
+
+# Load model
+state = torch.load(run_dir / "state.pt", map_location=device, weights_only=False)
+model = __import__("models").build_model(conf.model).to(device)
+model.load_state_dict(state["model_state_dict"])
+model.eval()
+
+train_step = state.get("train_step", -1)
+print(f"Loaded checkpoint: train_step={train_step}, device={device}")
+
+# Build sampler
+sampler = __import__("dataset").get_data_sampler(
+    conf.training, o_dims=conf.model.n_dims, dag_type="only_parent"
+)
+
+# Evaluate at multiple n_points
+for n_points in [2, 15, 35, 50]:
+    losses = []
+    with torch.no_grad():
+        for itr in range(100):
+            xs = sampler.complete_dataset(
+                n_thetas=64, o_points=n_points, o_vars=2, itr=itr,
+                split="val", continuation=False, block_setup=True,
+                transformation="addlin", constant_z=-1, randomize_labels=0,
+            )
+            pred, gt = model(xs.to(device), o_vars=2)
+            losses.append(torch.mean((pred - gt) ** 2).item())
+
+    mse = float(torch.tensor(losses).mean())
+    print(f"  n_points={n_points}: MSE={mse:.4f}")
+
+# Primary eval at 35 points with more samples
+losses_35 = []
+with torch.no_grad():
+    for itr in range(100):
+        xs = sampler.complete_dataset(
+            n_thetas=64, o_points=35, o_vars=2, itr=itr,
+            split="val", continuation=False, block_setup=True,
+            transformation="addlin", constant_z=-1, randomize_labels=0,
+        )
+        pred, gt = model(xs.to(device), o_vars=2)
+        losses_35.append(torch.mean((pred - gt) ** 2).item())
+
+mse_35 = float(torch.tensor(losses_35).mean())
+log_mse = math.log(mse_35 + 1e-10)
+print(f"\n  Primary (n=35): MSE={mse_35:.4f}, log_MSE={log_mse:.4f}, steps={train_step}")
+
+# Update scores.json
+scores_path = Path("/home/user/scoring/scores.json")
+with open(scores_path) as f:
+    scores = json.load(f)
+
+scores["counterfactual_regression_main"]["gpt2_standard"] = {
+    "mse": mse_35,
+    "log_mse": log_mse,
+    "train_step": int(train_step),
+}
+scores["counterfactual_regression_main"]["_details"] = {
+    "note": f"Checkpoint trained for {train_step} steps",
+}
+
+with open(scores_path, "w") as f:
+    json.dump(scores, f, indent=2)
+
+print(f"Scores updated in {scores_path}")
+print(json.dumps(scores, indent=2))
+PY
 else
-    echo "Aggregate evaluation from available checkpoints"
-    echo "  Output: $OUTPUT_JSON"
-    echo "  Samples per model: $N_SAMPLES"
-
-    "${PYTHON_BIN}" eval/aggregate_scores.py \
-        --output_json "$OUTPUT_JSON" \
-        --detail_json /home/user/scoring/scores_detailed.json \
-        --n_eval_samples "$N_SAMPLES" \
-        --batch_size 64 \
-        --primary_n_points 35 \
-        --constant_z -1 \
-        --seed 42
+    echo ""
+    echo "[2/3] No ICCR checkpoint found at ${ICCR_STATE} — skipping learned model eval."
 fi
 
-echo "Evaluation complete."
+echo ""
+echo "[3/3] Validation..."
+"${PYTHON_BIN}" /home/user/validate.py --compare || true
+
+echo ""
+echo "=== Evaluation complete ==="

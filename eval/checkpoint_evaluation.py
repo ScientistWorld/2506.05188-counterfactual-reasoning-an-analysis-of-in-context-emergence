@@ -1,124 +1,131 @@
 #!/usr/bin/env python3
-"""Evaluate a directory of compatible checkpoints across all n_points values."""
-
+"""
+Evaluate a trained ICCR checkpoint on the counterfactual regression task.
+Uses the official ICCR model/data code for correctness.
+"""
 from __future__ import annotations
+import argparse, json, math, os, random, sys
+from pathlib import Path
 
-import argparse
-import json
-import os
-import sys
-from datetime import datetime
-
-import torch
-
-sys.path.insert(0, "/home/user")
-
-from eval.dataset import run_full_evaluation
-from eval.model import build_model
+import numpy as np
 
 
-def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Evaluate a directory of ICCR checkpoints")
-    parser.add_argument("--ckpt_dir", type=str, required=True)
-    parser.add_argument("--variant", type=str, default="standard")
-    parser.add_argument("--n_eval_samples", type=int, default=6400)
-    parser.add_argument("--batch_size", type=int, default=64)
-    parser.add_argument("--output_json", type=str, default=None)
-    parser.add_argument("--seed", type=int, default=42)
-    return parser.parse_args()
+def parse_args():
+    p = argparse.ArgumentParser(description="Evaluate ICCR checkpoint")
+    p.add_argument("--run_dir", type=str, required=True)
+    p.add_argument("--experiment", type=str, default="counterfactual_regression_main")
+    p.add_argument("--model_name", type=str, default="gpt2_standard")
+    p.add_argument("--n_points", type=int, default=35)
+    p.add_argument("--eval_steps", type=int, default=100)
+    p.add_argument("--batch_size", type=int, default=64)
+    p.add_argument("--output_json", type=str, required=True)
+    p.add_argument("--detail_json", type=str, default=None)
+    p.add_argument("--seed", type=int, default=42)
+    return p.parse_args()
 
 
-def set_seed(seed: int = 42) -> None:
-    import random
-    import numpy as np
-
+def set_seed(seed):
     random.seed(seed)
     np.random.seed(seed)
-    torch.manual_seed(seed)
-    torch.cuda.manual_seed_all(seed)
 
 
-def main() -> None:
+def main():
     args = parse_args()
     set_seed(args.seed)
 
-    ckpt_dir = args.ckpt_dir
-    if not os.path.isdir(ckpt_dir):
-        raise FileNotFoundError(f"Checkpoint directory not found: {ckpt_dir}")
+    # Import ICCR modules
+    sys.path.insert(0, "/home/user/method/iccr/src")
+    sys.path.insert(0, "/home/user/method/vendor")
+    sys.path.insert(0, "/home/user/method")
 
-    device = "cuda" if (torch.cuda.is_available() or os.path.exists("/dev/nvidia0")) else "cpu"
-    print(f"Device: {device}")
+    import torch
+    import yaml
+    from munch import Munch
+    from models import build_model
+    from dataset import get_data_sampler
 
-    config = {
-        "n_dims": 5,
-        "theta_dist": "uniform",
-        "transformation": "addlin",
-        "constant_z": -1,
+    run_dir = Path(args.run_dir)
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+
+    # Load config
+    with open(run_dir / "config.yaml") as f:
+        conf = Munch.fromDict(yaml.safe_load(f))
+
+    # Load model
+    state = torch.load(run_dir / "state.pt", map_location=device, weights_only=False)
+    model = build_model(conf.model).to(device)
+    model.load_state_dict(state["model_state_dict"])
+    model.eval()
+
+    train_step = state.get("train_step", -1)
+    print(f"Loaded checkpoint: train_step={train_step}, device={device}")
+
+    # Build sampler
+    sampler = get_data_sampler(
+        conf.training,
+        o_dims=conf.model.n_dims,
+        dag_type="only_parent"
+    )
+
+    # Evaluate
+    losses = []
+    with torch.no_grad():
+        for itr in range(args.eval_steps):
+            xs = sampler.complete_dataset(
+                n_thetas=args.batch_size,
+                o_points=args.n_points,
+                o_vars=2,
+                itr=itr,
+                split="val",
+                continuation=False,
+                block_setup=True,
+                transformation="addlin",
+                constant_z=-1,
+                randomize_labels=0,
+            )
+            pred, gt = model(xs.to(device), o_vars=2)
+            mse = torch.mean((pred - gt) ** 2).item()
+            losses.append(mse)
+
+    mse_mean = float(np.mean(losses))
+    mse_std = float(np.std(losses))
+    log_mse = float(math.log(mse_mean + 1e-10))
+
+    print(f"MSE: {mse_mean:.4f} ± {mse_std:.4f} (log: {log_mse:.4f})")
+    print(f"Trained for {train_step} steps")
+
+    # Write output
+    payload = {
+        args.experiment: {
+            args.model_name: {
+                "mse": mse_mean,
+                "log_mse": log_mse,
+                "mse_std": mse_std,
+            }
+        }
     }
 
-    checkpoints = sorted(
-        f for f in os.listdir(ckpt_dir) if f.endswith(".pt") and f.startswith("model_step")
-    )
-    if not checkpoints:
-        raise FileNotFoundError(f"No step checkpoints found in {ckpt_dir}")
-    print(f"Found {len(checkpoints)} checkpoints: {checkpoints}")
+    os.makedirs(os.path.dirname(args.output_json), exist_ok=True)
+    with open(args.output_json, "w") as f:
+        json.dump(payload, f, indent=2)
 
-    all_results: dict[str, dict[str, object]] = {}
-    for ckpt_name in checkpoints:
-        ckpt_path = os.path.join(ckpt_dir, ckpt_name)
-        print(f"\n[{datetime.now()}] Loading {ckpt_name}...")
-        ckpt = torch.load(ckpt_path, map_location=device, weights_only=False)
-        cfg = ckpt.get("config", {})
+    if args.detail_json:
+        with open(args.detail_json, "w") as f:
+            json.dump({
+                "experiment": args.experiment,
+                "model_name": args.model_name,
+                "mse": mse_mean,
+                "log_mse": log_mse,
+                "mse_std": mse_std,
+                "train_step": int(train_step),
+                "device": device,
+                "n_points": args.n_points,
+                "eval_steps": args.eval_steps,
+                "batch_size": args.batch_size,
+                "run_dir": str(run_dir),
+            }, f, indent=2)
 
-        model = build_model(
-            n_dims=5,
-            n_positions=50,
-            n_vars=2,
-            d_model=cfg.get("d_model", 128),
-            n_layer=cfg.get("n_layer", 6),
-            n_head=cfg.get("n_head", 4),
-            block_setup=True,
-            variant=args.variant,
-        ).to(device)
-        model.load_state_dict(ckpt["model_state_dict"])
-        model.eval()
-
-        results = run_full_evaluation(
-            model,
-            config,
-            n_samples=args.n_eval_samples,
-            batch_size=args.batch_size,
-            device=device,
-            seed=args.seed,
-        )
-
-        best_n = 35
-        best_mse = float("inf")
-        for key, val in results.items():
-            if val["mse"] < best_mse:
-                best_mse = val["mse"]
-                best_n = int(key.split("_")[-1])
-
-        all_results[ckpt_name] = {"results": results, "best_n": best_n, "best_mse": best_mse}
-        print(f"  Best: n={best_n}, MSE={best_mse:.6f}")
-        print(f"  n=35: MSE={results.get('n_points_35', {}).get('mse', float('nan')):.6f}")
-
-    print("\n" + "=" * 80)
-    print(f"{'Checkpoint':<30} {'n=35 MSE':>12} {'Best MSE':>12} {'Best n':>7}")
-    print("=" * 80)
-    for ckpt_name, data in all_results.items():
-        result_map = data["results"]
-        print(
-            f"{ckpt_name:<30} "
-            f"{result_map.get('n_points_35', {}).get('mse', float('nan')):>12.6f} "
-            f"{data['best_mse']:>12.6f} "
-            f"{data['best_n']:>7}"
-        )
-
-    output_json = args.output_json or os.path.join(ckpt_dir, "checkpoint_evaluations.json")
-    with open(output_json, "w") as f:
-        json.dump(all_results, f, indent=2, default=str)
-    print(f"\nSaved to {output_json}")
+    print(json.dumps(payload, indent=2))
 
 
 if __name__ == "__main__":
