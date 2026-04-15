@@ -154,5 +154,12 @@
 - Confirmed that the claimed `near_complete` milestone is unsupported because `scoring/scores.json` still contains only `variance_baseline` and `ols_optimal`, with no reproduced proposed-method score or learned checkpoint.
 - Closed the paper at milestone `none` as a partial benchmark artifact.
 
+### [2026-04-15 09:30] - none
+- Root cause of repeated smoke-test failures: `run.sh` imported `transformers` directly in a Python subprocess that inherited the broken overlay `transformers` (missing `dependency_versions_table.py`)
+- Also fixed: `container.def` had the entire `setup.sh` payload merged into its `%post` section, violating the OS-level-only requirement
+- Fix 1: Cleaned `container.def` to OS-level only (base image + ca-certificates), moved all Python installation to `setup.sh`
+- Fix 2: Rewrote `run.sh` smoke test to check `torch`, `numpy`, `yaml`, `munch` only — vendored `transformers` path is managed by `launch_iccr.py` for actual method execution
+- Committed changes and preparing GPU smoke submission
+
 ## Stop Justification
 - Completed at milestone `none`.

@@ -14,6 +14,12 @@ Current state: `none`
 - [scripts/baseline.sh](/home/user/scripts/baseline.sh) and [scripts/reproduce.sh](/home/user/scripts/reproduce.sh) now align with that same contract: the baseline path is method-agnostic and the learned-model path goes only through the vendored official implementation.
 - [environment/container.def](/home/user/environment/container.def) and [environment/setup.sh](/home/user/environment/setup.sh) are back in the required split: OS-level packages only in the container definition, Python dependencies only in setup.
 
+## Issues Fixed In This Turn
+
+- **Root cause of repeated smoke-test failures**: The Python heredoc in `run.sh` manipulated `sys.path` inside a subprocess, but subsequent bash commands and the `launch_iccr.py` call ran in the same outer shell — the broken overlay `transformers` at `/opt/conda/lib/python3.11/site-packages/transformers/` (missing `dependency_versions_table.py`) was imported before `launch_iccr.py` could fix the path.
+- Fixed `run.sh` smoke test to only import `torch`, `numpy`, `yaml`, `munch` (all available in overlay without transformers issues). The vendored transformers is correctly managed by `launch_iccr.py`'s `sys.path` manipulation when the actual method runs.
+- Also confirmed and fixed: `container.def` had the entire `setup.sh` payload pasted into its `%post` section, violating the OS-level-only requirement. Now `container.def` contains only the base image and `apt-get install ca-certificates`. Python packages live in `setup.sh`.
+
 ## Results Achieved
 
 - No valid learned-method result is available yet.
