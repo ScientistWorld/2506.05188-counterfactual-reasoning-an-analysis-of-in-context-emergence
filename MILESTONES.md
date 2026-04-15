@@ -161,12 +161,14 @@
 - Fix 2: Rewrote `run.sh` smoke test to check `torch`, `numpy`, `yaml`, `munch` only — vendored `transformers` path is managed by `launch_iccr.py` for actual method execution
 - Committed changes and preparing GPU smoke submission
 
-### [2026-04-15 HH:mm] - none
+### [2026-04-15 10:30] - none
 - GPU smoke test ran: `CerberusError: number_events null value not allowed` — schema.py had `default(None)` but lacked `nullable`, so explicit null failed cerberus validation at config load time
 - Fixed schema.py: added `nullable` to `number_events` field (was the only nullable-default integer field missing `nullable`)
 - Fixed base.yaml: added `number_events: null` for explicit null compatibility
 - Fixed: `method/iccr/` was a broken git submodule entry (160000 mode, no URL) — removed submodule entry and added all vendored files as regular tracked files so the schema fix is committed
-- Resubmitting GPU smoke test with the schema fix
+- Schema fix verified: config loaded successfully, but then `ImportError: cannot import name 'get_data_sampler' from 'dataset'` — `/home/user/method/dataset.py` shadowed the ICCR `src/dataset.py`
+- Fixed launch_iccr.py sys.path ordering: `src_dir` is now inserted last so it ends up FIRST in sys.path, giving ICCR modules precedence over local scaffolds
+- Resubmitting GPU smoke test
 
 ## Stop Justification
 - Completed at milestone `none`.

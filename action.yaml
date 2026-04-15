@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "Fix: CerberusError number_events null not allowed — added nullable to schema.py, added number_events: null to base.yaml. Also tracked ICCR vendored files as regular git files (was broken submodule). Resubmitting GPU smoke test."
+notes: "Fix sys.path ordering: src_dir now inserted last so it ends up FIRST in sys.path, fixing dataset.py shadowing issue. Config loaded OK but train.py couldn't import get_data_sampler from dataset. Resubmitting."
