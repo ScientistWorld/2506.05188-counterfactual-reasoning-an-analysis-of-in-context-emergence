@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -198,3 +198,9 @@
 - Removed that override from the training launch because the paper's random-z setting is already the default in the released config.
 - Repaired the score path so the official method writes one primary 35-point method JSON and the method-agnostic evaluator merges it with baseline scores.
 - `bash -n`, Python compile checks, import-separation checks, and `python validate.py --compare` pass; no learned method score exists yet, so the milestone remains `none`.
+
+### [2026-04-16 22:45] - method_runs
+- Job `7a0ad852-f8e` completed the released ICCR GPT-2 training/evaluation path end-to-end and wrote a proposed-method result for `counterfactual_regression_main -> gpt2_standard`.
+- The learned model achieved `mse=1.7321` and `log_mse=0.5494` at 35 in-context examples, versus the reproduced variance baseline `mse=166.7156` and OLS baseline `mse=0.7720`.
+- This validates that the paper's actual algorithm runs and learns a nontrivial counterfactual predictor, but it is still worse than OLS and far above the paper's reported `mse~0.05`, so the milestone remains below `core_claim`.
+- The next submission continues the same official checkpoint toward 100k steps before reassessing the core claim.

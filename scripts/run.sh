@@ -1,7 +1,7 @@
 #!/bin/bash
 # Full training + evaluation job for ICCR counterfactual reasoning.
-# Trains GPT-2 on the main linear regression counterfactual task (50k steps),
-# then evaluates and writes scores to scoring/scores.json.
+# Continues GPT-2 on the main linear regression counterfactual task, then
+# evaluates and writes scores to scoring/scores.json.
 
 set -euo pipefail
 
@@ -29,7 +29,7 @@ PYEOF
 export CONFIG_PATH="${CONFIG_PATH:-/home/user/method/iccr/src/conf/counterfactual.yaml}"
 export RUN_ID="${RUN_ID:-official_gpt2_standard_main}"
 export RUN_ROOT="${RUN_ROOT:-/home/user/checkpoints/iccr_runs}"
-export TRAIN_STEPS="${TRAIN_STEPS:-50000}"
+export TRAIN_STEPS="${TRAIN_STEPS:-100000}"
 export SAVE_EVERY_STEPS="${SAVE_EVERY_STEPS:-2000}"
 export BATCH_SIZE="${BATCH_SIZE:-64}"
 export DIVERSITY="${DIVERSITY:-16000000}"
@@ -38,7 +38,7 @@ export EVAL_STEPS="${EVAL_STEPS:-100}"
 mkdir -p "${RUN_ROOT}" /home/user/tmp /home/user/scoring
 
 # Step 1: Training (resumes from existing partial checkpoint if available)
-echo "[$(date)] Starting training: ${TRAIN_STEPS} steps, batch_size=${BATCH_SIZE}"
+echo "[$(date)] Starting/resuming training to ${TRAIN_STEPS} steps, batch_size=${BATCH_SIZE}"
 # Do not pass training.constant_z here: the released Quinine parser treats a
 # separate "-1" value as an unsupported abbreviated argument. The paper's
 # random-z setting is already the default in conf/base.yaml and counterfactual.yaml.
@@ -49,7 +49,7 @@ echo "[$(date)] Starting training: ${TRAIN_STEPS} steps, batch_size=${BATCH_SIZE
     --wandb.name "${RUN_ID}" \
     --wandb.project "iccr-reproduction" \
     --wandb.entity "offline" \
-    --wandb.notes "Full ICCR training for counterfactual reasoning reproduction." \
+    --wandb.notes "Extended ICCR training for counterfactual reasoning reproduction." \
     --wandb.log_every_steps 50 \
     --training.train_steps "${TRAIN_STEPS}" \
     --training.save_every_steps "${SAVE_EVERY_STEPS}" \

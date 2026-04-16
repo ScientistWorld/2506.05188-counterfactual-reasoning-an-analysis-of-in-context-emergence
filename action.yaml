@@ -1,5 +1,5 @@
 action: submit
-milestone: none
+milestone: method_runs
 gpus: 1
 test: false
-notes: "Resubmit official ICCR training after removing the Quinine-rejected standalone -1 CLI token. The job resumes the existing checkpoint to 50k steps, evaluates the primary 35-example setting, and merges gpt2_standard into scoring/scores.json. Current earned milestone remains none until that learned score exists."
+notes: "Continue the official ICCR GPT-2 checkpoint to a 100k-step target and re-evaluate the primary 35-example setting. Current learned result (MSE 1.732) proves method_runs but is still worse than OLS, so this job tries to reach core_claim with the same paper algorithm."
