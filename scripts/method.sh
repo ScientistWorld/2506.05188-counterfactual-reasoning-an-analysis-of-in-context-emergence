@@ -21,7 +21,11 @@ RUN_DIR="${RUN_ROOT}/${RUN_ID}"
 TRAIN_STEPS="${TRAIN_STEPS:-50000}"
 SAVE_EVERY_STEPS="${SAVE_EVERY_STEPS:-1000}"
 BATCH_SIZE="${BATCH_SIZE:-64}"
-DIVERSITY="${DIVERSITY:-16000000}"
+MODEL_N_DIMS="${MODEL_N_DIMS:-5}"
+# The released dataset code requires large diversity values to equal
+# train_steps * batch_size * n_dims. Keep the default dynamic so custom
+# training horizons remain valid.
+DIVERSITY="${DIVERSITY:-$((TRAIN_STEPS * BATCH_SIZE * MODEL_N_DIMS))}"
 EVAL_STEPS="${EVAL_STEPS:-100}"
 N_POINTS="${N_POINTS:-35}"
 MODEL_NAME="${MODEL_NAME:-gpt2_standard}"
@@ -36,6 +40,7 @@ echo "  config_path: ${CONFIG_PATH}"
 echo "  run_id: ${RUN_ID}"
 echo "  run_dir: ${RUN_DIR}"
 echo "  train_steps: ${TRAIN_STEPS}"
+echo "  diversity: ${DIVERSITY}"
 echo "  eval_steps: ${EVAL_STEPS}"
 
 "${PYTHON_BIN}" /home/user/method/launch_iccr.py /home/user/method/iccr/src/train.py \

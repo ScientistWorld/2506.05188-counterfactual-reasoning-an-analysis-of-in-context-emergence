@@ -2,4 +2,4 @@ action: submit
 milestone: method_runs
 gpus: 1
 test: false
-notes: "Continue the official ICCR GPT-2 checkpoint to a 100k-step target and re-evaluate the primary 35-example setting. Current learned result (MSE 1.732) proves method_runs but is still worse than OLS, so this job tries to reach core_claim with the same paper algorithm."
+notes: "Retry the official ICCR 100k-step continuation after deriving DIVERSITY from train_steps * batch_size * n_dims (32,000,000 for this run). Current learned result (MSE 1.732) proves method_runs but is still worse than OLS, so this job tries to reach core_claim with the same paper algorithm."

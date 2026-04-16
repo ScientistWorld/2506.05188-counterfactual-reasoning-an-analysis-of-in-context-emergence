@@ -204,3 +204,8 @@
 - The learned model achieved `mse=1.7321` and `log_mse=0.5494` at 35 in-context examples, versus the reproduced variance baseline `mse=166.7156` and OLS baseline `mse=0.7720`.
 - This validates that the paper's actual algorithm runs and learns a nontrivial counterfactual predictor, but it is still worse than OLS and far above the paper's reported `mse~0.05`, so the milestone remains below `core_claim`.
 - The next submission continues the same official checkpoint toward 100k steps before reassessing the core claim.
+
+### [2026-04-16 22:55] - method_runs
+- Job `1cd2dcb2-119` failed before any additional training because `scripts/run.sh` kept the paper's 50k-step diversity value while increasing `TRAIN_STEPS` to 100k.
+- The released data sampler asserts `diversity == train_steps * batch_size * n_dims` for large diversity values, so the valid 100k-step continuation value is 32,000,000.
+- Updated both method entrypoints to derive `DIVERSITY` from the active training horizon, batch size, and model input dimension while still allowing explicit overrides.

@@ -26,15 +26,18 @@ The learned GPT-2 model is about 96x lower MSE than the variance baseline, so th
 
 The checkpoint detail file reports `train_step=48000` even though the completed job targeted 50k steps. This appears to be the released trainer's save cadence/semantics; the next job resumes the same checkpoint and extends the target to 100k steps.
 
+Job `1cd2dcb2-119` failed before additional training because the 100k continuation still used the 50k-step diversity value. The released sampler requires `diversity == train_steps * batch_size * n_dims`, so the run scripts now derive diversity dynamically.
+
 ## Issues Encountered
 
 - Earlier inherited local code leaked the target token and produced invalid learned scores; those stale results were removed.
 - Several runtime blockers had to be fixed before the official release could run: container/setup split regressions, broken overlay `transformers`, missing vendored dummy stubs, `dataset.py` import shadowing, and a Quinine CLI failure on standalone negative values.
+- The first 100k continuation attempt exposed one more official-code invariant: large task-diversity settings must scale with the active training horizon.
 - The first valid official learned score is still not strong enough to support the central quantitative claim against OLS.
 
 ## What Remains
 
-- Continue the official ICCR GPT-2 run from the current checkpoint to 100k steps and re-evaluate at 35 in-context examples.
+- Continue the official ICCR GPT-2 run from the current checkpoint to 100k steps with `DIVERSITY=32000000` and re-evaluate at 35 in-context examples.
 - Claim `core_claim` only if the same paper algorithm clearly supports the central counterfactual-reasoning claim, preferably by beating or matching the OLS comparator on the primary setting.
 - After the core claim is supported, expand to additional axes from the paper, such as more context lengths or architecture ablations.
 
