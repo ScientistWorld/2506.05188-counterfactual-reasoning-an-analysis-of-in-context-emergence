@@ -29,8 +29,8 @@ PYEOF
 export CONFIG_PATH="${CONFIG_PATH:-/home/user/method/iccr/src/conf/counterfactual.yaml}"
 export RUN_ID="${RUN_ID:-official_gpt2_standard_main}"
 export RUN_ROOT="${RUN_ROOT:-/home/user/checkpoints/iccr_runs}"
-export TRAIN_STEPS="${TRAIN_STEPS:-100000}"
-export SAVE_EVERY_STEPS="${SAVE_EVERY_STEPS:-2000}"
+export TRAIN_STEPS="${TRAIN_STEPS:-200000}"
+export SAVE_EVERY_STEPS="${SAVE_EVERY_STEPS:-1000}"
 export BATCH_SIZE="${BATCH_SIZE:-64}"
 export MODEL_N_DIMS="${MODEL_N_DIMS:-5}"
 # The released dataset code asserts this identity for large diversity values.

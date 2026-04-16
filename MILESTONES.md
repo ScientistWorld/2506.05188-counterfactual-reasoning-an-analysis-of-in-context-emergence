@@ -209,3 +209,8 @@
 - Job `1cd2dcb2-119` failed before any additional training because `scripts/run.sh` kept the paper's 50k-step diversity value while increasing `TRAIN_STEPS` to 100k.
 - The released data sampler asserts `diversity == train_steps * batch_size * n_dims` for large diversity values, so the valid 100k-step continuation value is 32,000,000.
 - Updated both method entrypoints to derive `DIVERSITY` from the active training horizon, batch size, and model input dimension while still allowing explicit overrides.
+
+### [2026-04-16 23:05] - method_runs
+- Job `8017c8a2-e27` successfully continued the released ICCR GPT-2 run to the 100k-step target and re-evaluated the primary 35-example setting.
+- The proposed method improved from `mse=1.7321` to `mse=1.3613` (`log_mse=0.3084`) while the reproduced OLS comparator remains `mse=0.7720`.
+- The run confirms the official method is improving with more training but still does not support `core_claim` against OLS, so the next submission continues the same checkpoint to 200k target steps.

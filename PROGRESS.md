@@ -20,28 +20,30 @@ Primary reproduced experiment at 35 in-context examples:
 | --- | ---: | ---: | --- |
 | `variance_baseline` | 166.7156 | 5.1163 | Recomputed baseline |
 | `ols_optimal` | 0.7720 | -0.2587 | Recomputed baseline |
-| `gpt2_standard` | 1.7321 | 0.5494 | Official ICCR run |
+| `gpt2_standard` | 1.3613 | 0.3084 | Official ICCR 100k-target run |
 
-The learned GPT-2 model is about 96x lower MSE than the variance baseline, so the method is learning nontrivial counterfactual structure. It is still worse than the reproduced OLS baseline and much worse than the paper's visually extracted GPT-2 reference (`mse~0.05`), so I am not claiming `core_claim` yet.
+The learned GPT-2 model is about 122x lower MSE than the variance baseline, so the method is learning nontrivial counterfactual structure. It is still worse than the reproduced OLS baseline and much worse than the paper's visually extracted GPT-2 reference (`mse~0.05`), so I am not claiming `core_claim` yet.
 
-The checkpoint detail file reports `train_step=48000` even though the completed job targeted 50k steps. This appears to be the released trainer's save cadence/semantics; the next job resumes the same checkpoint and extends the target to 100k steps.
+The latest checkpoint detail file reports `train_step=98000` even though the completed job targeted 100k steps. This appears to be the released trainer's save cadence/semantics; the next job resumes the same checkpoint and extends the target to 200k steps.
 
 Job `1cd2dcb2-119` failed before additional training because the 100k continuation still used the 50k-step diversity value. The released sampler requires `diversity == train_steps * batch_size * n_dims`, so the run scripts now derive diversity dynamically.
+
+Job `8017c8a2-e27` completed the 100k continuation successfully and improved the official-method MSE from 1.7321 to 1.3613, but it still did not beat OLS.
 
 ## Issues Encountered
 
 - Earlier inherited local code leaked the target token and produced invalid learned scores; those stale results were removed.
 - Several runtime blockers had to be fixed before the official release could run: container/setup split regressions, broken overlay `transformers`, missing vendored dummy stubs, `dataset.py` import shadowing, and a Quinine CLI failure on standalone negative values.
 - The first 100k continuation attempt exposed one more official-code invariant: large task-diversity settings must scale with the active training horizon.
-- The first valid official learned score is still not strong enough to support the central quantitative claim against OLS.
+- The current official learned score is still not strong enough to support the central quantitative claim against OLS.
 
 ## What Remains
 
-- Continue the official ICCR GPT-2 run from the current checkpoint to 100k steps with `DIVERSITY=32000000` and re-evaluate at 35 in-context examples.
+- Continue the official ICCR GPT-2 run from the current checkpoint to 200k target steps with dynamic `DIVERSITY=64000000` and re-evaluate at 35 in-context examples.
 - Claim `core_claim` only if the same paper algorithm clearly supports the central counterfactual-reasoning claim, preferably by beating or matching the OLS comparator on the primary setting.
 - After the core claim is supported, expand to additional axes from the paper, such as more context lengths or architecture ablations.
 
 ## Deviations From Paper
 
 - The active method is the released ICCR algorithm and configuration for the main linear-regression task.
-- The next job extends the training horizon to 100k target steps to diagnose whether the current 50k-ish checkpoint is undertrained. This stays within the paper's described 50k-100k training range, but the primary reference number in `scoring/reference.json` remains the paper's reported main result.
+- The next job extends the training horizon to 200k target steps to diagnose whether the current checkpoint is still undertrained. This is longer than the paper's main reported setting, so the primary reference number in `scoring/reference.json` remains the paper's reported main result and the deviation is documented here.
