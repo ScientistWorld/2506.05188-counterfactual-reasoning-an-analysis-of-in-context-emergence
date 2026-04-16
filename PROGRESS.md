@@ -12,6 +12,7 @@ Current state: `method_runs`
 - [environment/container.def](/home/user/environment/container.def) and [environment/setup.sh](/home/user/environment/setup.sh) keep the required split: OS-level setup in the container definition, Python packages in setup.
 - Job `7a0ad852-f8e` completed the official GPT-2 counterfactual-regression training/evaluation path and wrote a proposed-method score entry for `counterfactual_regression_main -> gpt2_standard`.
 - Job `e5c77660-4ca` continued the same official checkpoint toward 200k target steps until Hive reassigned the node. The training trace was healthy and the checkpoint file timestamp advanced, but the job was killed before evaluation.
+- Job `e59d9c35-492` recovered by evaluating the latest saved official checkpoint from that interrupted continuation.
 
 ## Results Achieved
 
@@ -21,9 +22,9 @@ Primary reproduced experiment at 35 in-context examples:
 | --- | ---: | ---: | --- |
 | `variance_baseline` | 166.7156 | 5.1163 | Recomputed baseline |
 | `ols_optimal` | 0.7720 | -0.2587 | Recomputed baseline |
-| `gpt2_standard` | 1.3613 | 0.3084 | Official ICCR 100k-target run |
+| `gpt2_standard` | 1.1440 | 0.1345 | Official ICCR recovered 179k-step checkpoint |
 
-The learned GPT-2 model is about 122x lower MSE than the variance baseline, so the method is learning nontrivial counterfactual structure. It is still worse than the reproduced OLS baseline and much worse than the paper's visually extracted GPT-2 reference (`mse~0.05`), so I am not claiming `core_claim` yet.
+The learned GPT-2 model is about 146x lower MSE than the variance baseline, so the method is learning nontrivial counterfactual structure. It is still worse than the reproduced OLS baseline and much worse than the paper's visually extracted GPT-2 reference (`mse~0.05`), so I am not claiming `core_claim` yet.
 
 The latest checkpoint detail file reports `train_step=98000` even though the completed job targeted 100k steps. This appears to be the released trainer's save cadence/semantics; the next job resumes the same checkpoint and extends the target to 200k steps.
 
@@ -31,7 +32,9 @@ Job `1cd2dcb2-119` failed before additional training because the 100k continuati
 
 Job `8017c8a2-e27` completed the 100k continuation successfully and improved the official-method MSE from 1.7321 to 1.3613, but it still did not beat OLS.
 
-Job `e5c77660-4ca` was killed by Hive node reassignment after about 45 minutes (`exit=-9`). The latest stderr reached about 81.4k of 102k continuation steps with non-diverging losses, and Hive recorded two checkpoint snapshots. Since no evaluation ran, the canonical scores still reflect the 100k-target result above.
+Job `e5c77660-4ca` was killed by Hive node reassignment after about 45 minutes (`exit=-9`). The latest stderr reached about 81.4k of 102k continuation steps with non-diverging losses, and Hive recorded two checkpoint snapshots.
+
+Job `e59d9c35-492` scored the recovered checkpoint at `train_step=179000`, yielding `mse=1.1440` and `log_mse=0.1345`. This is a further improvement over the 100k-target score but still below the threshold needed for the core claim against OLS.
 
 ## Issues Encountered
 
@@ -43,8 +46,8 @@ Job `e5c77660-4ca` was killed by Hive node reassignment after about 45 minutes (
 
 ## What Remains
 
-- Run an evaluation-only recovery job on the latest saved official checkpoint from the interrupted 200k continuation and compare it against OLS.
-- If the recovered checkpoint still does not beat OLS, continue training in shorter resumable increments with enough wall-clock margin for evaluation.
+- Continue the same official ICCR GPT-2 checkpoint to a 260k-step target with dynamic `DIVERSITY=83,200,000` and re-evaluate at 35 in-context examples.
+- If the 260k checkpoint still does not beat OLS, continue training in shorter resumable increments with enough wall-clock margin for evaluation, or inspect the remaining gap against the paper's released evaluation protocol.
 - Claim `core_claim` only if the same paper algorithm clearly supports the central counterfactual-reasoning claim, preferably by beating or matching the OLS comparator on the primary setting.
 - After the core claim is supported, expand to additional axes from the paper, such as more context lengths or architecture ablations.
 

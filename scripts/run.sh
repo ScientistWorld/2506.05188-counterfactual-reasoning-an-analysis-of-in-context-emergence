@@ -30,11 +30,11 @@ PYEOF
 export CONFIG_PATH="${CONFIG_PATH:-/home/user/method/iccr/src/conf/counterfactual.yaml}"
 export RUN_ID="${RUN_ID:-official_gpt2_standard_main}"
 export RUN_ROOT="${RUN_ROOT:-/home/user/checkpoints/iccr_runs}"
-export TRAIN_STEPS="${TRAIN_STEPS:-200000}"
+export TRAIN_STEPS="${TRAIN_STEPS:-260000}"
 export SAVE_EVERY_STEPS="${SAVE_EVERY_STEPS:-1000}"
 export BATCH_SIZE="${BATCH_SIZE:-64}"
 export MODEL_N_DIMS="${MODEL_N_DIMS:-5}"
-export RUN_MODE="${RUN_MODE:-evaluate}"
+export RUN_MODE="${RUN_MODE:-train_eval}"
 # The released dataset code asserts this identity for large diversity values.
 # For the paper's 50k-step run this equals 16,000,000; for continuation runs it
 # must scale with the active training horizon.

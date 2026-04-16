@@ -1,5 +1,5 @@
 action: submit
 milestone: method_runs
 gpus: 1
-test: true
-notes: "Recovery evaluation for the official ICCR GPT-2 checkpoint after job e5c77660-4ca was orphaned by Hive node reassignment. scripts/run.sh now defaults to RUN_MODE=evaluate, so this job only scores the latest saved checkpoint at the primary 35-example setting and rewrites scoring/scores.json."
+test: false
+notes: "Continue the official ICCR GPT-2 checkpoint from the recovered 179k-step state to a 260k-step target with dynamic DIVERSITY=83,200,000, then evaluate the primary 35-example setting. The recovered checkpoint improved to MSE=1.144 but remains worse than OLS=0.772, so milestone stays method_runs."

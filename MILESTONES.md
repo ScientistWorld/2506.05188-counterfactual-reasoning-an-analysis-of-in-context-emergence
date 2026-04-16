@@ -219,3 +219,8 @@
 - Job `e5c77660-4ca` was killed by Hive node reassignment (`exit=-9`) rather than by a method error; logs showed normal loss values and progress at about 80% of the 102k-step continuation.
 - The job saved checkpoint artifacts before being orphaned, and the active `state.pt` timestamp advanced after the previous completed 100k run.
 - Updated `scripts/run.sh` with a `RUN_MODE=evaluate` recovery path and prepared a GPU evaluation-only submission to score the latest saved checkpoint before deciding whether more training is needed.
+
+### [2026-04-16 23:51] - method_runs
+- Job `e59d9c35-492` successfully evaluated the latest official checkpoint left by the interrupted continuation.
+- The recovered checkpoint reports `train_step=179000` and improves the primary score to `mse=1.1440`, but it remains worse than the reproduced OLS comparator at `mse=0.7720`.
+- Kept the milestone at `method_runs` and prepared the next resumable official-method continuation to a 260k-step target.
