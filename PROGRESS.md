@@ -26,6 +26,7 @@ Current state: `none`
 - The canonical [scoring/scores.json](/home/user/scoring/scores.json) currently records only `variance_baseline` and `ols_optimal` for `counterfactual_regression_main`.
 - `python validate.py` passes, so the environment package and score contract are structurally usable even before the first successful official-method run.
 - A fresh `bash scripts/evaluate.sh` verification pass still rebuilds the same baseline-only canonical scores without importing from `method/`, which confirms the shipped evaluator remains usable as a standalone gym entrypoint.
+- On 2026-04-16, `python validate.py --compare`, `bash -n` for shipped scripts, and `py_compile` for key Python entrypoints all passed after the latest vendored-transformers stub fix.
 
 ## Issues Encountered
 
@@ -65,7 +66,7 @@ Current state: `none`
 - Produce a valid learned checkpoint under `checkpoints/iccr_runs/official_gpt2_standard_main/state.pt`.
 - Verify that the official evaluation writes a proposed-method result under `counterfactual_regression_main -> gpt2_standard` in [scoring/scores.json](/home/user/scoring/scores.json).
 - Only after that result exists can the workspace move beyond `none` and attempt additional paper experiments such as the attention and depth comparisons.
-- No further work is being queued in this verification pass; the paper closes as a partial gym artifact because the learned-method reproduction never completed.
+- The next queued/submitted job should resume the existing official ICCR checkpoint and complete the 50k-step main run; action metadata must report `none` until that job returns a learned score.
 
 ## Deviations From Paper
 

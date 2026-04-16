@@ -1,4 +1,5 @@
 action: submit
-milestone: core_claim
-gpus: 2
-notes: "Resume training from 114MB ~10k-step checkpoint to 50k steps via run.sh. Train on ICCR official code (12L GPT-2, linear counterfactual). Evaluate and write proposed-method score to scoring/scores.json."
+milestone: none
+gpus: 1
+test: false
+notes: "Resume official ICCR training from the existing 114MB checkpoint to 50k steps via scripts/run.sh, then evaluate and write counterfactual_regression_main/gpt2_standard into scoring/scores.json. Current earned milestone remains none until that learned score exists."

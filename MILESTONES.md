@@ -177,13 +177,18 @@
 - `python validate.py` now passes all checks. Scoring contract is clean. Method-agnostic separation verified.
 - Training job pending via action.yaml (resumes 10k-step checkpoint to 50k steps).
 
-### [2026-04-16] - core_claim (pending)
+### [2026-04-16] - none
 - Fixed Python heredoc syntax error in `scripts/run.sh` (list comprehension bracket fix).
 - Verified both Python heredocs pass `python3 -m py_compile` with no errors.
-- Committed fix: run.sh + action.yaml. Set action.yaml to `submit`, 2 GPUs, milestone=core_claim.
+- Committed fix: run.sh + action.yaml. The submission target is still the official method run, but no learned score exists yet.
 - Training resumes existing 114MB checkpoint (~10k steps) to 50k steps, then evaluates and writes proposed-method score to `scoring/scores.json`.
 
-### [2026-04-16 05:35] - core_claim (in progress)
+### [2026-04-16 05:35] - none
 - Job #2 failed: ImportError — `dummy_sentencepiece_and_tokenizers_objects` missing from vendor transformers. Caused by combining sentencepiece+tokenizers dummy stubs in the 4.17.0 vendored package.
 - Created `method/vendor/transformers/utils/dummy_sentencepiece_and_tokenizers_objects.py` by concatenating the sentencepiece and tokenizers stubs. 70 classes, no duplicates.
-- Resubmitted. action.yaml already at `submit`, 2 GPUs, milestone=core_claim.
+- Resubmitted. The milestone remains `none` until the official method produces a valid learned score.
+
+### [2026-04-16 06:20] - none
+- Re-audited the active queue state and confirmed the newest official-method job is queued with the missing dummy stub fix committed.
+- Re-ran lightweight validation: shell syntax checks and `python validate.py --compare` pass; local package import smoke cannot use bare login-node Python because it lacks container dependencies.
+- Corrected action metadata to stop claiming `core_claim` before `counterfactual_regression_main -> gpt2_standard` appears in `scoring/scores.json`.
