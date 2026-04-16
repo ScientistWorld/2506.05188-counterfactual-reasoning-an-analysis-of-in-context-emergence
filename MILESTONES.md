@@ -182,3 +182,8 @@
 - Verified both Python heredocs pass `python3 -m py_compile` with no errors.
 - Committed fix: run.sh + action.yaml. Set action.yaml to `submit`, 2 GPUs, milestone=core_claim.
 - Training resumes existing 114MB checkpoint (~10k steps) to 50k steps, then evaluates and writes proposed-method score to `scoring/scores.json`.
+
+### [2026-04-16 05:35] - core_claim (in progress)
+- Job #2 failed: ImportError — `dummy_sentencepiece_and_tokenizers_objects` missing from vendor transformers. Caused by combining sentencepiece+tokenizers dummy stubs in the 4.17.0 vendored package.
+- Created `method/vendor/transformers/utils/dummy_sentencepiece_and_tokenizers_objects.py` by concatenating the sentencepiece and tokenizers stubs. 70 classes, no duplicates.
+- Resubmitted. action.yaml already at `submit`, 2 GPUs, milestone=core_claim.
