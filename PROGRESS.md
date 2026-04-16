@@ -11,6 +11,7 @@ Current state: `method_runs`
 - [scripts/evaluate.sh](/home/user/scripts/evaluate.sh) is method-agnostic: it computes variance and OLS baselines in `eval/`, then optionally merges a method-emitted JSON file.
 - [environment/container.def](/home/user/environment/container.def) and [environment/setup.sh](/home/user/environment/setup.sh) keep the required split: OS-level setup in the container definition, Python packages in setup.
 - Job `7a0ad852-f8e` completed the official GPT-2 counterfactual-regression training/evaluation path and wrote a proposed-method score entry for `counterfactual_regression_main -> gpt2_standard`.
+- Job `e5c77660-4ca` continued the same official checkpoint toward 200k target steps until Hive reassigned the node. The training trace was healthy and the checkpoint file timestamp advanced, but the job was killed before evaluation.
 
 ## Results Achieved
 
@@ -30,16 +31,20 @@ Job `1cd2dcb2-119` failed before additional training because the 100k continuati
 
 Job `8017c8a2-e27` completed the 100k continuation successfully and improved the official-method MSE from 1.7321 to 1.3613, but it still did not beat OLS.
 
+Job `e5c77660-4ca` was killed by Hive node reassignment after about 45 minutes (`exit=-9`). The latest stderr reached about 81.4k of 102k continuation steps with non-diverging losses, and Hive recorded two checkpoint snapshots. Since no evaluation ran, the canonical scores still reflect the 100k-target result above.
+
 ## Issues Encountered
 
 - Earlier inherited local code leaked the target token and produced invalid learned scores; those stale results were removed.
 - Several runtime blockers had to be fixed before the official release could run: container/setup split regressions, broken overlay `transformers`, missing vendored dummy stubs, `dataset.py` import shadowing, and a Quinine CLI failure on standalone negative values.
 - The first 100k continuation attempt exposed one more official-code invariant: large task-diversity settings must scale with the active training horizon.
 - The current official learned score is still not strong enough to support the central quantitative claim against OLS.
+- The 200k continuation was interrupted by cluster node reassignment before evaluation. This is an infrastructure interruption, not evidence that the paper method failed.
 
 ## What Remains
 
-- Continue the official ICCR GPT-2 run from the current checkpoint to 200k target steps with dynamic `DIVERSITY=64000000` and re-evaluate at 35 in-context examples.
+- Run an evaluation-only recovery job on the latest saved official checkpoint from the interrupted 200k continuation and compare it against OLS.
+- If the recovered checkpoint still does not beat OLS, continue training in shorter resumable increments with enough wall-clock margin for evaluation.
 - Claim `core_claim` only if the same paper algorithm clearly supports the central counterfactual-reasoning claim, preferably by beating or matching the OLS comparator on the primary setting.
 - After the core claim is supported, expand to additional axes from the paper, such as more context lengths or architecture ablations.
 

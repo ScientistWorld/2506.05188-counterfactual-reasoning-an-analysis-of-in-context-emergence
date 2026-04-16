@@ -214,3 +214,8 @@
 - Job `8017c8a2-e27` successfully continued the released ICCR GPT-2 run to the 100k-step target and re-evaluated the primary 35-example setting.
 - The proposed method improved from `mse=1.7321` to `mse=1.3613` (`log_mse=0.3084`) while the reproduced OLS comparator remains `mse=0.7720`.
 - The run confirms the official method is improving with more training but still does not support `core_claim` against OLS, so the next submission continues the same checkpoint to 200k target steps.
+
+### [2026-04-16 23:48] - method_runs
+- Job `e5c77660-4ca` was killed by Hive node reassignment (`exit=-9`) rather than by a method error; logs showed normal loss values and progress at about 80% of the 102k-step continuation.
+- The job saved checkpoint artifacts before being orphaned, and the active `state.pt` timestamp advanced after the previous completed 100k run.
+- Updated `scripts/run.sh` with a `RUN_MODE=evaluate` recovery path and prepared a GPU evaluation-only submission to score the latest saved checkpoint before deciding whether more training is needed.

@@ -1,7 +1,8 @@
 #!/bin/bash
-# Full training + evaluation job for ICCR counterfactual reasoning.
-# Continues GPT-2 on the main linear regression counterfactual task, then
-# evaluates and writes scores to scoring/scores.json.
+# Training/evaluation job for ICCR counterfactual reasoning.
+# RUN_MODE=train_eval continues GPT-2 on the main linear regression
+# counterfactual task before scoring. RUN_MODE=evaluate scores the latest
+# checkpoint only, which is useful after preemption or node reassignment.
 
 set -euo pipefail
 
@@ -33,6 +34,7 @@ export TRAIN_STEPS="${TRAIN_STEPS:-200000}"
 export SAVE_EVERY_STEPS="${SAVE_EVERY_STEPS:-1000}"
 export BATCH_SIZE="${BATCH_SIZE:-64}"
 export MODEL_N_DIMS="${MODEL_N_DIMS:-5}"
+export RUN_MODE="${RUN_MODE:-evaluate}"
 # The released dataset code asserts this identity for large diversity values.
 # For the paper's 50k-step run this equals 16,000,000; for continuation runs it
 # must scale with the active training horizon.
@@ -41,27 +43,34 @@ export EVAL_STEPS="${EVAL_STEPS:-100}"
 
 mkdir -p "${RUN_ROOT}" /home/user/tmp /home/user/scoring
 
-# Step 1: Training (resumes from existing partial checkpoint if available)
-echo "[$(date)] Starting/resuming training to ${TRAIN_STEPS} steps, batch_size=${BATCH_SIZE}, diversity=${DIVERSITY}"
-# Do not pass training.constant_z here: the released Quinine parser treats a
-# separate "-1" value as an unsupported abbreviated argument. The paper's
-# random-z setting is already the default in conf/base.yaml and counterfactual.yaml.
-"${PYTHON_BIN}" /home/user/method/launch_iccr.py /home/user/method/iccr/src/train.py \
-    --config "${CONFIG_PATH}" \
-    --out_dir "${RUN_ROOT}" \
-    --training.resume_id "${RUN_ID}" \
-    --wandb.name "${RUN_ID}" \
-    --wandb.project "iccr-reproduction" \
-    --wandb.entity "offline" \
-    --wandb.notes "Extended ICCR training for counterfactual reasoning reproduction." \
-    --wandb.log_every_steps 50 \
-    --training.train_steps "${TRAIN_STEPS}" \
-    --training.save_every_steps "${SAVE_EVERY_STEPS}" \
-    --training.batch_size "${BATCH_SIZE}" \
-    --training.eval_steps "${EVAL_STEPS}" \
-    --training.diversity "${DIVERSITY}"
+if [ "${RUN_MODE}" = "train_eval" ]; then
+    # Step 1: Training (resumes from existing partial checkpoint if available)
+    echo "[$(date)] Starting/resuming training to ${TRAIN_STEPS} steps, batch_size=${BATCH_SIZE}, diversity=${DIVERSITY}"
+    # Do not pass training.constant_z here: the released Quinine parser treats a
+    # separate "-1" value as an unsupported abbreviated argument. The paper's
+    # random-z setting is already the default in conf/base.yaml and counterfactual.yaml.
+    "${PYTHON_BIN}" /home/user/method/launch_iccr.py /home/user/method/iccr/src/train.py \
+        --config "${CONFIG_PATH}" \
+        --out_dir "${RUN_ROOT}" \
+        --training.resume_id "${RUN_ID}" \
+        --wandb.name "${RUN_ID}" \
+        --wandb.project "iccr-reproduction" \
+        --wandb.entity "offline" \
+        --wandb.notes "Extended ICCR training for counterfactual reasoning reproduction." \
+        --wandb.log_every_steps 50 \
+        --training.train_steps "${TRAIN_STEPS}" \
+        --training.save_every_steps "${SAVE_EVERY_STEPS}" \
+        --training.batch_size "${BATCH_SIZE}" \
+        --training.eval_steps "${EVAL_STEPS}" \
+        --training.diversity "${DIVERSITY}"
 
-echo "[$(date)] Training complete."
+    echo "[$(date)] Training complete."
+elif [ "${RUN_MODE}" = "evaluate" ]; then
+    echo "[$(date)] RUN_MODE=evaluate: scoring the latest existing checkpoint without more training."
+else
+    echo "ERROR: RUN_MODE must be 'train_eval' or 'evaluate', got '${RUN_MODE}'" >&2
+    exit 2
+fi
 
 # Verify checkpoint
 STATE_FILE="${RUN_ROOT}/${RUN_ID}/state.pt"
@@ -69,6 +78,7 @@ if [ ! -f "${STATE_FILE}" ]; then
     echo "ERROR: No checkpoint at ${STATE_FILE}" >&2
     exit 1
 fi
+ls -lh "${STATE_FILE}"
 
 # Step 2: Evaluate the primary paper setting and merge it with baselines.
 METHOD_JSON="/home/user/tmp/${RUN_ID}_primary_35pts.json"
