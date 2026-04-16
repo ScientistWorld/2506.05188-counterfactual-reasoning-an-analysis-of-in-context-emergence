@@ -2,4 +2,4 @@ action: submit
 milestone: none
 gpus: 1
 test: false
-notes: "Resume official ICCR training from the existing 114MB checkpoint to 50k steps via scripts/run.sh, then evaluate and write counterfactual_regression_main/gpt2_standard into scoring/scores.json. Current earned milestone remains none until that learned score exists."
+notes: "Resubmit official ICCR training after removing the Quinine-rejected standalone -1 CLI token. The job resumes the existing checkpoint to 50k steps, evaluates the primary 35-example setting, and merges gpt2_standard into scoring/scores.json. Current earned milestone remains none until that learned score exists."

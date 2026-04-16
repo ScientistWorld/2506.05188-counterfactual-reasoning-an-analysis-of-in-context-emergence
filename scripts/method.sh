@@ -69,7 +69,6 @@ fi
     --detail_json "${DETAIL_JSON}"
 
 # Rebuild the baseline scaffold, then merge in the official-model result.
-bash /home/user/scripts/evaluate.sh
 bash /home/user/scripts/evaluate.sh "${TMP_JSON}" /home/user/scoring/scores.json
 
 echo "Official ICCR method complete."

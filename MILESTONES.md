@@ -192,3 +192,9 @@
 - Re-audited the active queue state and confirmed the newest official-method job is queued with the missing dummy stub fix committed.
 - Re-ran lightweight validation: shell syntax checks and `python validate.py --compare` pass; local package import smoke cannot use bare login-node Python because it lacks container dependencies.
 - Corrected action metadata to stop claiming `core_claim` before `counterfactual_regression_main -> gpt2_standard` appears in `scoring/scores.json`.
+
+### [2026-04-16 22:11] - none
+- Job `119c53d4-0dc` failed before training because the released Quinine parser rejects standalone negative CLI tokens; `scripts/run.sh` was passing `--training.constant_z -1`.
+- Removed that override from the training launch because the paper's random-z setting is already the default in the released config.
+- Repaired the score path so the official method writes one primary 35-point method JSON and the method-agnostic evaluator merges it with baseline scores.
+- `bash -n`, Python compile checks, import-separation checks, and `python validate.py --compare` pass; no learned method score exists yet, so the milestone remains `none`.

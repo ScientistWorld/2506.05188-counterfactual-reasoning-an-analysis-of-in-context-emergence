@@ -39,6 +39,9 @@ mkdir -p "${RUN_ROOT}" /home/user/tmp /home/user/scoring
 
 # Step 1: Training (resumes from existing partial checkpoint if available)
 echo "[$(date)] Starting training: ${TRAIN_STEPS} steps, batch_size=${BATCH_SIZE}"
+# Do not pass training.constant_z here: the released Quinine parser treats a
+# separate "-1" value as an unsupported abbreviated argument. The paper's
+# random-z setting is already the default in conf/base.yaml and counterfactual.yaml.
 "${PYTHON_BIN}" /home/user/method/launch_iccr.py /home/user/method/iccr/src/train.py \
     --config "${CONFIG_PATH}" \
     --out_dir "${RUN_ROOT}" \
@@ -52,8 +55,7 @@ echo "[$(date)] Starting training: ${TRAIN_STEPS} steps, batch_size=${BATCH_SIZE
     --training.save_every_steps "${SAVE_EVERY_STEPS}" \
     --training.batch_size "${BATCH_SIZE}" \
     --training.eval_steps "${EVAL_STEPS}" \
-    --training.diversity "${DIVERSITY}" \
-    --training.constant_z -1
+    --training.diversity "${DIVERSITY}"
 
 echo "[$(date)] Training complete."
 
@@ -64,88 +66,22 @@ if [ ! -f "${STATE_FILE}" ]; then
     exit 1
 fi
 
-# Step 2: Comprehensive evaluation using eval/checkpoint_evaluation.py
-echo "[$(date)] Running evaluation..."
+# Step 2: Evaluate the primary paper setting and merge it with baselines.
+METHOD_JSON="/home/user/tmp/${RUN_ID}_primary_35pts.json"
+DETAIL_JSON="/home/user/tmp/${RUN_ID}_primary_35pts_detail.json"
 
-for NP in 35 2 15 50; do
-    echo "  Evaluating at n_points=${NP}..."
-    "${PYTHON_BIN}" eval/checkpoint_evaluation.py \
-        --run_dir "${RUN_ROOT}/${RUN_ID}" \
-        --experiment "counterfactual_regression_main" \
-        --model_name "gpt2_standard" \
-        --n_points ${NP} \
-        --eval_steps 100 \
-        --batch_size 64 \
-        --output_json "/home/user/tmp/eval_${NP}pts.json" \
-        --detail_json "/home/user/tmp/eval_${NP}pts_detail.json"
-done
+echo "[$(date)] Running primary evaluation at n_points=35..."
+"${PYTHON_BIN}" /home/user/method/launch_iccr.py /home/user/method/iccr_eval_official.py \
+    --run_dir "${RUN_ROOT}/${RUN_ID}" \
+    --experiment "counterfactual_regression_main" \
+    --model_name "gpt2_standard" \
+    --n_points 35 \
+    --eval_steps 100 \
+    --batch_size 64 \
+    --output_json "${METHOD_JSON}" \
+    --detail_json "${DETAIL_JSON}"
 
-echo "[$(date)] All evaluations complete."
-
-# Step 3: Build final scores.json with baselines
-echo "[$(date)] Building final scores.json..."
-
-"${PYTHON_BIN}" - <<'PYEOF'
-import json, os, glob, math, random
-
-def evaluate_linear_baselines_numpy(n_points, n_samples, embedding_dim, constant_z, seed):
-    rng = random.Random(seed)
-    zero_losses, ols_losses = [], []
-    for _ in range(n_samples):
-        theta = [rng.uniform(-6.0, 6.0) for _ in range(embedding_dim)]
-        beta = [theta_i + rng.gauss(0.0, 1.0) for theta_i in theta]
-        x_vals, y_vals = [], []
-        for _pt in range(n_points):
-            x_vec = [rng.gauss(0.0, 1.0) + theta[d] for d in range(embedding_dim)]
-            u_vec = [rng.gauss(0.0, 1.0) + theta[d] for d in range(embedding_dim)]
-            y_vec = [beta[d] * x_vec[d] + u_vec[d] for d in range(embedding_dim)]
-            x_vals.append(x_vec)
-            y_vals.append(y_vec)
-        x_cf = [rng.uniform(-6.0, 6.0) for _ in range(embedding_dim)]
-        z_idx = min(max(0, constant_z), n_points - 1) if constant_z >= 0 else rng.randrange(n_points)
-        x_z, y_z = x_vals[z_idx], y_vals[z_idx]
-        u_z = [y_z[d] - beta[d] * x_z[d] for d in range(embedding_dim)]
-        target = [beta[d] * x_cf[d] + u_z[d] for d in range(embedding_dim)]
-        zero_losses.append(sum(t*t for t in target) / embedding_dim)
-        beta_hat = []
-        for d in range(embedding_dim):
-            xd = [x_vals[i][d] for i in range(n_points)]
-            yd = [y_vals[i][d] for i in range(n_points)]
-            xm = sum(xd) / n_points
-            ym = sum(yd) / n_points
-            num = sum((xd[i]-xm)*(yd[i]-ym) for i in range(n_points))
-            den = max(sum((xd[i]-xm)**2 for i in range(n_points)), 1e-8)
-            beta_hat.append(num / den)
-        u_hat = [y_z[d] - beta_hat[d] * x_z[d] for d in range(embedding_dim)]
-        pred = [beta_hat[d] * x_cf[d] + u_hat[d] for d in range(embedding_dim)]
-        ols_losses.append(sum((pred[d]-target[d])**2 for d in range(embedding_dim)) / embedding_dim)
-    return sum(zero_losses)/len(zero_losses), sum(ols_losses)/len(ols_losses)
-
-scores = {"counterfactual_regression_main": {}}
-
-# Baselines at 35 points
-zm, om = evaluate_linear_baselines_numpy(35, 6400, 5, -1, 42)
-scores["counterfactual_regression_main"]["variance_baseline"] = {"mse": zm, "log_mse": math.log(zm+1e-10)}
-scores["counterfactual_regression_main"]["ols_optimal"] = {"mse": om, "log_mse": math.log(om+1e-10)}
-
-# Load eval results
-for ef in sorted(glob.glob("/home/user/tmp/eval_*pts.json")):
-    try:
-        with open(ef) as f:
-            data = json.load(f)
-        for exp, methods in data.items():
-            scores.setdefault(exp, {})
-            for method, metrics in methods.items():
-                scores[exp].setdefault(method, {})
-                scores[exp][method].update(metrics)
-    except Exception as e:
-        print(f"Warning: {ef}: {e}")
-
-with open("/home/user/scoring/scores.json", "w") as f:
-    json.dump(scores, f, indent=2)
-
-print("Final scores.json:")
-print(json.dumps(scores, indent=2))
-PYEOF
+echo "[$(date)] Building final scores.json from method-agnostic baselines plus ${METHOD_JSON}..."
+bash /home/user/scripts/evaluate.sh "${METHOD_JSON}" /home/user/scoring/scores.json
 
 echo "[$(date)] Job complete."

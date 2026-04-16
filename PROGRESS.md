@@ -16,6 +16,15 @@ Current state: `none`
 
 ## Issues Fixed In This Turn
 
+- Job `119c53d4-0dc` failed before the first training step with `NotImplementedError: QuinineArgumentParser doesn't support abbreviated arguments.`
+- Root cause: [scripts/run.sh](/home/user/scripts/run.sh) passed `--training.constant_z -1`; the released Quinine parser scans raw argv and treats the standalone `-1` value as an unsupported abbreviated flag. The paper's random-z setting is already the default, so the training launch now omits this override.
+- Reworked [scripts/run.sh](/home/user/scripts/run.sh) so post-training scoring evaluates only the primary 35-example setting for `counterfactual_regression_main -> gpt2_standard`, avoiding the previous risk of overwriting the primary metric with a later 50-example result.
+- Restored [scripts/evaluate.sh](/home/user/scripts/evaluate.sh) to a method-agnostic score builder/merger: it computes variance and OLS baselines, then optionally merges a method-emitted score JSON.
+- Replaced method-specific checkpoint loading in [eval/evaluate.py](/home/user/eval/evaluate.py) and [eval/checkpoint_evaluation.py](/home/user/eval/checkpoint_evaluation.py) with score-JSON validation utilities so `eval/` no longer imports from `method/`.
+- Verified `bash -n` for shipped scripts, `py_compile` for key Python entrypoints, no method imports in `eval/`, and `python validate.py --compare`.
+
+## Issues Fixed In Prior Turns
+
 - **Root cause of repeated smoke-test failures**: The Python heredoc in `run.sh` manipulated `sys.path` inside a subprocess, but subsequent bash commands and the `launch_iccr.py` call ran in the same outer shell — the broken overlay `transformers` at `/opt/conda/lib/python3.11/site-packages/transformers/` (missing `dependency_versions_table.py`) was imported before `launch_iccr.py` could fix the path.
 - Fixed `run.sh` smoke test to only import `torch`, `numpy`, `yaml`, `munch` (all available in overlay without transformers issues). The vendored transformers is correctly managed by `launch_iccr.py`'s `sys.path` manipulation when the actual method runs.
 - Also confirmed and fixed: `container.def` had the entire `setup.sh` payload pasted into its `%post` section, violating the OS-level-only requirement. Now `container.def` contains only the base image and `apt-get install ca-certificates`. Python packages live in `setup.sh`.
@@ -27,6 +36,7 @@ Current state: `none`
 - `python validate.py` passes, so the environment package and score contract are structurally usable even before the first successful official-method run.
 - A fresh `bash scripts/evaluate.sh` verification pass still rebuilds the same baseline-only canonical scores without importing from `method/`, which confirms the shipped evaluator remains usable as a standalone gym entrypoint.
 - On 2026-04-16, `python validate.py --compare`, `bash -n` for shipped scripts, and `py_compile` for key Python entrypoints all passed after the latest vendored-transformers stub fix.
+- On 2026-04-16 22:11 UTC, validation passed again after removing the Quinine-negative-token failure and restoring strict `eval/` vs `method/` separation.
 
 ## Issues Encountered
 
@@ -38,6 +48,7 @@ Current state: `none`
 - The most recent GPU submission still failed before training because `/opt/conda/bin/python` imported a broken overlay `transformers` package missing `dependency_versions_table.py` instead of the vendored runtime copy.
 - The attempted environment-side repair then timed out, so reinstalling `transformers` inside setup is too slow for this overlay budget.
 - The current smoke wrapper had another paper-code mismatch: it shrank `train_steps` and `batch_size` for a quick test but still passed the full-run `training.diversity`, which the released dataset code rejects via an assertion.
+- Job `119c53d4-0dc` exposed the next runtime issue: Quinine rejects standalone negative values such as `-1` when they are passed as separate CLI tokens.
 
 ## Issues Fixed In This Turn
 
