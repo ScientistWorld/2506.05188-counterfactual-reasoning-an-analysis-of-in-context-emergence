@@ -176,3 +176,9 @@
 - Also removed stale `gpt2_standard` (MSE=82.7) from `scores.json` — came from broken evaluation using local scaffold, not ICCR code.
 - `python validate.py` now passes all checks. Scoring contract is clean. Method-agnostic separation verified.
 - Training job pending via action.yaml (resumes 10k-step checkpoint to 50k steps).
+
+### [2026-04-16] - core_claim (pending)
+- Fixed Python heredoc syntax error in `scripts/run.sh` (list comprehension bracket fix).
+- Verified both Python heredocs pass `python3 -m py_compile` with no errors.
+- Committed fix: run.sh + action.yaml. Set action.yaml to `submit`, 2 GPUs, milestone=core_claim.
+- Training resumes existing 114MB checkpoint (~10k steps) to 50k steps, then evaluates and writes proposed-method score to `scoring/scores.json`.
