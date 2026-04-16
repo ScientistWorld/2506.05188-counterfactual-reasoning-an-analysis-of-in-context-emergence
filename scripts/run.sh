@@ -16,14 +16,14 @@ echo "[$(date)] ICCR full training job starting..."
 echo "[$(date)] Using Python: ${PYTHON_BIN}"
 
 # Smoke test imports
-"${PYTHON_BIN}" - <<'PY'
+"${PYTHON_BIN}" - <<'PYEOF'
 import sys
 for p in ["/home/user/method/vendor", "/home/user/method/iccr/src", "/home/user/method", "/home/user"]:
     if p not in sys.path:
         sys.path.insert(0, p)
 import torch, numpy, yaml, munch
 print(f"torch={torch.__version__}, numpy={numpy.__version__}, yaml ok, munch ok")
-PY
+PYEOF
 
 # Configuration
 export CONFIG_PATH="${CONFIG_PATH:-/home/user/method/iccr/src/conf/counterfactual.yaml}"
@@ -76,8 +76,8 @@ for NP in 35 2 15 50; do
         --n_points ${NP} \
         --eval_steps 100 \
         --batch_size 64 \
-        --output_json /home/user/tmp/eval_${NP}pts.json \
-        --detail_json /home/user/tmp/eval_${NP}pts_detail.json
+        --output_json "/home/user/tmp/eval_${NP}pts.json" \
+        --detail_json "/home/user/tmp/eval_${NP}pts_detail.json"
 done
 
 echo "[$(date)] All evaluations complete."
@@ -85,10 +85,9 @@ echo "[$(date)] All evaluations complete."
 # Step 3: Build final scores.json with baselines
 echo "[$(date)] Building final scores.json..."
 
-"${PYTHON_BIN}" - <<'PY'
+"${PYTHON_BIN}" - <<'PYEOF'
 import json, os, glob, math, random
 
-# Compute baselines
 def evaluate_linear_baselines_numpy(n_points, n_samples, embedding_dim, constant_z, seed):
     rng = random.Random(seed)
     zero_losses, ols_losses = [], []
@@ -147,6 +146,6 @@ with open("/home/user/scoring/scores.json", "w") as f:
 
 print("Final scores.json:")
 print(json.dumps(scores, indent=2))
-PY
+PYEOF
 
 echo "[$(date)] Job complete."

@@ -1,3 +1,4 @@
-action: done
-milestone: none
-notes: "Verification complete. python validate.py passes. data/ and eval/ now tracked. Vendor stubs fixed. scores.json cleaned (baselines only). Training job pending via action.yaml."
+action: submit
+milestone: core_claim
+gpus: 2
+notes: "Resume training from 114MB ~10k-step checkpoint to 50k steps via run.sh. Train on ICCR official code (12L GPT-2, linear counterfactual). Evaluate and write proposed-method score to scoring/scores.json."
