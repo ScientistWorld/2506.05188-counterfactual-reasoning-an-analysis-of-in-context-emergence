@@ -17,3 +17,7 @@ Tests the same counterfactual prediction task with more factual examples in the 
 ## attention_ablation
 
 Compares two constrained candidate model classes on the same counterfactual prediction task. The experiment tests whether the component under study is necessary for strong prediction accuracy, with lower MSE indicating better counterfactual prediction.
+
+## depth_comparison
+
+Compares candidate model classes with different depth and parallel-width allocations on the same counterfactual prediction task. The experiment tests whether more sequential processing depth improves held-out counterfactual prediction.

@@ -39,5 +39,6 @@ These targets describe what future scientist agents should try to improve. The s
 ## Extended Targets
 
 - `attention_ablation` is now scored. It compares two constrained candidate classes on the same counterfactual prediction task and uses lower `mse` as the primary outcome.
-- `depth_comparison` and `nonlinear_extensions` remain part of the paper reference suite in `scoring/reference.json`.
+- `depth_comparison` is now scored for the reproduced variants present in `scoring/scores.json`. It compares candidate classes with different depth/head-count allocations on the same counterfactual prediction task and uses lower `mse` as the primary outcome.
+- `nonlinear_extensions` remains part of the paper reference suite in `scoring/reference.json`.
 - Reference-only experiments become scored gym targets only when reproduced results for them are present in `scoring/scores.json`.

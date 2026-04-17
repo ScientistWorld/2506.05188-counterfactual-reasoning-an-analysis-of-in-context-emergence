@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: secondary_claims**
+**Current: majority**
 
 ## Progress Log
 
@@ -244,3 +244,8 @@
 - Job `eb118520-835` was killed by Hive node reassignment while training the first depth-comparison variant; logs showed normal, finite losses rather than a method error.
 - A checkpoint for `official_full_8layer_1head_depth` was saved, so the next submission will resume that variant and train only the first two depth-comparison models.
 - The milestone remains `secondary_claims` until depth-comparison scores are written.
+
+### [2026-04-17 02:36] - majority
+- Job `a9405d81-78b` completed the first scored depth/head-count comparison using the released ICCR variants.
+- The 8-layer/1-head full Transformer achieved `mse=1.4943`, while the 4-layer/2-head full Transformer achieved `mse=1.8676`; both are above the paper reference curve, but the ordering supports the paper's depth comparison claim.
+- The canonical score file now covers the main task, context sweep, attention ablation, and depth comparison, so the milestone advances to `majority`.

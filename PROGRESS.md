@@ -2,7 +2,7 @@
 
 ## Status
 
-Current state: `secondary_claims`
+Current state: `majority`
 
 ## What Works
 
@@ -17,6 +17,7 @@ Current state: `secondary_claims`
 - Job `66bf159a-c74` evaluated the same official checkpoint across 20, 35, and 50 in-context examples.
 - Job `d257c12a-668` trained and evaluated the released attention-only and MLP-only ablation variants.
 - Job `eb118520-835` started the released depth/head-count ablation but was orphaned by Hive during the first variant; the partial checkpoint was saved and can be resumed.
+- Job `a9405d81-78b` resumed and completed the first two released depth/head-count comparison variants.
 
 ## Results Achieved
 
@@ -59,7 +60,16 @@ Attention ablation from job `d257c12a-668`:
 | `ao_8layer_1head` | 5.0213 | 1.6137 | Learns useful counterfactual prediction |
 | `mlp_only` | 170.1481 | 5.1367 | Near variance-level error |
 
-The attention-only variant is about 34x lower MSE than the MLP-only variant. This supports the paper's secondary attention-ablation claim, so the current milestone is `secondary_claims`.
+The attention-only variant is about 34x lower MSE than the MLP-only variant. This supports the paper's secondary attention-ablation claim and established the `secondary_claims` milestone before the depth comparison run.
+
+Depth comparison from job `a9405d81-78b`:
+
+| Method | MSE | log MSE | Status |
+| --- | ---: | ---: | --- |
+| `full_8layer_1head` | 1.4943 | 0.4016 | Better of the two scored full variants |
+| `full_4layer_2head` | 1.8676 | 0.6247 | Weaker than the deeper full variant |
+
+The 8-layer/1-head full Transformer has about 20% lower MSE than the 4-layer/2-head full Transformer. The absolute values remain far above the visually extracted paper numbers, but the ordering supports the depth comparison claim and brings the reproduction to `majority` coverage.
 
 ## Issues Encountered
 
@@ -69,12 +79,11 @@ The attention-only variant is about 34x lower MSE than the MLP-only variant. Thi
 - The 200k continuation was interrupted by cluster node reassignment before evaluation. This is an infrastructure interruption, not evidence that the paper method failed.
 - The current official learned score supports the primary claim but does not numerically match the paper's reported curve, likely because this reproduction follows a longer training horizon and still has limited replicated settings.
 - The ablation job initially left `log_mse` undeclared for non-primary experiments in `reference.json`; this turn declares it as a zero-weight diagnostic to keep method outputs and scoring validation aligned.
-- The first depth-comparison job was killed by cluster node reassignment while losses were finite. To fit better within transient scheduler windows, `scripts/run.sh` now accepts a `DEPTH_VARIANTS` subset and defaults to the first two depth variants.
+- The first depth-comparison job was killed by cluster node reassignment while losses were finite. The resumed subset completed successfully, and `scripts/run.sh` now accepts a `DEPTH_VARIANTS` subset so the remaining variants can be run in smaller jobs.
 
 ## What Remains
 
-- Train and evaluate the released depth/head-count ablation variants for the paper's depth comparison.
-- If the depth comparison shows better performance for deeper variants, promote the milestone to `majority`.
+- Train and evaluate the remaining released depth/head-count ablation variants for broader depth-comparison coverage.
 - If budget remains after that, expand to a non-linear function extension.
 
 ## Deviations From Paper
@@ -83,4 +92,4 @@ The attention-only variant is about 34x lower MSE than the MLP-only variant. Thi
 - The successful core-claim run extended the training horizon to a 260k target, longer than the paper's main reported setting. This was needed because the reproduced 50k-179k checkpoints did not yet beat OLS, while the algorithm, data generator, and model configuration stayed aligned with the released ICCR code.
 - The context-length sweep reused the same 260k-target checkpoint rather than changing the method.
 - The attention ablation trained the paper's released attention-only and MLP-only variants for 100k target steps each. This uses a longer target than the paper's visually reported 50k-step ablation curve because the reproduced main checkpoint needed a longer training horizon to beat OLS.
-- The next job resumes the same 100k target for the first two released depth/head-count ablation variants (`full_8layer_1head` and `full_4layer_2head`).
+- The first scored depth comparison covers the first two released full-transformer variants (`full_8layer_1head` and `full_4layer_2head`) at a 100k target. The next job continues the same target for `full_2layer_4head` and `full_1layer_8head`.
