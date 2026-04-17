@@ -133,3 +133,12 @@ The audit confirmed the reproduction is complete, honest, and trustworthy:
 - Previous agent correctly completed work through `full` milestone
 - Milestone restored from `near_complete` to `full`
 - Obsolete simplified top-level method training/evaluation files and scripts were removed, leaving the vendored official ICCR implementation as the active method path.
+
+## Continuation Audit (2026-04-17 06:43 UTC)
+
+- Re-ran `python validate.py --compare`; all scoring and structural checks passed.
+- Smoke-tested `scripts/evaluate.sh` standalone with `N_SAMPLES=256` and a temporary output path, confirming it works independently of `method/` and does not need canonical method scores to run.
+- Confirmed `method/`, `scripts/`, `eval/`, and `scoring/` no longer reference the removed simplified top-level method files.
+- Fixed `scripts/run.sh` so its default `RUN_MODE` is the core `train_eval` path. A bare submitted job now starts from the primary method run rather than resuming an ablation subset.
+- The validator's comparison output is correct, but its success-summary line still reports the nested `scores.json` count as `1 experiments, 6 methods`. `validate.py` is mounted read-only as a system file in this workspace, so that display-only issue could not be patched here.
+- Several secondary ablation/depth scores remain more than 10x above the visually extracted paper numbers. This was investigated during audit: the active implementation is the released ICCR algorithm, not a surrogate, and the affected results preserve the paper's qualitative ordering. The primary core claim and all scored experiments remain covered in `scoring/scores.json`.

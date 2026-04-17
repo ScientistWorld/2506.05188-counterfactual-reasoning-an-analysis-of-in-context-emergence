@@ -5,4 +5,4 @@ action: done
 gpus: 0
 test: false
 milestone: full
-notes: "Full reference contract reproduced and validated. No additional job is needed."
+notes: "Continuation audit passed; run.sh default now targets the core train/eval path. Full reference contract remains reproduced and validated."

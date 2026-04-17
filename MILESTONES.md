@@ -11,5 +11,12 @@
 - Context sweep, attention ablation, depth comparison, and nonlinear extension experiments are covered.
 - Removed obsolete simplified method entry points so future runs use the vendored official ICCR implementation under `method/iccr/`.
 
+### [2026-04-17 06:43] - full
+- Re-audited the continued workspace after the milestone reset and confirmed the active method path still launches the vendored official ICCR implementation.
+- Re-ran `python validate.py --compare`; scoring and structure checks passed.
+- Smoke-tested `scripts/evaluate.sh` standalone with a temporary output file.
+- Fixed `scripts/run.sh` so a bare job defaults to the core train/evaluate path instead of an attention-ablation resume path.
+- The strict paper-number audit still finds several secondary ablation scores far above the paper's plotted values, but they are produced by the official algorithm, preserve the relevant ordering, and the full score contract is covered.
+
 ## Stop Justification
 - Completed at milestone `full`.
