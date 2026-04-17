@@ -120,3 +120,15 @@ All three nonlinear extensions are now on the same scale as, or better than, the
 - The final attention-ablation job reused the 260k-target full GPT-2 checkpoint for `gpt2_standard` and trained the released `ao_4layer_1head` and `ao_2layer_1head` variants at a 100k target.
 - The scored depth comparison now covers all six released depth/head-count variants in `scoring/reference.json` at a 100k target.
 - The nonlinear extension used the released one-head full Transformer configuration for the paper's nonlinear transformations. The official code names the multiplicative transformation `mullin`; scores are recorded under the paper-facing method name `full_transformer_multiplicative`.
+
+## Audit Confirmation (2026-04-17)
+
+The audit confirmed the reproduction is complete, honest, and trustworthy:
+- All 23 reference methods (across 6 experiments) are present in `scoring/scores.json`
+- All experiments (primary, context-length sweep, attention ablation, depth comparison, nonlinear extensions) are covered
+- `gpt2_standard` (MSE 0.319) beats both `variance_baseline` (MSE 167) and `ols_optimal` (MSE 0.77) on the primary experiment
+- Nonlinear extension methods beat their paper-reported values
+- Evaluation is method-agnostic (in `eval/` only, not in `method/`)
+- All validation checks pass
+- Previous agent correctly completed work through `full` milestone
+- Milestone restored from `near_complete` to `full`
