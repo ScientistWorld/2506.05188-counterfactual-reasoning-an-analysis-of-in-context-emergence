@@ -6,7 +6,12 @@
       "primary_metric": "mse",
       "metrics": {
         "mse": {"higher_is_better": false, "coefficient": -1.0},
-        "log_mse": {"higher_is_better": false, "coefficient": 0.0}
+        "log_mse": {"higher_is_better": false, "coefficient": 0.0},
+        "relative_mse_to_ols": {
+          "higher_is_better": false,
+          "coefficient": -0.3,
+          "description": "MSE divided by the OLS baseline MSE on the same slice, making context-length scores comparable across train/test draws."
+        }
       },
       "results": {
         "gpt2_standard": {
@@ -31,7 +36,12 @@
       "primary_metric": "mse",
       "metrics": {
         "mse": {"higher_is_better": false, "coefficient": -1.0},
-        "log_mse": {"higher_is_better": false, "coefficient": 0.0}
+        "log_mse": {"higher_is_better": false, "coefficient": 0.0},
+        "relative_mse_to_ols": {
+          "higher_is_better": false,
+          "coefficient": -0.3,
+          "description": "MSE divided by the OLS baseline MSE on the same slice, making context-length scores comparable across train/test draws."
+        }
       },
       "results": {
         "gpt2_standard": {
@@ -56,7 +66,12 @@
       "primary_metric": "mse",
       "metrics": {
         "mse": {"higher_is_better": false, "coefficient": -1.0},
-        "log_mse": {"higher_is_better": false, "coefficient": 0.0}
+        "log_mse": {"higher_is_better": false, "coefficient": 0.0},
+        "relative_mse_to_ols": {
+          "higher_is_better": false,
+          "coefficient": -0.3,
+          "description": "MSE divided by the OLS baseline MSE on the same slice, making context-length scores comparable across train/test draws."
+        }
       },
       "results": {
         "gpt2_standard": {
