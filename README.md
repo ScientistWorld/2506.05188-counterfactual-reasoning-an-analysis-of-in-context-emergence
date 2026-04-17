@@ -44,32 +44,30 @@ Each training example is a sequence:
 - `x^CF` is the counterfactual input
 - `y^CF` is the target counterfactual output
 
-## Data Generation (Linear Regression, Additive Noise)
+## Data Generation
 
-**SCM**: X := U_X, Y := β · X + U_Y
+The benchmark uses a synthetic structural regression task with additive noise:
 
-where:
-- U_X | θ ~ N(θ, I_E) (E-dimensional)
-- U_Y | θ ~ N(θ, I_E)
-- β | θ ~ N(θ, I_E)
-- X^CF ~ U([-6, 6]^E)
+```
+X := U_X
+Y := beta * X + U_Y
+```
 
-**Key property**: counterfactual target is y^CF = β · x^CF + U_Y = β · (x^CF - x_z) + y_z
+For each prompt, a latent vector `theta` defines the distribution of the observed examples. Inputs, additive noise, and regression coefficients are sampled conditionally on this latent vector, and the counterfactual query input is sampled independently from a bounded uniform range.
+
+The counterfactual target keeps the additive noise from the indexed factual observation while changing the input to `x^CF`.
 
 ## Problem Difficulty
 
-The task requires:
-1. Identifying the latent parameter θ from in-context examples
-2. Inferring the noise U_Y consistent with the observed (x_z, y_z)
-3. Computing the counterfactual prediction using the noise and new input
+The task requires using the factual examples in the prompt to infer the relationship governing the current sequence, then applying the indexed factual residual to the counterfactual query. Methods should solve the task from the visible prompt alone; they must not access generator internals at evaluation time.
 
 ## Evaluation Metric
 
 **Primary metric**: Mean Squared Error (MSE) on counterfactual predictions, log-transformed for readability. Lower is better.
 
-The baseline of predicting the constant mean yields MSE ≈ Var(y^CF) ≈ 169 (log ≈ 5.13).
+The baseline of predicting the constant mean yields MSE around the variance of the counterfactual targets, approximately 169 in the main benchmark.
 
-The estimated optimal MSE using OLS estimation ranges from ~0.47 to ~0.61 (for 30-50 in-context examples).
+A strong prompt-only regression baseline provides an additional comparison point across context lengths.
 
 ---
 
@@ -117,7 +115,7 @@ The model is trained autoregressively to predict the counterfactual target token
 
 ## Protocol
 
-1. **Train a model** on the synthetic counterfactual reasoning task (linear regression with additive noise)
+1. **Train a model or estimator** on the synthetic counterfactual reasoning task, or otherwise produce predictions using only the visible prompt
 2. **Evaluate** on held-out test sequences (6400 sequences from unseen θ distributions)
 3. **Compute MSE** between predicted counterfactual outputs and ground truth counterfactual outputs
 
@@ -131,8 +129,8 @@ The model is trained autoregressively to predict the counterfactual target token
 
 ## Test Set
 
-- 6400 sequences, each with a variable number of in-context examples (2 to 50)
-- Generated from unseen θ ~ U([-6, 6]^E) with β|θ ~ N(θ, I)
+- 6400 sequences per context-length setting in the default evaluator
+- Generated from held-out random seeds using the same benchmark distribution as training
 - Same generation process as training data
 - Report mean and std of MSE across all 6400 sequences
 
@@ -146,7 +144,7 @@ The model is trained autoregressively to predict the counterfactual target token
 
 ## Success Criteria
 
-A model demonstrating counterfactual reasoning should achieve MSE significantly below the theoretical variance (~169). The paper shows GPT-2 and other Transformers achieve low MSE with sufficient in-context examples.
+A successful method should achieve MSE significantly below the constant-mean reference and should remain competitive with the strong prompt-only regression baseline. Improvements should be reported through `scripts/evaluate.sh` so that future methods use the same metric contract.
 
 ---
 
@@ -1596,6 +1594,42 @@ GPU job 0279b0f6-5a0 completed. Results at n=35:
 - Smoke-tested `scripts/evaluate.sh` standalone with a temporary output file.
 - Fixed `scripts/run.sh` so a bare job defaults to the core train/evaluate path instead of an attention-ablation resume path.
 - The strict paper-number audit still finds several secondary ablation scores far above the paper's plotted values, but they are produced by the official algorithm, preserve the relevant ordering, and the full score contract is covered.
+
+</details>
+
+### Iteration 6: gpt-5.4 (verifier)
+- **Milestone**: `full` | **Status**: done
+- **Working time**: 11m | **GPU**: 0.0h
+- **Jobs**: 42 total (22 completed, 17 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-04-17 07:37] - full
+- Completed final verification of the `full` workspace.
+- Moved solution-side helper code out of `eval/` so the reusable evaluation package stays method-agnostic.
+- Tightened public problem and scoring documentation to avoid leaking the paper method to from-scratch scientist agents.
+- Added `relative_mse_to_ols` to canonical evaluation outputs and re-ran `python validate.py --compare`; all checks pass.
+
+### [2026-04-17 06:38] - full
+- Verified `scoring/reference.json` and `scoring/scores.json` with `python validate.py --compare`.
+- All 23 reference methods across 6 experiments are scored from the released ICCR method path or method-agnostic baselines.
+- Primary GPT-2 reproduction beats both variance and OLS comparators on the 35-example counterfactual regression task.
+- Context sweep, attention ablation, depth comparison, and nonlinear extension experiments are covered.
+- Removed obsolete simplified method entry points so future runs use the vendored official ICCR implementation under `method/iccr/`.
+
+### [2026-04-17 06:43] - full
+- Re-audited the continued workspace after the milestone reset and confirmed the active method path still launches the vendored official ICCR implementation.
+- Re-ran `python validate.py --compare`; scoring and structure checks passed.
+- Smoke-tested `scripts/evaluate.sh` standalone with a temporary output file.
+- Fixed `scripts/run.sh` so a bare job defaults to the core train/evaluate path instead of an attention-ablation resume path.
+- The strict paper-number audit still finds several secondary ablation scores far above the paper's plotted values, but they are produced by the official algorithm, preserve the relevant ordering, and the full score contract is covered.
+
+### [2026-04-17 07:04] - full
+- Re-checked the paper-method path with parallel sub-agent audits and local validation.
+- Confirmed the core reproduction still supports the central claim: the official GPT-2 ICCR checkpoint beats both OLS and variance baselines on the main 35-example counterfactual regression task.
+- Removed Python package installation from `environment/container.def`; `environment/setup.sh` now handles a missing `uv` binary inside the setup overlay.
+- Noted that root `README.md` and `manifest.json` are bind-mounted character devices in this harness and cannot be restored from inside the workspace.
 
 </details>
 
