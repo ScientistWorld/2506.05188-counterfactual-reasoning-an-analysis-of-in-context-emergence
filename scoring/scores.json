@@ -76,5 +76,15 @@
       "mse": 7.031482315063476,
       "log_mse": 1.9503975392376778
     }
+  },
+  "nonlinear_extensions": {
+    "full_transformer_tanh": {
+      "mse": 0.004747460673097521,
+      "log_mse": -5.350145377955988
+    },
+    "full_transformer_sigmoid": {
+      "mse": 0.0005456941045122221,
+      "log_mse": -7.513451804110283
+    }
   }
 }
