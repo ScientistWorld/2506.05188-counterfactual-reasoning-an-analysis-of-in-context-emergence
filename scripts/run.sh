@@ -5,7 +5,8 @@
 # 35-example setting. RUN_MODE=sweep_eval scores the latest checkpoint across
 # context lengths, which is useful after the core claim is established.
 # RUN_MODE=attention_ablation trains and scores the released attention-only
-# and MLP-only variants for the paper's attention ablation.
+# and MLP-only variants for the paper's attention ablation. ABLATION_VARIANTS
+# is a comma-separated subset from gpt2,ao8,ao4,ao2,mlp, or "all".
 # RUN_MODE=depth_comparison trains and scores released depth/head-count
 # variants. DEPTH_VARIANTS is a comma-separated subset, or "all".
 # RUN_MODE=nonlinear_extensions trains and scores the released full
@@ -44,7 +45,7 @@ export TRAIN_STEPS="${TRAIN_STEPS:-260000}"
 export SAVE_EVERY_STEPS="${SAVE_EVERY_STEPS:-1000}"
 export BATCH_SIZE="${BATCH_SIZE:-64}"
 export MODEL_N_DIMS="${MODEL_N_DIMS:-5}"
-export RUN_MODE="${RUN_MODE:-nonlinear_extensions}"
+export RUN_MODE="${RUN_MODE:-attention_ablation}"
 # The released dataset code asserts this identity for large diversity values.
 # For the paper's 50k-step run this equals 16,000,000; for continuation runs it
 # must scale with the active training horizon.
@@ -56,30 +57,39 @@ mkdir -p "${RUN_ROOT}" /home/user/tmp /home/user/scoring
 if [ "${RUN_MODE}" = "attention_ablation" ]; then
     ABLATION_TRAIN_STEPS="${ABLATION_TRAIN_STEPS:-100000}"
     ABLATION_DIVERSITY="${ABLATION_DIVERSITY:-$((ABLATION_TRAIN_STEPS * BATCH_SIZE * MODEL_N_DIMS))}"
+    ABLATION_VARIANTS="${ABLATION_VARIANTS:-gpt2,ao4,ao2}"
     ABLATION_JSONS=()
 
-    train_and_eval_ablation() {
-        local config_path="$1"
-        local run_id="$2"
-        local model_name="$3"
+    should_run_ablation_variant() {
+        local variant="$1"
+        if [ "${ABLATION_VARIANTS}" = "all" ]; then
+            return 0
+        fi
+        case ",${ABLATION_VARIANTS}," in
+            *,"${variant}",*) return 0 ;;
+            *) return 1 ;;
+        esac
+    }
+
+    append_ablation_json_once() {
+        local candidate="$1"
+        local existing
+        if [ ! -f "${candidate}" ]; then
+            return 0
+        fi
+        for existing in "${ABLATION_JSONS[@]}"; do
+            if [ "${existing}" = "${candidate}" ]; then
+                return 0
+            fi
+        done
+        ABLATION_JSONS+=("${candidate}")
+    }
+
+    eval_ablation_checkpoint() {
+        local run_id="$1"
+        local model_name="$2"
         local output_json="/home/user/tmp/${run_id}_attention_ablation.json"
         local detail_json="/home/user/tmp/${run_id}_attention_ablation_detail.json"
-
-        echo "[$(date)] Training ${model_name} with ${config_path} to ${ABLATION_TRAIN_STEPS} steps..."
-        "${PYTHON_BIN}" /home/user/method/launch_iccr.py /home/user/method/iccr/src/train.py \
-            --config "${config_path}" \
-            --out_dir "${RUN_ROOT}" \
-            --training.resume_id "${run_id}" \
-            --wandb.name "${run_id}" \
-            --wandb.project "iccr-reproduction" \
-            --wandb.entity "offline" \
-            --wandb.notes "Attention ablation reproduction for ICCR." \
-            --wandb.log_every_steps 50 \
-            --training.train_steps "${ABLATION_TRAIN_STEPS}" \
-            --training.save_every_steps "${SAVE_EVERY_STEPS}" \
-            --training.batch_size "${BATCH_SIZE}" \
-            --training.eval_steps "${EVAL_STEPS}" \
-            --training.diversity "${ABLATION_DIVERSITY}"
 
         if [ ! -f "${RUN_ROOT}/${run_id}/state.pt" ]; then
             echo "ERROR: No checkpoint at ${RUN_ROOT}/${run_id}/state.pt" >&2
@@ -96,14 +106,79 @@ if [ "${RUN_MODE}" = "attention_ablation" ]; then
             --batch_size 64 \
             --output_json "${output_json}" \
             --detail_json "${detail_json}"
-        ABLATION_JSONS+=("${output_json}")
+        append_ablation_json_once "${output_json}"
     }
 
-    train_and_eval_ablation "/home/user/method/iccr/src/conf/attentiononly.yaml" "official_ao_8layer_1head" "ao_8layer_1head"
-    train_and_eval_ablation "/home/user/method/iccr/src/conf/mlponly.yaml" "official_mlp_only" "mlp_only"
+    train_and_eval_ablation() {
+        local config_path="$1"
+        local run_id="$2"
+        local model_name="$3"
+        shift 3
+
+        echo "[$(date)] Training ${model_name} with ${config_path} to ${ABLATION_TRAIN_STEPS} steps..."
+        "${PYTHON_BIN}" /home/user/method/launch_iccr.py /home/user/method/iccr/src/train.py \
+            --config "${config_path}" \
+            --out_dir "${RUN_ROOT}" \
+            --training.resume_id "${run_id}" \
+            --wandb.name "${run_id}" \
+            --wandb.project "iccr-reproduction" \
+            --wandb.entity "offline" \
+            --wandb.notes "Attention ablation reproduction for ICCR." \
+            --wandb.log_every_steps 50 \
+            --training.train_steps "${ABLATION_TRAIN_STEPS}" \
+            --training.save_every_steps "${SAVE_EVERY_STEPS}" \
+            --training.batch_size "${BATCH_SIZE}" \
+            --training.eval_steps "${EVAL_STEPS}" \
+            --training.diversity "${ABLATION_DIVERSITY}" \
+            "$@"
+
+        eval_ablation_checkpoint "${run_id}" "${model_name}"
+    }
+
+    echo "[$(date)] Attention-ablation variant subset: ${ABLATION_VARIANTS}"
+    append_ablation_json_once "/home/user/tmp/official_gpt2_standard_main_attention_ablation.json"
+    append_ablation_json_once "/home/user/tmp/official_ao_8layer_1head_attention_ablation.json"
+    append_ablation_json_once "/home/user/tmp/official_ao_4layer_1head_attention_ablation.json"
+    append_ablation_json_once "/home/user/tmp/official_ao_2layer_1head_attention_ablation.json"
+    append_ablation_json_once "/home/user/tmp/official_mlp_only_attention_ablation.json"
+
+    ABLATION_MATCHED=0
+    if should_run_ablation_variant "gpt2"; then
+        ABLATION_MATCHED=1
+        eval_ablation_checkpoint "official_gpt2_standard_main" "gpt2_standard"
+    fi
+    if should_run_ablation_variant "ao8"; then
+        ABLATION_MATCHED=1
+        train_and_eval_ablation "/home/user/method/iccr/src/conf/attentiononly.yaml" "official_ao_8layer_1head" "ao_8layer_1head"
+    fi
+    if should_run_ablation_variant "ao4"; then
+        ABLATION_MATCHED=1
+        train_and_eval_ablation "/home/user/method/iccr/src/conf/attentiononly.yaml" "official_ao_4layer_1head" "ao_4layer_1head" \
+            --model.n_layer 4 \
+            --model.n_head 1
+    fi
+    if should_run_ablation_variant "ao2"; then
+        ABLATION_MATCHED=1
+        train_and_eval_ablation "/home/user/method/iccr/src/conf/attentiononly.yaml" "official_ao_2layer_1head" "ao_2layer_1head" \
+            --model.n_layer 2 \
+            --model.n_head 1
+    fi
+    if should_run_ablation_variant "mlp"; then
+        ABLATION_MATCHED=1
+        train_and_eval_ablation "/home/user/method/iccr/src/conf/mlponly.yaml" "official_mlp_only" "mlp_only"
+    fi
+
+    if [ "${ABLATION_MATCHED}" -eq 0 ]; then
+        echo "ERROR: ABLATION_VARIANTS='${ABLATION_VARIANTS}' did not match any known attention-ablation variant." >&2
+        exit 2
+    fi
+    if [ "${#ABLATION_JSONS[@]}" -eq 0 ]; then
+        echo "ERROR: no attention-ablation JSON outputs are available to merge." >&2
+        exit 2
+    fi
 
     COMBINED_JSON="/home/user/tmp/attention_ablation_with_context_scores.json"
-    "${PYTHON_BIN}" - "${COMBINED_JSON}" /home/user/scoring/scores.json /home/user/tmp/official_gpt2_standard_main_context_sweep.json "${ABLATION_JSONS[@]}" <<'PY'
+    "${PYTHON_BIN}" - "${COMBINED_JSON}" /home/user/scoring/scores.json "${ABLATION_JSONS[@]}" <<'PY'
 import json
 import sys
 from pathlib import Path

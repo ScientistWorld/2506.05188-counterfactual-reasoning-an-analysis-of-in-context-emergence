@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: majority**
+**Current: near_complete**
 
 ## Progress Log
 
@@ -269,3 +269,8 @@
 - Job `0ad5cc53-94c` resumed the released sigmoid nonlinear extension and completed the 100k target without errors.
 - Canonical scoring now includes `nonlinear_extensions -> full_transformer_tanh` with `mse=0.004747` and `full_transformer_sigmoid` with `mse=0.000546`.
 - The milestone remains `majority` because the multiplicative nonlinear reference is still missing; the next submission trains and scores that final nonlinear variant.
+
+### [2026-04-17 05:15] - near_complete
+- Job `0be7c6e5-c0d` completed the released multiplicative nonlinear extension using the official `mullin` transformation.
+- The nonlinear extension experiment now covers all three reference methods: tanh `mse=0.004747`, sigmoid `mse=0.000546`, and multiplicative `mse=0.011593`.
+- Coverage advances to `near_complete`; the remaining gap is the smaller attention-ablation reference entries, which the next submission targets directly.

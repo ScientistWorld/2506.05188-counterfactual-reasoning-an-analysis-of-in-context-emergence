@@ -1,5 +1,5 @@
 action: submit
-milestone: majority
+milestone: near_complete
 gpus: 1
 test: false
-notes: "Nonlinear tanh and sigmoid are now canonical (MSE=0.004747 and 0.000546). Next job trains the remaining multiplicative/mullin nonlinear variant and merges it with the existing nonlinear outputs through scripts/evaluate.sh."
+notes: "Nonlinear extensions are complete, including multiplicative MSE=0.011593. Next job fills the remaining attention-ablation reference entries: gpt2_standard eval plus AO 4-layer/1-head and AO 2-layer/1-head training/evaluation."
