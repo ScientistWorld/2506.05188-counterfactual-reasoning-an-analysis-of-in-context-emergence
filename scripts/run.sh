@@ -11,7 +11,8 @@
 # RUN_MODE=nonlinear_extensions trains and scores the released full
 # Transformer on the paper's tanh, sigmoid, and multiplicative SCM variants.
 # NONLINEAR_VARIANTS is a comma-separated subset from tanh,sigmoid,multiplicative,
-# or "all".
+# or "all". The default is a single unfinished variant so resumed jobs fit the
+# one-hour scheduler window; set NONLINEAR_VARIANTS=all only for longer runs.
 
 set -euo pipefail
 
@@ -265,7 +266,7 @@ fi
 if [ "${RUN_MODE}" = "nonlinear_extensions" ]; then
     NONLINEAR_TRAIN_STEPS="${NONLINEAR_TRAIN_STEPS:-100000}"
     NONLINEAR_DIVERSITY="${NONLINEAR_DIVERSITY:-$((NONLINEAR_TRAIN_STEPS * BATCH_SIZE * MODEL_N_DIMS))}"
-    NONLINEAR_VARIANTS="${NONLINEAR_VARIANTS:-all}"
+    NONLINEAR_VARIANTS="${NONLINEAR_VARIANTS:-sigmoid}"
     NONLINEAR_JSONS=()
 
     should_run_nonlinear_variant() {
@@ -277,6 +278,20 @@ if [ "${RUN_MODE}" = "nonlinear_extensions" ]; then
             *,"${variant}",*) return 0 ;;
             *) return 1 ;;
         esac
+    }
+
+    append_nonlinear_json_once() {
+        local candidate="$1"
+        local existing
+        if [ ! -f "${candidate}" ]; then
+            return 0
+        fi
+        for existing in "${NONLINEAR_JSONS[@]}"; do
+            if [ "${existing}" = "${candidate}" ]; then
+                return 0
+            fi
+        done
+        NONLINEAR_JSONS+=("${candidate}")
     }
 
     train_and_eval_nonlinear() {
@@ -320,22 +335,37 @@ if [ "${RUN_MODE}" = "nonlinear_extensions" ]; then
             --batch_size 64 \
             --output_json "${output_json}" \
             --detail_json "${detail_json}"
-        NONLINEAR_JSONS+=("${output_json}")
+        append_nonlinear_json_once "${output_json}"
     }
 
     echo "[$(date)] Nonlinear variant subset: ${NONLINEAR_VARIANTS}"
+    # Preserve completed nonlinear scores from earlier interrupted jobs. This
+    # lets each follow-up job resume one variant without discarding previous
+    # method outputs when rebuilding the canonical score file.
+    append_nonlinear_json_once "/home/user/tmp/official_full_8layer_1head_tanh_nonlinear_extensions.json"
+    append_nonlinear_json_once "/home/user/tmp/official_full_8layer_1head_sigmoid_nonlinear_extensions.json"
+    append_nonlinear_json_once "/home/user/tmp/official_full_8layer_1head_multiplicative_nonlinear_extensions.json"
+
+    NONLINEAR_MATCHED=0
     if should_run_nonlinear_variant "tanh"; then
+        NONLINEAR_MATCHED=1
         train_and_eval_nonlinear "official_full_8layer_1head_tanh" "full_transformer_tanh" "tanh"
     fi
     if should_run_nonlinear_variant "sigmoid"; then
+        NONLINEAR_MATCHED=1
         train_and_eval_nonlinear "official_full_8layer_1head_sigmoid" "full_transformer_sigmoid" "sigmoid"
     fi
     if should_run_nonlinear_variant "multiplicative"; then
+        NONLINEAR_MATCHED=1
         train_and_eval_nonlinear "official_full_8layer_1head_multiplicative" "full_transformer_multiplicative" "mullin"
     fi
 
-    if [ "${#NONLINEAR_JSONS[@]}" -eq 0 ]; then
+    if [ "${NONLINEAR_MATCHED}" -eq 0 ]; then
         echo "ERROR: NONLINEAR_VARIANTS='${NONLINEAR_VARIANTS}' did not match any known nonlinear variant." >&2
+        exit 2
+    fi
+    if [ "${#NONLINEAR_JSONS[@]}" -eq 0 ]; then
+        echo "ERROR: no nonlinear extension JSON outputs are available to merge." >&2
         exit 2
     fi
 

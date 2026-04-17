@@ -2,4 +2,4 @@ action: submit
 milestone: majority
 gpus: 1
 test: false
-notes: "Depth comparison now covers all six reference variants, including AO 8L/1H MSE=5.0129 and AO 4L/2H MSE=7.0315. Next job runs the released one-head full Transformer on tanh, sigmoid, and multiplicative nonlinear SCMs at a 100k target and merges them into nonlinear_extensions."
+notes: "Previous nonlinear job completed tanh (MSE=0.004747) and timed out while sigmoid was stable at about 41k/100k steps. Next job resumes sigmoid only, reuses the existing tanh method JSON, and merges both nonlinear scores through scripts/evaluate.sh."

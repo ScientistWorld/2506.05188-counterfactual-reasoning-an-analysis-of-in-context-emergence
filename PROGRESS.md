@@ -20,6 +20,7 @@ Current state: `majority`
 - Job `a9405d81-78b` resumed and completed the first two released depth/head-count comparison variants.
 - Job `f22d3077-882` completed the remaining two full-transformer depth/head-count variants.
 - Job `3a37976c-aed` completed the remaining two attention-only depth/head-count comparison variants.
+- Job `6ef83037-e09` completed and evaluated the released tanh nonlinear extension, then timed out while the sigmoid variant was still training with stable losses.
 
 ## Results Achieved
 
@@ -77,6 +78,15 @@ Depth comparison from jobs `a9405d81-78b`, `f22d3077-882`, and `3a37976c-aed`:
 
 The reproduced depth sweep now covers every method listed in the reference depth experiment. Deeper variants produce lower MSE within both the full and attention-only families at the same 100k target. The absolute values remain far above the visually extracted paper numbers, but the ordering supports the depth comparison claim and keeps the reproduction at `majority` coverage while the nonlinear extension experiment remains unscored.
 
+Partial nonlinear extension from job `6ef83037-e09`:
+
+| Method | MSE | log MSE | Status |
+| --- | ---: | ---: | --- |
+| `full_transformer_tanh` | 0.004747 | -5.3501 | Completed method output in `tmp/`, not yet merged into canonical scores |
+| `full_transformer_sigmoid` | pending | pending | Stable at about 41k/100k target steps when the one-hour job timed out |
+
+The tanh nonlinear extension is already on the same scale as the paper's reported nonlinear results. The next job splits the remaining work by variant so `scripts/evaluate.sh` can merge the completed tanh output and the resumed sigmoid output into `scoring/scores.json`.
+
 ## Issues Encountered
 
 - Earlier inherited local code leaked the target token and produced invalid learned scores; those stale results were removed.
@@ -87,10 +97,11 @@ The reproduced depth sweep now covers every method listed in the reference depth
 - The ablation job initially left `log_mse` undeclared for non-primary experiments in `reference.json`; this turn declares it as a zero-weight diagnostic to keep method outputs and scoring validation aligned.
 - The first depth-comparison job was killed by cluster node reassignment while losses were finite. The resumed subset completed successfully, and `scripts/run.sh` now accepts a `DEPTH_VARIANTS` subset so the remaining variants can be run in smaller jobs.
 - The depth-comparison values are directionally aligned but much higher than the paper's reported scale, so higher milestones should depend on broader coverage and, if budget allows, longer or better-converged runs rather than on these short 100k ablations alone.
+- The first nonlinear-extension job exceeded the one-hour scheduler window after completing tanh and reaching about 41k sigmoid steps. The run script now defaults nonlinear continuation to a single unfinished variant and preserves existing nonlinear JSON outputs before rebuilding canonical scores.
 
 ## What Remains
 
-- Train and evaluate the nonlinear extension experiment for `tanh`, `sigmoid`, and multiplicative structural equations.
+- Merge the completed tanh nonlinear-extension score, resume and evaluate sigmoid, then train and evaluate the multiplicative structural equation variant.
 - If budget remains after nonlinear coverage, fill in the smaller attention-ablation entries (`ao_4layer_1head` and `ao_2layer_1head`) that are still present only in `scoring/reference.json`.
 
 ## Deviations From Paper

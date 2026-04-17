@@ -259,3 +259,8 @@
 - Job `3a37976c-aed` completed the remaining attention-only depth variants for the released depth/head-count comparison.
 - The depth comparison now covers every method listed for that experiment in `scoring/reference.json`: full variants at `mse=1.4943`, `1.8676`, `2.3436`, and `3.0096`, plus attention-only variants at `mse=5.0129` and `7.0315`.
 - Coverage remains `majority` rather than `near_complete` because the nonlinear extension experiment is still unscored; the next submission runs the official nonlinear transformations.
+
+### [2026-04-17 04:30] - majority
+- Job `6ef83037-e09` completed the released tanh nonlinear extension before timing out while training the sigmoid variant.
+- The tanh full Transformer scored `mse=0.004747` and `log_mse=-5.3501`, which is in line with the paper's nonlinear-extension scale for that transformation.
+- Sigmoid training was stable at about 41k of 100k target steps when the scheduler killed the job after one hour, so the next submission resumes only sigmoid and reuses the completed tanh JSON when rebuilding canonical scores.
