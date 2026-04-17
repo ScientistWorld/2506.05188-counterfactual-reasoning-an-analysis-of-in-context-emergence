@@ -5,4 +5,4 @@ action: done
 gpus: 0
 test: false
 milestone: full
-notes: "Designer split complete: seed-split train/test evaluators with 3 relative-MSE metrics; generated scores_train.json and scores_test.json. OLS MSE train/test deltas are -0.0157, -0.0163, -0.0029 for 20/35/50 contexts; gpt2 relative-MSE deltas are +0.0031, +0.0084, +0.0043."
+notes: "Packaging audit complete: no external artifacts required; download.sh and path checks are fresh-clone safe."
