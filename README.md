@@ -1513,4 +1513,7 @@ GPU job 0279b0f6-5a0 completed. Results at n=35:
 
 # Reproduction Milestones
 
-**Current: full**
+**Current: near_complete**
+
+## Stop Justification
+- Completed at milestone `near_complete`.
