@@ -85,6 +85,10 @@
     "full_transformer_sigmoid": {
       "mse": 0.0005456941045122221,
       "log_mse": -7.513451804110283
+    },
+    "full_transformer_multiplicative": {
+      "mse": 0.011593403834849596,
+      "log_mse": -4.457318968905137
     }
   }
 }
