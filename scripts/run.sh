@@ -8,6 +8,10 @@
 # and MLP-only variants for the paper's attention ablation.
 # RUN_MODE=depth_comparison trains and scores released depth/head-count
 # variants. DEPTH_VARIANTS is a comma-separated subset, or "all".
+# RUN_MODE=nonlinear_extensions trains and scores the released full
+# Transformer on the paper's tanh, sigmoid, and multiplicative SCM variants.
+# NONLINEAR_VARIANTS is a comma-separated subset from tanh,sigmoid,multiplicative,
+# or "all".
 
 set -euo pipefail
 
@@ -39,7 +43,7 @@ export TRAIN_STEPS="${TRAIN_STEPS:-260000}"
 export SAVE_EVERY_STEPS="${SAVE_EVERY_STEPS:-1000}"
 export BATCH_SIZE="${BATCH_SIZE:-64}"
 export MODEL_N_DIMS="${MODEL_N_DIMS:-5}"
-export RUN_MODE="${RUN_MODE:-depth_comparison}"
+export RUN_MODE="${RUN_MODE:-nonlinear_extensions}"
 # The released dataset code asserts this identity for large diversity values.
 # For the paper's 50k-step run this equals 16,000,000; for continuation runs it
 # must scale with the active training horizon.
@@ -258,6 +262,121 @@ PY
     exit 0
 fi
 
+if [ "${RUN_MODE}" = "nonlinear_extensions" ]; then
+    NONLINEAR_TRAIN_STEPS="${NONLINEAR_TRAIN_STEPS:-100000}"
+    NONLINEAR_DIVERSITY="${NONLINEAR_DIVERSITY:-$((NONLINEAR_TRAIN_STEPS * BATCH_SIZE * MODEL_N_DIMS))}"
+    NONLINEAR_VARIANTS="${NONLINEAR_VARIANTS:-all}"
+    NONLINEAR_JSONS=()
+
+    should_run_nonlinear_variant() {
+        local variant="$1"
+        if [ "${NONLINEAR_VARIANTS}" = "all" ]; then
+            return 0
+        fi
+        case ",${NONLINEAR_VARIANTS}," in
+            *,"${variant}",*) return 0 ;;
+            *) return 1 ;;
+        esac
+    }
+
+    train_and_eval_nonlinear() {
+        local run_id="$1"
+        local model_name="$2"
+        local transformation="$3"
+        local output_json="/home/user/tmp/${run_id}_nonlinear_extensions.json"
+        local detail_json="/home/user/tmp/${run_id}_nonlinear_extensions_detail.json"
+
+        echo "[$(date)] Training ${model_name} with transformation=${transformation} to ${NONLINEAR_TRAIN_STEPS} steps..."
+        "${PYTHON_BIN}" /home/user/method/launch_iccr.py /home/user/method/iccr/src/train.py \
+            --config "/home/user/method/iccr/src/conf/one_head.yaml" \
+            --out_dir "${RUN_ROOT}" \
+            --training.resume_id "${run_id}" \
+            --wandb.name "${run_id}" \
+            --wandb.project "iccr-reproduction" \
+            --wandb.entity "offline" \
+            --wandb.notes "Nonlinear extension reproduction for ICCR." \
+            --wandb.log_every_steps 50 \
+            --training.train_steps "${NONLINEAR_TRAIN_STEPS}" \
+            --training.save_every_steps "${SAVE_EVERY_STEPS}" \
+            --training.batch_size "${BATCH_SIZE}" \
+            --training.eval_steps "${EVAL_STEPS}" \
+            --training.diversity "${NONLINEAR_DIVERSITY}" \
+            --training.transformation "${transformation}" \
+            --model.n_layer 8 \
+            --model.n_head 1
+
+        if [ ! -f "${RUN_ROOT}/${run_id}/state.pt" ]; then
+            echo "ERROR: No checkpoint at ${RUN_ROOT}/${run_id}/state.pt" >&2
+            exit 1
+        fi
+
+        echo "[$(date)] Evaluating ${model_name} on nonlinear_extensions..."
+        "${PYTHON_BIN}" /home/user/method/launch_iccr.py /home/user/method/iccr_eval_official.py \
+            --run_dir "${RUN_ROOT}/${run_id}" \
+            --experiment "nonlinear_extensions" \
+            --model_name "${model_name}" \
+            --n_points 35 \
+            --eval_steps 100 \
+            --batch_size 64 \
+            --output_json "${output_json}" \
+            --detail_json "${detail_json}"
+        NONLINEAR_JSONS+=("${output_json}")
+    }
+
+    echo "[$(date)] Nonlinear variant subset: ${NONLINEAR_VARIANTS}"
+    if should_run_nonlinear_variant "tanh"; then
+        train_and_eval_nonlinear "official_full_8layer_1head_tanh" "full_transformer_tanh" "tanh"
+    fi
+    if should_run_nonlinear_variant "sigmoid"; then
+        train_and_eval_nonlinear "official_full_8layer_1head_sigmoid" "full_transformer_sigmoid" "sigmoid"
+    fi
+    if should_run_nonlinear_variant "multiplicative"; then
+        train_and_eval_nonlinear "official_full_8layer_1head_multiplicative" "full_transformer_multiplicative" "mullin"
+    fi
+
+    if [ "${#NONLINEAR_JSONS[@]}" -eq 0 ]; then
+        echo "ERROR: NONLINEAR_VARIANTS='${NONLINEAR_VARIANTS}' did not match any known nonlinear variant." >&2
+        exit 2
+    fi
+
+    COMBINED_JSON="/home/user/tmp/nonlinear_extensions_with_previous_scores.json"
+    "${PYTHON_BIN}" - "${COMBINED_JSON}" /home/user/scoring/scores.json "${NONLINEAR_JSONS[@]}" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+
+def deep_merge(base, extra):
+    for experiment, methods in extra.items():
+        base.setdefault(experiment, {})
+        for method, metrics in methods.items():
+            base[experiment].setdefault(method, {})
+            base[experiment][method].update(metrics)
+    return base
+
+
+out_path = Path(sys.argv[1])
+payload = {}
+for raw_path in sys.argv[2:]:
+    path = Path(raw_path)
+    if not path.exists():
+        continue
+    with open(path, "r") as f:
+        payload = deep_merge(payload, json.load(f))
+
+out_path.parent.mkdir(parents=True, exist_ok=True)
+with open(out_path, "w") as f:
+    json.dump(payload, f, indent=2)
+    f.write("\n")
+print(json.dumps(payload, indent=2))
+PY
+
+    echo "[$(date)] Building scores.json with previous scores plus nonlinear extension scores..."
+    bash /home/user/scripts/evaluate.sh "${COMBINED_JSON}" /home/user/scoring/scores.json
+    echo "[$(date)] Nonlinear extensions job complete."
+    exit 0
+fi
+
 if [ "${RUN_MODE}" = "train_eval" ]; then
     # Step 1: Training (resumes from existing partial checkpoint if available)
     echo "[$(date)] Starting/resuming training to ${TRAIN_STEPS} steps, batch_size=${BATCH_SIZE}, diversity=${DIVERSITY}"
@@ -285,7 +404,7 @@ elif [ "${RUN_MODE}" = "evaluate" ]; then
 elif [ "${RUN_MODE}" = "sweep_eval" ]; then
     echo "[$(date)] RUN_MODE=sweep_eval: scoring the latest existing checkpoint across context lengths."
 else
-    echo "ERROR: RUN_MODE must be 'train_eval', 'evaluate', 'sweep_eval', 'attention_ablation', or 'depth_comparison', got '${RUN_MODE}'" >&2
+    echo "ERROR: RUN_MODE must be 'train_eval', 'evaluate', 'sweep_eval', 'attention_ablation', 'depth_comparison', or 'nonlinear_extensions', got '${RUN_MODE}'" >&2
     exit 2
 fi
 

@@ -19,6 +19,7 @@ Current state: `majority`
 - Job `eb118520-835` started the released depth/head-count ablation but was orphaned by Hive during the first variant; the partial checkpoint was saved and can be resumed.
 - Job `a9405d81-78b` resumed and completed the first two released depth/head-count comparison variants.
 - Job `f22d3077-882` completed the remaining two full-transformer depth/head-count variants.
+- Job `3a37976c-aed` completed the remaining two attention-only depth/head-count comparison variants.
 
 ## Results Achieved
 
@@ -63,7 +64,7 @@ Attention ablation from job `d257c12a-668`:
 
 The attention-only variant is about 34x lower MSE than the MLP-only variant. This supports the paper's secondary attention-ablation claim and established the `secondary_claims` milestone before the depth comparison run.
 
-Full-transformer depth comparison from jobs `a9405d81-78b` and `f22d3077-882`:
+Depth comparison from jobs `a9405d81-78b`, `f22d3077-882`, and `3a37976c-aed`:
 
 | Method | MSE | log MSE | Status |
 | --- | ---: | ---: | --- |
@@ -71,8 +72,10 @@ Full-transformer depth comparison from jobs `a9405d81-78b` and `f22d3077-882`:
 | `full_4layer_2head` | 1.8676 | 0.6247 | Weaker than 8-layer |
 | `full_2layer_4head` | 2.3436 | 0.8517 | Weaker than 4-layer |
 | `full_1layer_8head` | 3.0096 | 1.1018 | Weakest reproduced full-depth variant |
+| `ao_8layer_1head` | 5.0129 | 1.6120 | Better reproduced attention-only depth variant |
+| `ao_4layer_2head` | 7.0315 | 1.9504 | Weaker reproduced attention-only depth variant |
 
-The full-transformer depth sweep is monotonic: deeper variants produce lower MSE at the same 100k target. The absolute values remain far above the visually extracted paper numbers, but the ordering supports the depth comparison claim and keeps the reproduction at `majority` coverage.
+The reproduced depth sweep now covers every method listed in the reference depth experiment. Deeper variants produce lower MSE within both the full and attention-only families at the same 100k target. The absolute values remain far above the visually extracted paper numbers, but the ordering supports the depth comparison claim and keeps the reproduction at `majority` coverage while the nonlinear extension experiment remains unscored.
 
 ## Issues Encountered
 
@@ -83,11 +86,12 @@ The full-transformer depth sweep is monotonic: deeper variants produce lower MSE
 - The current official learned score supports the primary claim but does not numerically match the paper's reported curve, likely because this reproduction follows a longer training horizon and still has limited replicated settings.
 - The ablation job initially left `log_mse` undeclared for non-primary experiments in `reference.json`; this turn declares it as a zero-weight diagnostic to keep method outputs and scoring validation aligned.
 - The first depth-comparison job was killed by cluster node reassignment while losses were finite. The resumed subset completed successfully, and `scripts/run.sh` now accepts a `DEPTH_VARIANTS` subset so the remaining variants can be run in smaller jobs.
+- The depth-comparison values are directionally aligned but much higher than the paper's reported scale, so higher milestones should depend on broader coverage and, if budget allows, longer or better-converged runs rather than on these short 100k ablations alone.
 
 ## What Remains
 
-- Train and evaluate the remaining attention-only depth/head-count variants for broader depth-comparison coverage.
-- If budget remains after that, expand to a non-linear function extension.
+- Train and evaluate the nonlinear extension experiment for `tanh`, `sigmoid`, and multiplicative structural equations.
+- If budget remains after nonlinear coverage, fill in the smaller attention-ablation entries (`ao_4layer_1head` and `ao_2layer_1head`) that are still present only in `scoring/reference.json`.
 
 ## Deviations From Paper
 
@@ -95,4 +99,5 @@ The full-transformer depth sweep is monotonic: deeper variants produce lower MSE
 - The successful core-claim run extended the training horizon to a 260k target, longer than the paper's main reported setting. This was needed because the reproduced 50k-179k checkpoints did not yet beat OLS, while the algorithm, data generator, and model configuration stayed aligned with the released ICCR code.
 - The context-length sweep reused the same 260k-target checkpoint rather than changing the method.
 - The attention ablation trained the paper's released attention-only and MLP-only variants for 100k target steps each. This uses a longer target than the paper's visually reported 50k-step ablation curve because the reproduced main checkpoint needed a longer training horizon to beat OLS.
-- The scored depth comparison now covers all four released full-transformer depth/head-count variants at a 100k target. The next job continues the same target for the released attention-only depth variants (`ao_8layer_1head` and `ao_4layer_2head`).
+- The scored depth comparison now covers all six released depth/head-count variants in `scoring/reference.json` at a 100k target.
+- The next job uses the released one-head full Transformer configuration for the paper's nonlinear transformations. The official code names the multiplicative transformation `mullin`; scores will be recorded under the paper-facing method name `full_transformer_multiplicative`.

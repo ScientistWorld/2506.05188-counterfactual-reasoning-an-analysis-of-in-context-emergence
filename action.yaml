@@ -2,4 +2,4 @@ action: submit
 milestone: majority
 gpus: 1
 test: false
-notes: "Full-transformer depth sweep is now monotonic: 8L/1H MSE=1.4943, 4L/2H=1.8676, 2L/4H=2.3436, 1L/8H=3.0096. Next job scores the remaining attention-only depth variants ao_8layer_1head and ao_4layer_2head at the same 100k target."
+notes: "Depth comparison now covers all six reference variants, including AO 8L/1H MSE=5.0129 and AO 4L/2H MSE=7.0315. Next job runs the released one-head full Transformer on tanh, sigmoid, and multiplicative nonlinear SCMs at a 100k target and merges them into nonlinear_extensions."

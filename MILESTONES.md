@@ -254,3 +254,8 @@
 - Job `f22d3077-882` completed the remaining full-Transformer depth variants at the same 100k target.
 - The full-model depth ordering is now monotonic in the reproduced scores: `full_8layer_1head` at `mse=1.4943`, `full_4layer_2head` at `mse=1.8676`, `full_2layer_4head` at `mse=2.3436`, and `full_1layer_8head` at `mse=3.0096`.
 - The milestone remains `majority`; the next submission targets the attention-only depth variants needed to broaden the same comparison.
+
+### [2026-04-17 03:25] - majority
+- Job `3a37976c-aed` completed the remaining attention-only depth variants for the released depth/head-count comparison.
+- The depth comparison now covers every method listed for that experiment in `scoring/reference.json`: full variants at `mse=1.4943`, `1.8676`, `2.3436`, and `3.0096`, plus attention-only variants at `mse=5.0129` and `7.0315`.
+- Coverage remains `majority` rather than `near_complete` because the nonlinear extension experiment is still unscored; the next submission runs the official nonlinear transformations.
