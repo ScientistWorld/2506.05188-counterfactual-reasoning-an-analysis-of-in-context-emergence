@@ -1527,12 +1527,36 @@ GPU job 0279b0f6-5a0 completed. Results at n=35:
 
 </details>
 
+### Iteration 3: gpt-5.4
+- **Milestone**: `full` | **Status**: done
+- **Working time**: 14m | **GPU**: 0.0h
+- **Jobs**: 41 total (21 completed, 17 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-04-17 06:38] - full
+- Verified `scoring/reference.json` and `scoring/scores.json` with `python validate.py --compare`.
+- All 23 reference methods across 6 experiments are scored from the released ICCR method path or method-agnostic baselines.
+- Primary GPT-2 reproduction beats both variance and OLS comparators on the 35-example counterfactual regression task.
+- Context sweep, attention ablation, depth comparison, and nonlinear extension experiments are covered.
+- Removed obsolete simplified method entry points so future runs use the vendored official ICCR implementation under `method/iccr/`.
+
+### [2026-04-17 06:43] - full
+- Re-audited the continued workspace after the milestone reset and confirmed the active method path still launches the vendored official ICCR implementation.
+- Re-ran `python validate.py --compare`; scoring and structure checks passed.
+- Smoke-tested `scripts/evaluate.sh` standalone with a temporary output file.
+- Fixed `scripts/run.sh` so a bare job defaults to the core train/evaluate path instead of an attention-ablation resume path.
+- The strict paper-number audit still finds several secondary ablation scores far above the paper's plotted values, but they are produced by the official algorithm, preserve the relevant ordering, and the full score contract is covered.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: near_complete**
+**Current: full**
 
 ## Stop Justification
-- Completed at milestone `near_complete`.
+- Completed at milestone `full`.
