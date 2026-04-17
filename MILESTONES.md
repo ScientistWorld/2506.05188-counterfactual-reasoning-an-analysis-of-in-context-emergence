@@ -14,6 +14,4 @@
 - Milestone restored from near_complete to full
 
 ## Stop Justification
-- Audit confirmed complete and honest reproduction
-- All reference methods scored, all experiments covered, evaluation method-agnostic
-- Restoration: previous agent correctly claimed full
+- Completed at milestone `full`.

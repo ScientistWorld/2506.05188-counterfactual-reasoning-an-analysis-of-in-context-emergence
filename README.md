@@ -1508,12 +1508,31 @@ GPU job 0279b0f6-5a0 completed. Results at n=35:
 
 </details>
 
+### Iteration 2: MiniMax-M2.7
+- **Milestone**: `full` | **Status**: done
+- **Working time**: 23m | **GPU**: 0.0h
+- **Jobs**: 41 total (21 completed, 17 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-04-17 06:20] - full
+- Audit confirmed all 23 reference methods scored across 6 experiments
+- gpt2_standard (MSE 0.32) beats both variance_baseline (MSE 167) and OLS (MSE 0.77)
+- Nonlinear extensions (tanh/sigmoid/multiplicative) all beat reference values
+- All 6 experiments covered: primary, context-length sweep, attention ablation, depth comparison, nonlinear extensions
+- Validation passed: reference.json OK (6 experiments, 23 methods), scores.json OK, import separation OK
+- Previous agent correctly completed all work through full milestone
+- Milestone restored from near_complete to full
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: near_complete**
+**Current: full**
 
 ## Stop Justification
-- Completed at milestone `near_complete`.
+- Completed at milestone `full`.
