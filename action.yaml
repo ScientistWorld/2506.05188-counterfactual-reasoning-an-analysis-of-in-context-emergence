@@ -2,4 +2,4 @@ action: submit
 milestone: majority
 gpus: 1
 test: false
-notes: "Previous nonlinear job completed tanh (MSE=0.004747) and timed out while sigmoid was stable at about 41k/100k steps. Next job resumes sigmoid only, reuses the existing tanh method JSON, and merges both nonlinear scores through scripts/evaluate.sh."
+notes: "Nonlinear tanh and sigmoid are now canonical (MSE=0.004747 and 0.000546). Next job trains the remaining multiplicative/mullin nonlinear variant and merges it with the existing nonlinear outputs through scripts/evaluate.sh."

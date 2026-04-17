@@ -264,3 +264,8 @@
 - Job `6ef83037-e09` completed the released tanh nonlinear extension before timing out while training the sigmoid variant.
 - The tanh full Transformer scored `mse=0.004747` and `log_mse=-5.3501`, which is in line with the paper's nonlinear-extension scale for that transformation.
 - Sigmoid training was stable at about 41k of 100k target steps when the scheduler killed the job after one hour, so the next submission resumes only sigmoid and reuses the completed tanh JSON when rebuilding canonical scores.
+
+### [2026-04-17 04:45] - majority
+- Job `0ad5cc53-94c` resumed the released sigmoid nonlinear extension and completed the 100k target without errors.
+- Canonical scoring now includes `nonlinear_extensions -> full_transformer_tanh` with `mse=0.004747` and `full_transformer_sigmoid` with `mse=0.000546`.
+- The milestone remains `majority` because the multiplicative nonlinear reference is still missing; the next submission trains and scores that final nonlinear variant.

@@ -21,3 +21,7 @@ Compares two constrained candidate model classes on the same counterfactual pred
 ## depth_comparison
 
 Compares candidate model classes with different depth and parallel-width allocations on the same counterfactual prediction task. The experiment tests whether more sequential processing depth improves held-out counterfactual prediction.
+
+## nonlinear_extensions
+
+Tests held-out counterfactual prediction when the target relationship is nonlinear rather than linear. This experiment checks whether the benchmark method generalizes beyond the simplest structural equations while keeping the same lower-is-better MSE metric.

@@ -21,6 +21,7 @@ Current state: `majority`
 - Job `f22d3077-882` completed the remaining two full-transformer depth/head-count variants.
 - Job `3a37976c-aed` completed the remaining two attention-only depth/head-count comparison variants.
 - Job `6ef83037-e09` completed and evaluated the released tanh nonlinear extension, then timed out while the sigmoid variant was still training with stable losses.
+- Job `0ad5cc53-94c` resumed sigmoid, completed the released nonlinear extension run, and merged tanh plus sigmoid scores into `scoring/scores.json`.
 
 ## Results Achieved
 
@@ -78,14 +79,15 @@ Depth comparison from jobs `a9405d81-78b`, `f22d3077-882`, and `3a37976c-aed`:
 
 The reproduced depth sweep now covers every method listed in the reference depth experiment. Deeper variants produce lower MSE within both the full and attention-only families at the same 100k target. The absolute values remain far above the visually extracted paper numbers, but the ordering supports the depth comparison claim and keeps the reproduction at `majority` coverage while the nonlinear extension experiment remains unscored.
 
-Partial nonlinear extension from job `6ef83037-e09`:
+Nonlinear extension from jobs `6ef83037-e09` and `0ad5cc53-94c`:
 
 | Method | MSE | log MSE | Status |
 | --- | ---: | ---: | --- |
-| `full_transformer_tanh` | 0.004747 | -5.3501 | Completed method output in `tmp/`, not yet merged into canonical scores |
-| `full_transformer_sigmoid` | pending | pending | Stable at about 41k/100k target steps when the one-hour job timed out |
+| `full_transformer_tanh` | 0.004747 | -5.3501 | Canonical score |
+| `full_transformer_sigmoid` | 0.000546 | -7.5135 | Canonical score |
+| `full_transformer_multiplicative` | pending | pending | Remaining nonlinear variant |
 
-The tanh nonlinear extension is already on the same scale as the paper's reported nonlinear results. The next job splits the remaining work by variant so `scripts/evaluate.sh` can merge the completed tanh output and the resumed sigmoid output into `scoring/scores.json`.
+The tanh and sigmoid nonlinear extensions are on the same scale as the paper's reported nonlinear results. The next job trains the multiplicative structural equation variant using the official `mullin` transformation name and merges it with the completed tanh and sigmoid outputs.
 
 ## Issues Encountered
 
@@ -101,7 +103,7 @@ The tanh nonlinear extension is already on the same scale as the paper's reporte
 
 ## What Remains
 
-- Merge the completed tanh nonlinear-extension score, resume and evaluate sigmoid, then train and evaluate the multiplicative structural equation variant.
+- Train and evaluate the multiplicative structural equation variant, then merge it with the completed tanh and sigmoid nonlinear-extension scores.
 - If budget remains after nonlinear coverage, fill in the smaller attention-ablation entries (`ao_4layer_1head` and `ao_2layer_1head`) that are still present only in `scoring/reference.json`.
 
 ## Deviations From Paper
