@@ -3,7 +3,8 @@
 #
 # This script is method-agnostic. It computes benchmark baselines using only
 # the task definition, then optionally merges a method result JSON produced by
-# any implementation that follows the score contract:
+# any implementation that follows either score contract:
+#   experiments -> experiment -> results -> method -> metric -> value
 #   experiment -> method -> metric -> value
 #
 # Usage:
@@ -85,8 +86,36 @@ def evaluate_linear_baselines_numpy(n_points, n_samples, embedding_dim, constant
     }
 
 
+def normalize_experiments(payload):
+    """Return {experiment: {method: metrics}} from either accepted score shape."""
+    raw = payload.get("experiments", payload) if isinstance(payload, dict) else payload
+    if not isinstance(raw, dict):
+        raise ValueError("Score payload must be a dictionary")
+    normalized = {}
+    for experiment, exp_data in raw.items():
+        if str(experiment).startswith("_"):
+            continue
+        if not isinstance(exp_data, dict):
+            raise ValueError(f"Experiment {experiment!r} must map to a dictionary")
+        methods = exp_data.get("results", exp_data)
+        if not isinstance(methods, dict):
+            raise ValueError(f"Experiment {experiment!r} results must map to a method dictionary")
+        normalized[experiment] = methods
+    return normalized
+
+
+def wrap_scores(scores):
+    """Write scores in the same top-level structure as scoring/reference.json."""
+    return {
+        "experiments": {
+            experiment: {"results": methods}
+            for experiment, methods in scores.items()
+        }
+    }
+
+
 def deep_merge_scores(base, extra):
-    for experiment, methods in extra.items():
+    for experiment, methods in normalize_experiments(extra).items():
         if not isinstance(methods, dict):
             raise ValueError(f"Experiment {experiment!r} must map to a method dictionary")
         base.setdefault(experiment, {})
@@ -128,11 +157,12 @@ if method_json:
     scores = deep_merge_scores(scores, method_scores)
 
 output_json.parent.mkdir(parents=True, exist_ok=True)
+wrapped_scores = wrap_scores(scores)
 with open(output_json, "w") as f:
-    json.dump(scores, f, indent=2)
+    json.dump(wrapped_scores, f, indent=2)
     f.write("\n")
 
-print(json.dumps(scores, indent=2))
+print(json.dumps(wrapped_scores, indent=2))
 PY
 
 echo ""

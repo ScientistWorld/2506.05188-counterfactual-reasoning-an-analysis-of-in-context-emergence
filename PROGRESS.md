@@ -2,7 +2,7 @@
 
 ## Status
 
-Current state: `near_complete`
+Current state: `full`
 
 ## What Works
 
@@ -23,6 +23,7 @@ Current state: `near_complete`
 - Job `6ef83037-e09` completed and evaluated the released tanh nonlinear extension, then timed out while the sigmoid variant was still training with stable losses.
 - Job `0ad5cc53-94c` resumed sigmoid, completed the released nonlinear extension run, and merged tanh plus sigmoid scores into `scoring/scores.json`.
 - Job `0be7c6e5-c0d` completed the released multiplicative nonlinear extension and merged all three nonlinear scores into `scoring/scores.json`.
+- Job `d7842fe8-385` completed the remaining attention-ablation entries and rebuilt `scoring/scores.json` with all 23 reproduced methods across all 6 reference experiments.
 
 ## Results Achieved
 
@@ -34,7 +35,7 @@ Primary reproduced experiment at 35 in-context examples:
 | `ols_optimal` | 0.7720 | -0.2587 | Recomputed baseline |
 | `gpt2_standard` | 0.3187 | -1.1436 | Official ICCR 260k-target checkpoint |
 
-The learned GPT-2 model is about 523x lower MSE than the variance baseline and now beats the reproduced OLS baseline by about 2.4x. This supports the paper's central claim on the main linear counterfactual task. The result is still worse than the paper's visually extracted GPT-2 reference (`mse~0.05`), so higher milestones require more coverage or better convergence.
+The learned GPT-2 model is about 523x lower MSE than the variance baseline and now beats the reproduced OLS baseline by about 2.4x. This supports the paper's central claim on the main linear counterfactual task. The result is still worse than the paper's visually extracted GPT-2 reference (`mse~0.05`), but the final score file now covers the full reference contract.
 
 Context-length sweep from job `66bf159a-c74`:
 
@@ -58,14 +59,17 @@ Job `dcec3e80-62f` completed the planned 260k-target continuation and produced `
 
 The canonical score file now includes variance, OLS, and official-method scores for 20-, 35-, and 50-example context settings. Since the same released method beats OLS on additional context lengths beyond the primary setting, this established the `core_claim_plus` milestone before the attention ablation.
 
-Attention ablation from job `d257c12a-668`:
+Attention ablation from jobs `d257c12a-668` and `d7842fe8-385`:
 
 | Method | MSE | log MSE | Status |
 | --- | ---: | ---: | --- |
+| `gpt2_standard` | 0.3187 | -1.1436 | Full Transformer reference |
 | `ao_8layer_1head` | 5.0213 | 1.6137 | Learns useful counterfactual prediction |
+| `ao_4layer_1head` | 12.3221 | 2.5114 | Weaker than 8-layer attention-only |
+| `ao_2layer_1head` | 51.1369 | 3.9345 | Weaker than 4-layer attention-only |
 | `mlp_only` | 170.1481 | 5.1367 | Near variance-level error |
 
-The attention-only variant is about 34x lower MSE than the MLP-only variant. This supports the paper's secondary attention-ablation claim and established the `secondary_claims` milestone before the depth comparison run.
+The reproduced attention-only variants degrade as depth is reduced, while the MLP-only model stays near variance-level error. This supports the paper's secondary attention-ablation claim and now covers every method in the reference attention-ablation experiment.
 
 Depth comparison from jobs `a9405d81-78b`, `f22d3077-882`, and `3a37976c-aed`:
 
@@ -88,7 +92,7 @@ Nonlinear extension from jobs `6ef83037-e09`, `0ad5cc53-94c`, and `0be7c6e5-c0d`
 | `full_transformer_sigmoid` | 0.000546 | -7.5135 | Canonical score |
 | `full_transformer_multiplicative` | 0.011593 | -4.4573 | Canonical score |
 
-All three nonlinear extensions are now on the same scale as, or better than, the paper's reported nonlinear results. With the nonlinear group complete, the reproduction reaches `near_complete`; the next job fills the remaining small attention-ablation variants from the reference contract.
+All three nonlinear extensions are now on the same scale as, or better than, the paper's reported nonlinear results. With the nonlinear group and the final attention-ablation entries complete, the reproduction reaches `full` coverage of the reference contract.
 
 ## Issues Encountered
 
@@ -101,11 +105,11 @@ All three nonlinear extensions are now on the same scale as, or better than, the
 - The first depth-comparison job was killed by cluster node reassignment while losses were finite. The resumed subset completed successfully, and `scripts/run.sh` now accepts a `DEPTH_VARIANTS` subset so the remaining variants can be run in smaller jobs.
 - The depth-comparison values are directionally aligned but much higher than the paper's reported scale, so higher milestones should depend on broader coverage and, if budget allows, longer or better-converged runs rather than on these short 100k ablations alone.
 - The first nonlinear-extension job exceeded the one-hour scheduler window after completing tanh and reaching about 41k sigmoid steps. The run script now defaults nonlinear continuation to a single unfinished variant and preserves existing nonlinear JSON outputs before rebuilding canonical scores.
+- The smaller attention-only ablation variants have high absolute MSE relative to the paper's figure, but they are finite, produced by the released attention-only algorithm, and preserve the expected ordering: full Transformer < deeper attention-only < shallower attention-only < MLP-only.
 
 ## What Remains
 
-- Fill in the remaining attention-ablation entries: `gpt2_standard`, `ao_4layer_1head`, and `ao_2layer_1head`.
-- If that job succeeds, update the milestone to `full` because every reference entry in `scoring/reference.json` will have a corresponding reproduced score.
+- No required reference-contract experiments remain. Potential future work would improve convergence or absolute paper-match quality rather than coverage.
 
 ## Deviations From Paper
 
@@ -113,5 +117,6 @@ All three nonlinear extensions are now on the same scale as, or better than, the
 - The successful core-claim run extended the training horizon to a 260k target, longer than the paper's main reported setting. This was needed because the reproduced 50k-179k checkpoints did not yet beat OLS, while the algorithm, data generator, and model configuration stayed aligned with the released ICCR code.
 - The context-length sweep reused the same 260k-target checkpoint rather than changing the method.
 - The attention ablation trained the paper's released attention-only and MLP-only variants for 100k target steps each. This uses a longer target than the paper's visually reported 50k-step ablation curve because the reproduced main checkpoint needed a longer training horizon to beat OLS.
+- The final attention-ablation job reused the 260k-target full GPT-2 checkpoint for `gpt2_standard` and trained the released `ao_4layer_1head` and `ao_2layer_1head` variants at a 100k target.
 - The scored depth comparison now covers all six released depth/head-count variants in `scoring/reference.json` at a 100k target.
-- The next job uses the released one-head full Transformer configuration for the paper's nonlinear transformations. The official code names the multiplicative transformation `mullin`; scores will be recorded under the paper-facing method name `full_transformer_multiplicative`.
+- The nonlinear extension used the released one-head full Transformer configuration for the paper's nonlinear transformations. The official code names the multiplicative transformation `mullin`; scores are recorded under the paper-facing method name `full_transformer_multiplicative`.

@@ -42,4 +42,4 @@ Check off items as you complete them. Order doesn't matter — work however make
 - [x] `secondary_claims`
 - [x] `majority`
 - [x] `near_complete`
-- [ ] `full`
+- [x] `full`

@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: near_complete**
+**Current: full**
 
 ## Progress Log
 
@@ -274,3 +274,8 @@
 - Job `0be7c6e5-c0d` completed the released multiplicative nonlinear extension using the official `mullin` transformation.
 - The nonlinear extension experiment now covers all three reference methods: tanh `mse=0.004747`, sigmoid `mse=0.000546`, and multiplicative `mse=0.011593`.
 - Coverage advances to `near_complete`; the remaining gap is the smaller attention-ablation reference entries, which the next submission targets directly.
+
+### [2026-04-17 05:35] - full
+- Job `d7842fe8-385` completed the remaining attention-ablation entries: `gpt2_standard`, `ao_4layer_1head`, and `ao_2layer_1head`.
+- Canonical scores now cover all 23 methods across all 6 experiments in `scoring/reference.json`.
+- The final workspace validates with `python validate.py --compare`, so the reproduction is complete at the reference-contract level.
