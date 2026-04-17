@@ -16,6 +16,7 @@ Current state: `secondary_claims`
 - Job `dcec3e80-62f` completed the 260k-target continuation and scored the official checkpoint on the primary 35-example setting.
 - Job `66bf159a-c74` evaluated the same official checkpoint across 20, 35, and 50 in-context examples.
 - Job `d257c12a-668` trained and evaluated the released attention-only and MLP-only ablation variants.
+- Job `eb118520-835` started the released depth/head-count ablation but was orphaned by Hive during the first variant; the partial checkpoint was saved and can be resumed.
 
 ## Results Achieved
 
@@ -68,6 +69,7 @@ The attention-only variant is about 34x lower MSE than the MLP-only variant. Thi
 - The 200k continuation was interrupted by cluster node reassignment before evaluation. This is an infrastructure interruption, not evidence that the paper method failed.
 - The current official learned score supports the primary claim but does not numerically match the paper's reported curve, likely because this reproduction follows a longer training horizon and still has limited replicated settings.
 - The ablation job initially left `log_mse` undeclared for non-primary experiments in `reference.json`; this turn declares it as a zero-weight diagnostic to keep method outputs and scoring validation aligned.
+- The first depth-comparison job was killed by cluster node reassignment while losses were finite. To fit better within transient scheduler windows, `scripts/run.sh` now accepts a `DEPTH_VARIANTS` subset and defaults to the first two depth variants.
 
 ## What Remains
 
@@ -81,4 +83,4 @@ The attention-only variant is about 34x lower MSE than the MLP-only variant. Thi
 - The successful core-claim run extended the training horizon to a 260k target, longer than the paper's main reported setting. This was needed because the reproduced 50k-179k checkpoints did not yet beat OLS, while the algorithm, data generator, and model configuration stayed aligned with the released ICCR code.
 - The context-length sweep reused the same 260k-target checkpoint rather than changing the method.
 - The attention ablation trained the paper's released attention-only and MLP-only variants for 100k target steps each. This uses a longer target than the paper's visually reported 50k-step ablation curve because the reproduced main checkpoint needed a longer training horizon to beat OLS.
-- The next job uses the same 100k target for released depth/head-count ablation variants.
+- The next job resumes the same 100k target for the first two released depth/head-count ablation variants (`full_8layer_1head` and `full_4layer_2head`).

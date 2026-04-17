@@ -2,4 +2,4 @@ action: submit
 milestone: secondary_claims
 gpus: 1
 test: false
-notes: "Secondary attention ablation reproduced: attention-only MSE=5.0213 vs MLP-only MSE=170.1481. Next job trains and scores released depth/head-count ablation variants at 100k target steps to attempt majority."
+notes: "Depth-comparison job eb118520-835 was orphaned by node reassignment with finite losses and a saved full_8layer_1head checkpoint. Next job resumes and scores only full_8layer_1head plus full_4layer_2head at 100k target steps."

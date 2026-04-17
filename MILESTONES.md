@@ -239,3 +239,8 @@
 - Job `d257c12a-668` trained and evaluated the released attention-only and MLP-only ablation variants on the same 35-example counterfactual task.
 - The attention-only variant achieved `mse=5.0213`, while the MLP-only variant stayed near the variance level at `mse=170.1481`.
 - This reproduces the paper's secondary claim that attention is a necessary component for the learned in-context counterfactual reasoning behavior.
+
+### [2026-04-17 01:42] - secondary_claims
+- Job `eb118520-835` was killed by Hive node reassignment while training the first depth-comparison variant; logs showed normal, finite losses rather than a method error.
+- A checkpoint for `official_full_8layer_1head_depth` was saved, so the next submission will resume that variant and train only the first two depth-comparison models.
+- The milestone remains `secondary_claims` until depth-comparison scores are written.

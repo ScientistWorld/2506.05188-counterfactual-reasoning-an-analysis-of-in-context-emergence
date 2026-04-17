@@ -6,8 +6,8 @@
 # context lengths, which is useful after the core claim is established.
 # RUN_MODE=attention_ablation trains and scores the released attention-only
 # and MLP-only variants for the paper's attention ablation.
-# RUN_MODE=depth_comparison trains and scores the released depth/head-count
-# comparison variants from the paper's architecture ablation.
+# RUN_MODE=depth_comparison trains and scores released depth/head-count
+# variants. DEPTH_VARIANTS is a comma-separated subset, or "all".
 
 set -euo pipefail
 
@@ -138,7 +138,19 @@ fi
 if [ "${RUN_MODE}" = "depth_comparison" ]; then
     DEPTH_TRAIN_STEPS="${DEPTH_TRAIN_STEPS:-100000}"
     DEPTH_DIVERSITY="${DEPTH_DIVERSITY:-$((DEPTH_TRAIN_STEPS * BATCH_SIZE * MODEL_N_DIMS))}"
+    DEPTH_VARIANTS="${DEPTH_VARIANTS:-full_8layer_1head,full_4layer_2head}"
     DEPTH_JSONS=()
+
+    should_run_depth_variant() {
+        local variant="$1"
+        if [ "${DEPTH_VARIANTS}" = "all" ]; then
+            return 0
+        fi
+        case ",${DEPTH_VARIANTS}," in
+            *,"${variant}",*) return 0 ;;
+            *) return 1 ;;
+        esac
+    }
 
     train_and_eval_depth() {
         local config_path="$1"
@@ -183,12 +195,30 @@ if [ "${RUN_MODE}" = "depth_comparison" ]; then
         DEPTH_JSONS+=("${output_json}")
     }
 
-    train_and_eval_depth "/home/user/method/iccr/src/conf/counterfactual.yaml" "official_full_8layer_1head_depth" "full_8layer_1head" --model.n_layer 8 --model.n_head 1
-    train_and_eval_depth "/home/user/method/iccr/src/conf/counterfactual.yaml" "official_full_4layer_2head_depth" "full_4layer_2head" --model.n_layer 4 --model.n_head 2
-    train_and_eval_depth "/home/user/method/iccr/src/conf/counterfactual.yaml" "official_full_2layer_4head_depth" "full_2layer_4head" --model.n_layer 2 --model.n_head 4
-    train_and_eval_depth "/home/user/method/iccr/src/conf/counterfactual.yaml" "official_full_1layer_8head_depth" "full_1layer_8head" --model.n_layer 1 --model.n_head 8
-    train_and_eval_depth "/home/user/method/iccr/src/conf/attentiononly.yaml" "official_ao_8layer_1head" "ao_8layer_1head" --model.n_layer 8 --model.n_head 1
-    train_and_eval_depth "/home/user/method/iccr/src/conf/attentiononly.yaml" "official_ao_4layer_2head_depth" "ao_4layer_2head" --model.n_layer 4 --model.n_head 2
+    echo "[$(date)] Depth variant subset: ${DEPTH_VARIANTS}"
+    if should_run_depth_variant "full_8layer_1head"; then
+        train_and_eval_depth "/home/user/method/iccr/src/conf/counterfactual.yaml" "official_full_8layer_1head_depth" "full_8layer_1head" --model.n_layer 8 --model.n_head 1
+    fi
+    if should_run_depth_variant "full_4layer_2head"; then
+        train_and_eval_depth "/home/user/method/iccr/src/conf/counterfactual.yaml" "official_full_4layer_2head_depth" "full_4layer_2head" --model.n_layer 4 --model.n_head 2
+    fi
+    if should_run_depth_variant "full_2layer_4head"; then
+        train_and_eval_depth "/home/user/method/iccr/src/conf/counterfactual.yaml" "official_full_2layer_4head_depth" "full_2layer_4head" --model.n_layer 2 --model.n_head 4
+    fi
+    if should_run_depth_variant "full_1layer_8head"; then
+        train_and_eval_depth "/home/user/method/iccr/src/conf/counterfactual.yaml" "official_full_1layer_8head_depth" "full_1layer_8head" --model.n_layer 1 --model.n_head 8
+    fi
+    if should_run_depth_variant "ao_8layer_1head"; then
+        train_and_eval_depth "/home/user/method/iccr/src/conf/attentiononly.yaml" "official_ao_8layer_1head" "ao_8layer_1head" --model.n_layer 8 --model.n_head 1
+    fi
+    if should_run_depth_variant "ao_4layer_2head"; then
+        train_and_eval_depth "/home/user/method/iccr/src/conf/attentiononly.yaml" "official_ao_4layer_2head_depth" "ao_4layer_2head" --model.n_layer 4 --model.n_head 2
+    fi
+
+    if [ "${#DEPTH_JSONS[@]}" -eq 0 ]; then
+        echo "ERROR: DEPTH_VARIANTS='${DEPTH_VARIANTS}' did not match any known depth variant." >&2
+        exit 2
+    fi
 
     COMBINED_JSON="/home/user/tmp/depth_comparison_with_previous_scores.json"
     "${PYTHON_BIN}" - "${COMBINED_JSON}" /home/user/scoring/scores.json "${DEPTH_JSONS[@]}" <<'PY'
