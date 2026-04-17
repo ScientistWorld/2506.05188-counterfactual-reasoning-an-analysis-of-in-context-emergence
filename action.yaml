@@ -1,5 +1,5 @@
 action: submit
-milestone: method_runs
+milestone: core_claim
 gpus: 1
-test: false
-notes: "Continue the official ICCR GPT-2 checkpoint from the recovered 179k-step state to a 260k-step target with dynamic DIVERSITY=83,200,000, then evaluate the primary 35-example setting. The recovered checkpoint improved to MSE=1.144 but remains worse than OLS=0.772, so milestone stays method_runs."
+test: true
+notes: "Core claim reached at the 260k-target official ICCR checkpoint (35-example MSE=0.3187 < OLS=0.7720). Next job runs a GPU context-length sweep at 20/35/50 in-context examples using the same checkpoint to attempt core_claim_plus."

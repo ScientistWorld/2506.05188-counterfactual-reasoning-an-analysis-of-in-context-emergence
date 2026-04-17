@@ -12,9 +12,25 @@ These targets describe what future scientist agents should try to improve. The s
 - Direction: lower is better.
 - Evaluation command: `bash scripts/evaluate.sh`
 
+## Context-Length Targets
+
+### `counterfactual_regression_20pt`
+
+- What it tests: whether a candidate method remains useful when the prompt contains fewer factual examples.
+- Primary metric: `mse` at 20 in-context examples.
+- Supplemental metric: `log_mse`.
+- Direction: lower is better.
+
+### `counterfactual_regression_50pt`
+
+- What it tests: whether a candidate method continues to benefit from additional factual examples in the prompt.
+- Primary metric: `mse` at 50 in-context examples.
+- Supplemental metric: `log_mse`.
+- Direction: lower is better.
+
 ## Comparison Targets
 
-### `counterfactual_regression_main`
+### `counterfactual_regression_main`, `counterfactual_regression_20pt`, `counterfactual_regression_50pt`
 
 - The candidate method should clearly outperform `variance_baseline`, which represents ignoring the prompt.
 - The candidate method should stay competitive with `ols_optimal`, which is a strong non-learned benchmark reference on the same task.

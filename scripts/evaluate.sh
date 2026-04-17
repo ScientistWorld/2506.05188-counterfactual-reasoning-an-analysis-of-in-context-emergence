@@ -102,14 +102,21 @@ method_json = sys.argv[1]
 output_json = Path(sys.argv[2])
 n_samples = int(sys.argv[3])
 
+EXPERIMENTS = {
+    "counterfactual_regression_20pt": 20,
+    "counterfactual_regression_main": 35,
+    "counterfactual_regression_50pt": 50,
+}
+
 scores = {
-    "counterfactual_regression_main": evaluate_linear_baselines_numpy(
-        n_points=35,
+    experiment: evaluate_linear_baselines_numpy(
+        n_points=n_points,
         n_samples=n_samples,
         embedding_dim=5,
         constant_z=-1,
-        seed=42,
+        seed=42 if experiment == "counterfactual_regression_main" else 42 + n_points,
     )
+    for experiment, n_points in EXPERIMENTS.items()
 }
 
 if method_json:
@@ -123,6 +130,7 @@ if method_json:
 output_json.parent.mkdir(parents=True, exist_ok=True)
 with open(output_json, "w") as f:
     json.dump(scores, f, indent=2)
+    f.write("\n")
 
 print(json.dumps(scores, indent=2))
 PY

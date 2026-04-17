@@ -2,7 +2,7 @@
   "experiments": {
     "counterfactual_regression_main": {
       "description": "In-context counterfactual regression: GPT-2 Transformer vs baselines (Figure 2). Evaluated at 35 in-context examples. Values extracted or visually approximated from the paper figure; GPT-2 achieves the lowest MSE and the variance baseline stays near 169.",
-      "weight": 0.5,
+      "weight": 0.4,
       "primary_metric": "mse",
       "metrics": {
         "mse": {"higher_is_better": false, "coefficient": -1.0},
@@ -22,6 +22,56 @@
         "ols_optimal": {
           "type": "baseline",
           "mse": 0.4739
+        }
+      }
+    },
+    "counterfactual_regression_20pt": {
+      "description": "In-context counterfactual regression at 20 examples, visually approximated from Figure 2. This lower-context setting tests whether the same task becomes harder when fewer factual examples are available.",
+      "weight": 0.05,
+      "primary_metric": "mse",
+      "metrics": {
+        "mse": {"higher_is_better": false, "coefficient": -1.0},
+        "log_mse": {"higher_is_better": false, "coefficient": 0.0}
+      },
+      "results": {
+        "gpt2_standard": {
+          "type": "proposed",
+          "mse": 0.09,
+          "log_mse": -2.41
+        },
+        "variance_baseline": {
+          "type": "baseline",
+          "mse": 169.0,
+          "log_mse": 5.13
+        },
+        "ols_optimal": {
+          "type": "baseline",
+          "mse": 0.90
+        }
+      }
+    },
+    "counterfactual_regression_50pt": {
+      "description": "In-context counterfactual regression at 50 examples, visually approximated from Figure 2. This higher-context setting tests whether additional context keeps improving counterfactual prediction.",
+      "weight": 0.05,
+      "primary_metric": "mse",
+      "metrics": {
+        "mse": {"higher_is_better": false, "coefficient": -1.0},
+        "log_mse": {"higher_is_better": false, "coefficient": 0.0}
+      },
+      "results": {
+        "gpt2_standard": {
+          "type": "proposed",
+          "mse": 0.04,
+          "log_mse": -3.22
+        },
+        "variance_baseline": {
+          "type": "baseline",
+          "mse": 169.0,
+          "log_mse": 5.13
+        },
+        "ols_optimal": {
+          "type": "baseline",
+          "mse": 0.35
         }
       }
     },

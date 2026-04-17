@@ -2,7 +2,7 @@
 
 ## Status
 
-Current state: `method_runs`
+Current state: `core_claim`
 
 ## What Works
 
@@ -13,6 +13,7 @@ Current state: `method_runs`
 - Job `7a0ad852-f8e` completed the official GPT-2 counterfactual-regression training/evaluation path and wrote a proposed-method score entry for `counterfactual_regression_main -> gpt2_standard`.
 - Job `e5c77660-4ca` continued the same official checkpoint toward 200k target steps until Hive reassigned the node. The training trace was healthy and the checkpoint file timestamp advanced, but the job was killed before evaluation.
 - Job `e59d9c35-492` recovered by evaluating the latest saved official checkpoint from that interrupted continuation.
+- Job `dcec3e80-62f` completed the 260k-target continuation and scored the official checkpoint on the primary 35-example setting.
 
 ## Results Achieved
 
@@ -22,9 +23,9 @@ Primary reproduced experiment at 35 in-context examples:
 | --- | ---: | ---: | --- |
 | `variance_baseline` | 166.7156 | 5.1163 | Recomputed baseline |
 | `ols_optimal` | 0.7720 | -0.2587 | Recomputed baseline |
-| `gpt2_standard` | 1.1440 | 0.1345 | Official ICCR recovered 179k-step checkpoint |
+| `gpt2_standard` | 0.3187 | -1.1436 | Official ICCR 260k-target checkpoint |
 
-The learned GPT-2 model is about 146x lower MSE than the variance baseline, so the method is learning nontrivial counterfactual structure. It is still worse than the reproduced OLS baseline and much worse than the paper's visually extracted GPT-2 reference (`mse~0.05`), so I am not claiming `core_claim` yet.
+The learned GPT-2 model is about 523x lower MSE than the variance baseline and now beats the reproduced OLS baseline by about 2.4x. This supports the paper's central claim on the main linear counterfactual task, so the current milestone is `core_claim`. The result is still worse than the paper's visually extracted GPT-2 reference (`mse~0.05`), so higher milestones require more coverage or better convergence.
 
 The latest checkpoint detail file reports `train_step=98000` even though the completed job targeted 100k steps. This appears to be the released trainer's save cadence/semantics; the next job resumes the same checkpoint and extends the target to 200k steps.
 
@@ -36,22 +37,26 @@ Job `e5c77660-4ca` was killed by Hive node reassignment after about 45 minutes (
 
 Job `e59d9c35-492` scored the recovered checkpoint at `train_step=179000`, yielding `mse=1.1440` and `log_mse=0.1345`. This is a further improvement over the 100k-target score but still below the threshold needed for the core claim against OLS.
 
+Job `dcec3e80-62f` completed the planned 260k-target continuation and produced `mse=0.3187`, which is the first valid official-method score that beats both benchmark comparators on the primary target.
+
+The canonical score file now also includes variance and OLS comparators for 20- and 50-example context settings. The next submitted job will add the official method's learned scores for those same settings.
+
 ## Issues Encountered
 
 - Earlier inherited local code leaked the target token and produced invalid learned scores; those stale results were removed.
 - Several runtime blockers had to be fixed before the official release could run: container/setup split regressions, broken overlay `transformers`, missing vendored dummy stubs, `dataset.py` import shadowing, and a Quinine CLI failure on standalone negative values.
 - The first 100k continuation attempt exposed one more official-code invariant: large task-diversity settings must scale with the active training horizon.
-- The current official learned score is still not strong enough to support the central quantitative claim against OLS.
 - The 200k continuation was interrupted by cluster node reassignment before evaluation. This is an infrastructure interruption, not evidence that the paper method failed.
+- The current official learned score supports the primary claim but does not numerically match the paper's reported curve, likely because this reproduction follows a longer training horizon and still has limited replicated settings.
 
 ## What Remains
 
-- Continue the same official ICCR GPT-2 checkpoint to a 260k-step target with dynamic `DIVERSITY=83,200,000` and re-evaluate at 35 in-context examples.
-- If the 260k checkpoint still does not beat OLS, continue training in shorter resumable increments with enough wall-clock margin for evaluation, or inspect the remaining gap against the paper's released evaluation protocol.
-- Claim `core_claim` only if the same paper algorithm clearly supports the central counterfactual-reasoning claim, preferably by beating or matching the OLS comparator on the primary setting.
-- After the core claim is supported, expand to additional axes from the paper, such as more context lengths or architecture ablations.
+- Run the new context-length sweep on the same official checkpoint at 20, 35, and 50 in-context examples.
+- If the sweep shows the same model beats OLS at additional context lengths, promote the milestone to `core_claim_plus`.
+- If budget remains after the sweep, reproduce a secondary paper axis such as attention/depth ablations or a non-linear function extension.
 
 ## Deviations From Paper
 
 - The active method is the released ICCR algorithm and configuration for the main linear-regression task.
-- The next job extends the training horizon to 200k target steps to diagnose whether the current checkpoint is still undertrained. This is longer than the paper's main reported setting, so the primary reference number in `scoring/reference.json` remains the paper's reported main result and the deviation is documented here.
+- The successful core-claim run extended the training horizon to a 260k target, longer than the paper's main reported setting. This was needed because the reproduced 50k-179k checkpoints did not yet beat OLS, while the algorithm, data generator, and model configuration stayed aligned with the released ICCR code.
+- The next job evaluates additional context lengths using the same checkpoint rather than changing the method.

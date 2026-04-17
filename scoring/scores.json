@@ -1,16 +1,36 @@
 {
+  "counterfactual_regression_20pt": {
+    "variance_baseline": {
+      "mse": 170.333953657514,
+      "log_mse": 5.137760943354486
+    },
+    "ols_optimal": {
+      "mse": 1.4737748052930386,
+      "log_mse": 0.38782700420738103
+    }
+  },
   "counterfactual_regression_main": {
     "variance_baseline": {
       "mse": 166.71560132809878,
       "log_mse": 5.11628937462889
     },
     "ols_optimal": {
-      "mse": 0.7720334778204146,
-      "log_mse": -0.25872736471571894
+      "mse": 0.7720334778204129,
+      "log_mse": -0.2587273647157212
     },
     "gpt2_standard": {
       "mse": 0.31865896195173266,
       "log_mse": -1.1436338325530566
+    }
+  },
+  "counterfactual_regression_50pt": {
+    "variance_baseline": {
+      "mse": 171.37438779853161,
+      "log_mse": 5.143850565585108
+    },
+    "ols_optimal": {
+      "mse": 0.5220967480974527,
+      "log_mse": -0.6499023668986585
     }
   }
 }

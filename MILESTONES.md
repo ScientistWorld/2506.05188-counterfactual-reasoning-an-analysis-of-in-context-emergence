@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -224,3 +224,8 @@
 - Job `e59d9c35-492` successfully evaluated the latest official checkpoint left by the interrupted continuation.
 - The recovered checkpoint reports `train_step=179000` and improves the primary score to `mse=1.1440`, but it remains worse than the reproduced OLS comparator at `mse=0.7720`.
 - Kept the milestone at `method_runs` and prepared the next resumable official-method continuation to a 260k-step target.
+
+### [2026-04-17 00:35] - core_claim
+- Job `dcec3e80-62f` continued the released ICCR GPT-2 checkpoint to the 260k-step target and completed the primary 35-example evaluation.
+- The official method achieved `mse=0.3187` and `log_mse=-1.1436`, beating the reproduced OLS comparator (`mse=0.7720`) and the variance baseline (`mse=166.7156`).
+- This supports the central claim that the paper's Transformer method can learn nontrivial in-context counterfactual reasoning on the main linear-regression task, though it remains above the paper's visually extracted `mse~0.05` reference.
