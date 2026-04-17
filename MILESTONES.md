@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: secondary_claims**
 
 ## Progress Log
 
@@ -234,3 +234,8 @@
 - Job `66bf159a-c74` evaluated the same official checkpoint across 20, 35, and 50 in-context examples.
 - The proposed method beat the reproduced OLS comparator at all three context lengths: `0.4325 < 1.4738` at 20 examples, `0.3187 < 0.7720` at 35 examples, and `0.4268 < 0.5221` at 50 examples.
 - This extends the core claim beyond the single primary setting, so the milestone advances to `core_claim_plus`.
+
+### [2026-04-17 01:26] - secondary_claims
+- Job `d257c12a-668` trained and evaluated the released attention-only and MLP-only ablation variants on the same 35-example counterfactual task.
+- The attention-only variant achieved `mse=5.0213`, while the MLP-only variant stayed near the variance level at `mse=170.1481`.
+- This reproduces the paper's secondary claim that attention is a necessary component for the learned in-context counterfactual reasoning behavior.

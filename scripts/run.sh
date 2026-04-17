@@ -6,6 +6,8 @@
 # context lengths, which is useful after the core claim is established.
 # RUN_MODE=attention_ablation trains and scores the released attention-only
 # and MLP-only variants for the paper's attention ablation.
+# RUN_MODE=depth_comparison trains and scores the released depth/head-count
+# comparison variants from the paper's architecture ablation.
 
 set -euo pipefail
 
@@ -37,7 +39,7 @@ export TRAIN_STEPS="${TRAIN_STEPS:-260000}"
 export SAVE_EVERY_STEPS="${SAVE_EVERY_STEPS:-1000}"
 export BATCH_SIZE="${BATCH_SIZE:-64}"
 export MODEL_N_DIMS="${MODEL_N_DIMS:-5}"
-export RUN_MODE="${RUN_MODE:-attention_ablation}"
+export RUN_MODE="${RUN_MODE:-depth_comparison}"
 # The released dataset code asserts this identity for large diversity values.
 # For the paper's 50k-step run this equals 16,000,000; for continuation runs it
 # must scale with the active training horizon.
@@ -133,6 +135,99 @@ PY
     exit 0
 fi
 
+if [ "${RUN_MODE}" = "depth_comparison" ]; then
+    DEPTH_TRAIN_STEPS="${DEPTH_TRAIN_STEPS:-100000}"
+    DEPTH_DIVERSITY="${DEPTH_DIVERSITY:-$((DEPTH_TRAIN_STEPS * BATCH_SIZE * MODEL_N_DIMS))}"
+    DEPTH_JSONS=()
+
+    train_and_eval_depth() {
+        local config_path="$1"
+        local run_id="$2"
+        local model_name="$3"
+        shift 3
+        local output_json="/home/user/tmp/${run_id}_depth_comparison.json"
+        local detail_json="/home/user/tmp/${run_id}_depth_comparison_detail.json"
+
+        echo "[$(date)] Training ${model_name} with ${config_path} to ${DEPTH_TRAIN_STEPS} steps..."
+        "${PYTHON_BIN}" /home/user/method/launch_iccr.py /home/user/method/iccr/src/train.py \
+            --config "${config_path}" \
+            --out_dir "${RUN_ROOT}" \
+            --training.resume_id "${run_id}" \
+            --wandb.name "${run_id}" \
+            --wandb.project "iccr-reproduction" \
+            --wandb.entity "offline" \
+            --wandb.notes "Depth comparison reproduction for ICCR." \
+            --wandb.log_every_steps 50 \
+            --training.train_steps "${DEPTH_TRAIN_STEPS}" \
+            --training.save_every_steps "${SAVE_EVERY_STEPS}" \
+            --training.batch_size "${BATCH_SIZE}" \
+            --training.eval_steps "${EVAL_STEPS}" \
+            --training.diversity "${DEPTH_DIVERSITY}" \
+            "$@"
+
+        if [ ! -f "${RUN_ROOT}/${run_id}/state.pt" ]; then
+            echo "ERROR: No checkpoint at ${RUN_ROOT}/${run_id}/state.pt" >&2
+            exit 1
+        fi
+
+        echo "[$(date)] Evaluating ${model_name} on depth_comparison..."
+        "${PYTHON_BIN}" /home/user/method/launch_iccr.py /home/user/method/iccr_eval_official.py \
+            --run_dir "${RUN_ROOT}/${run_id}" \
+            --experiment "depth_comparison" \
+            --model_name "${model_name}" \
+            --n_points 35 \
+            --eval_steps 100 \
+            --batch_size 64 \
+            --output_json "${output_json}" \
+            --detail_json "${detail_json}"
+        DEPTH_JSONS+=("${output_json}")
+    }
+
+    train_and_eval_depth "/home/user/method/iccr/src/conf/counterfactual.yaml" "official_full_8layer_1head_depth" "full_8layer_1head" --model.n_layer 8 --model.n_head 1
+    train_and_eval_depth "/home/user/method/iccr/src/conf/counterfactual.yaml" "official_full_4layer_2head_depth" "full_4layer_2head" --model.n_layer 4 --model.n_head 2
+    train_and_eval_depth "/home/user/method/iccr/src/conf/counterfactual.yaml" "official_full_2layer_4head_depth" "full_2layer_4head" --model.n_layer 2 --model.n_head 4
+    train_and_eval_depth "/home/user/method/iccr/src/conf/counterfactual.yaml" "official_full_1layer_8head_depth" "full_1layer_8head" --model.n_layer 1 --model.n_head 8
+    train_and_eval_depth "/home/user/method/iccr/src/conf/attentiononly.yaml" "official_ao_8layer_1head" "ao_8layer_1head" --model.n_layer 8 --model.n_head 1
+    train_and_eval_depth "/home/user/method/iccr/src/conf/attentiononly.yaml" "official_ao_4layer_2head_depth" "ao_4layer_2head" --model.n_layer 4 --model.n_head 2
+
+    COMBINED_JSON="/home/user/tmp/depth_comparison_with_previous_scores.json"
+    "${PYTHON_BIN}" - "${COMBINED_JSON}" /home/user/scoring/scores.json "${DEPTH_JSONS[@]}" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+
+def deep_merge(base, extra):
+    for experiment, methods in extra.items():
+        base.setdefault(experiment, {})
+        for method, metrics in methods.items():
+            base[experiment].setdefault(method, {})
+            base[experiment][method].update(metrics)
+    return base
+
+
+out_path = Path(sys.argv[1])
+payload = {}
+for raw_path in sys.argv[2:]:
+    path = Path(raw_path)
+    if not path.exists():
+        continue
+    with open(path, "r") as f:
+        payload = deep_merge(payload, json.load(f))
+
+out_path.parent.mkdir(parents=True, exist_ok=True)
+with open(out_path, "w") as f:
+    json.dump(payload, f, indent=2)
+    f.write("\n")
+print(json.dumps(payload, indent=2))
+PY
+
+    echo "[$(date)] Building scores.json with previous scores plus depth comparison scores..."
+    bash /home/user/scripts/evaluate.sh "${COMBINED_JSON}" /home/user/scoring/scores.json
+    echo "[$(date)] Depth comparison job complete."
+    exit 0
+fi
+
 if [ "${RUN_MODE}" = "train_eval" ]; then
     # Step 1: Training (resumes from existing partial checkpoint if available)
     echo "[$(date)] Starting/resuming training to ${TRAIN_STEPS} steps, batch_size=${BATCH_SIZE}, diversity=${DIVERSITY}"
@@ -160,7 +255,7 @@ elif [ "${RUN_MODE}" = "evaluate" ]; then
 elif [ "${RUN_MODE}" = "sweep_eval" ]; then
     echo "[$(date)] RUN_MODE=sweep_eval: scoring the latest existing checkpoint across context lengths."
 else
-    echo "ERROR: RUN_MODE must be 'train_eval', 'evaluate', 'sweep_eval', or 'attention_ablation', got '${RUN_MODE}'" >&2
+    echo "ERROR: RUN_MODE must be 'train_eval', 'evaluate', 'sweep_eval', 'attention_ablation', or 'depth_comparison', got '${RUN_MODE}'" >&2
     exit 2
 fi
 

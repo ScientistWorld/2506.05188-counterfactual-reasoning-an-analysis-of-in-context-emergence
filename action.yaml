@@ -1,5 +1,5 @@
 action: submit
-milestone: core_claim_plus
+milestone: secondary_claims
 gpus: 1
 test: false
-notes: "Core claim plus reached: the official checkpoint beats OLS at 20/35/50 examples. Next job trains and scores the released attention-only and MLP-only ablation variants for 100k target steps to attempt secondary_claims."
+notes: "Secondary attention ablation reproduced: attention-only MSE=5.0213 vs MLP-only MSE=170.1481. Next job trains and scores released depth/head-count ablation variants at 100k target steps to attempt majority."

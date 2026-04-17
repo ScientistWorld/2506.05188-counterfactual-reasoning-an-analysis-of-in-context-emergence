@@ -2,7 +2,7 @@
 
 ## Status
 
-Current state: `core_claim_plus`
+Current state: `secondary_claims`
 
 ## What Works
 
@@ -15,6 +15,7 @@ Current state: `core_claim_plus`
 - Job `e59d9c35-492` recovered by evaluating the latest saved official checkpoint from that interrupted continuation.
 - Job `dcec3e80-62f` completed the 260k-target continuation and scored the official checkpoint on the primary 35-example setting.
 - Job `66bf159a-c74` evaluated the same official checkpoint across 20, 35, and 50 in-context examples.
+- Job `d257c12a-668` trained and evaluated the released attention-only and MLP-only ablation variants.
 
 ## Results Achieved
 
@@ -48,7 +49,16 @@ Job `e59d9c35-492` scored the recovered checkpoint at `train_step=179000`, yield
 
 Job `dcec3e80-62f` completed the planned 260k-target continuation and produced `mse=0.3187`, which is the first valid official-method score that beats both benchmark comparators on the primary target.
 
-The canonical score file now includes variance, OLS, and official-method scores for 20-, 35-, and 50-example context settings. Since the same released method beats OLS on additional context lengths beyond the primary setting, the current milestone is `core_claim_plus`.
+The canonical score file now includes variance, OLS, and official-method scores for 20-, 35-, and 50-example context settings. Since the same released method beats OLS on additional context lengths beyond the primary setting, this established the `core_claim_plus` milestone before the attention ablation.
+
+Attention ablation from job `d257c12a-668`:
+
+| Method | MSE | log MSE | Status |
+| --- | ---: | ---: | --- |
+| `ao_8layer_1head` | 5.0213 | 1.6137 | Learns useful counterfactual prediction |
+| `mlp_only` | 170.1481 | 5.1367 | Near variance-level error |
+
+The attention-only variant is about 34x lower MSE than the MLP-only variant. This supports the paper's secondary attention-ablation claim, so the current milestone is `secondary_claims`.
 
 ## Issues Encountered
 
@@ -57,16 +67,18 @@ The canonical score file now includes variance, OLS, and official-method scores 
 - The first 100k continuation attempt exposed one more official-code invariant: large task-diversity settings must scale with the active training horizon.
 - The 200k continuation was interrupted by cluster node reassignment before evaluation. This is an infrastructure interruption, not evidence that the paper method failed.
 - The current official learned score supports the primary claim but does not numerically match the paper's reported curve, likely because this reproduction follows a longer training horizon and still has limited replicated settings.
+- The ablation job initially left `log_mse` undeclared for non-primary experiments in `reference.json`; this turn declares it as a zero-weight diagnostic to keep method outputs and scoring validation aligned.
 
 ## What Remains
 
-- Train and evaluate the released attention-only and MLP-only variants for the paper's attention ablation.
-- If the attention-only variant clearly outperforms the MLP-only variant on the same task, promote the milestone to `secondary_claims`.
-- If budget remains after that, expand to depth ablations or a non-linear function extension.
+- Train and evaluate the released depth/head-count ablation variants for the paper's depth comparison.
+- If the depth comparison shows better performance for deeper variants, promote the milestone to `majority`.
+- If budget remains after that, expand to a non-linear function extension.
 
 ## Deviations From Paper
 
 - The active method is the released ICCR algorithm and configuration for the main linear-regression task.
 - The successful core-claim run extended the training horizon to a 260k target, longer than the paper's main reported setting. This was needed because the reproduced 50k-179k checkpoints did not yet beat OLS, while the algorithm, data generator, and model configuration stayed aligned with the released ICCR code.
 - The context-length sweep reused the same 260k-target checkpoint rather than changing the method.
-- The next job trains the paper's released attention-only and MLP-only ablation variants for 100k target steps each. This uses a longer target than the paper's visually reported 50k-step ablation curve because the reproduced main checkpoint needed a longer training horizon to beat OLS.
+- The attention ablation trained the paper's released attention-only and MLP-only variants for 100k target steps each. This uses a longer target than the paper's visually reported 50k-step ablation curve because the reproduced main checkpoint needed a longer training horizon to beat OLS.
+- The next job uses the same 100k target for released depth/head-count ablation variants.
