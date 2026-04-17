@@ -2,7 +2,9 @@
 
 ## Status
 
-Current state: `full`
+Current state: `majority`
+
+The inherited workspace covered the complete local `scoring/reference.json` contract, but that contract is narrower than the full paper. A strict paper-level audit leaves the milestone at `majority`: the reproduction covers the core linear counterfactual reasoning result plus several secondary result families, but it does not reproduce the SDE/cyclic-sequence, data-diversity/OOD, or latent-probe/noise-abduction-head studies.
 
 ## What Works
 
@@ -109,7 +111,9 @@ All three nonlinear extensions are now on the same scale as, or better than, the
 
 ## What Remains
 
-- No required reference-contract experiments remain. Potential future work would improve convergence or absolute paper-match quality rather than coverage.
+- No required local reference-contract experiments remain.
+- Paper-level gaps remain: the SDE/cyclic-sequence experiment, data-diversity/OOD sweep, residual-stream probing, and noise-abduction-head intervention are not implemented as reusable scored targets.
+- Potential future work would improve convergence or absolute paper-match quality and add the missing paper-level result families.
 
 ## Deviations From Paper
 
@@ -123,15 +127,14 @@ All three nonlinear extensions are now on the same scale as, or better than, the
 
 ## Audit Confirmation (2026-04-17)
 
-The audit confirmed the reproduction is complete, honest, and trustworthy:
+The audit confirmed the local score contract is complete and trustworthy:
 - All 23 reference methods (across 6 experiments) are present in `scoring/scores.json`
 - All experiments (primary, context-length sweep, attention ablation, depth comparison, nonlinear extensions) are covered
 - `gpt2_standard` (MSE 0.319) beats both `variance_baseline` (MSE 167) and `ols_optimal` (MSE 0.77) on the primary experiment
 - Nonlinear extension methods beat their paper-reported values
 - Evaluation is method-agnostic (in `eval/` only, not in `method/`)
 - All validation checks pass
-- Previous agent correctly completed work through `full` milestone
-- Milestone restored from `near_complete` to `full`
+- Previous agents completed the local reference contract, but the strict paper-level milestone is `majority` because several reported result families remain unscored.
 - Obsolete simplified top-level method training/evaluation files and scripts were removed, leaving the vendored official ICCR implementation as the active method path.
 
 ## Continuation Audit (2026-04-17 06:43 UTC)
@@ -158,3 +161,10 @@ The audit confirmed the reproduction is complete, honest, and trustworthy:
 - Revised public problem/scoring guidance to remove architecture-specific leakage from from-scratch-facing files.
 - Added canonical `relative_mse_to_ols` output in `scripts/evaluate.sh` for the context-length experiments and regenerated `scoring/scores.json`.
 - Re-ran `python validate.py --compare`; all checks pass. A standalone `scripts/evaluate.sh` smoke test also completed successfully.
+
+## Strict Milestone Audit (2026-04-17 07:15 UTC)
+
+- Re-ran `python validate.py --compare`; all checks pass.
+- Confirmed `eval/` and `data/` do not import from `method/`.
+- Confirmed the central result remains valid: the official ICCR GPT-2 score at 35 examples (`mse=0.3187`) beats both the variance baseline (`mse=166.7156`) and OLS baseline (`mse=0.7720`).
+- Corrected the self-reported milestone to `majority`. The workspace reproduces the core claim, context-length behavior, attention/depth ablations, and nonlinear extensions, but not every reported paper result.

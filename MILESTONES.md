@@ -1,8 +1,13 @@
 # Reproduction Milestones
 
-**Current: full**
+**Current: majority**
 
 ## Progress Log
+
+### [2026-04-17 07:15] - majority
+- Re-audited the inherited `full` claim against the paper, not only against the local reference contract.
+- Confirmed the official ICCR implementation supports the core claim and covers the main linear task, context sweep, attention ablation, depth comparison, and nonlinear extensions.
+- Downgraded the self-reported milestone from `full` to `majority` because the paper's SDE/cyclic-sequence, diversity/OOD, and probing/noise-head result families are not reproduced in the reusable score contract.
 
 ### [2026-04-17 07:37] - full
 - Completed final verification of the `full` workspace.

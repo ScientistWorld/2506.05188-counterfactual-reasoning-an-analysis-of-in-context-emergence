@@ -4,5 +4,5 @@
 action: done
 gpus: 0
 test: false
-milestone: full
-notes: "Final verification complete. Fixed eval/method separation and method-safe docs, regenerated relative OLS metrics, and validate.py --compare passes."
+milestone: majority
+notes: "Strict audit complete. Core claim and several secondary result families are reproduced with validate.py --compare passing, but paper-level SDE, diversity/OOD, and probing/noise-head studies remain outside the score contract, so the honest milestone is majority."
