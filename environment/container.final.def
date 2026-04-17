@@ -1,0 +1,67 @@
+# Apptainer definition file for ICCR (In-Context Counterfactual Reasoning)
+#
+# Build: apptainer build container.sif container.def
+#
+# Keep this file limited to the base image and OS-level packages only.
+# Python package installation belongs in environment/setup.sh.
+
+Bootstrap: docker
+From: pytorch/pytorch:2.5.1-cuda12.1-cudnn9-runtime
+
+%post
+    apt-get update
+    apt-get install -y --no-install-recommends ca-certificates wget
+    rm -rf /var/lib/apt/lists/*
+
+
+
+    # --- Frozen environment (39 packages) ---
+    # Sources: 0 both, 13 overlay-only, 26 setup-only
+    pip install --break-system-packages uv 2>/dev/null || pip install uv 2>/dev/null || true
+    export UV_SYSTEM_PYTHON=1 UV_BREAK_SYSTEM_PACKAGES=1
+    uv pip install --system \
+        '2' \  # setup
+        'actual' \  # setup
+        'autocommand==2.2.2' \  # overlay
+        'backports.tarfile==1.2.0' \  # overlay
+        'base' \  # setup
+        'but' \  # setup
+        'command' \  # setup
+        'container' \  # setup
+        'critical_imports' \  # setup
+        'echo' \  # setup
+        'expected' \  # setup
+        'found.' \  # setup
+        'if' \  # setup
+        'importlib_metadata==8.7.1' \  # overlay
+        'in' \  # setup
+        'interpreter' \  # setup
+        'is' \  # setup
+        'jaraco.context==6.1.0' \  # overlay
+        'jaraco.functools==4.4.0' \  # overlay
+        'jaraco.text==4.0.0' \  # overlay
+        'mods' \  # setup
+        'more_itertools==10.8.0' \  # overlay
+        'not' \  # setup
+        'packaging==26.0' \  # overlay
+        'platformdirs==4.4.0' \  # overlay
+        'py_bin' \  # setup
+        'python' \  # setup
+        'required' \  # setup
+        'required_versions' \  # setup
+        'setuptools==82.0.1' \  # overlay
+        'the' \  # setup
+        'tomli==2.4.0' \  # overlay
+        'true' \  # setup
+        'uv' \  # setup
+        'uv_bin' \  # setup
+        'version' \  # setup
+        'was' \  # setup
+        'wheel==0.46.3' \  # overlay
+        'zipp==3.23.0'  # overlay
+
+%environment
+    export HOME=/home/user
+    export PYTHONUNBUFFERED=1
+    export UV_SYSTEM_PYTHON=1
+    export UV_BREAK_SYSTEM_PACKAGES=1
