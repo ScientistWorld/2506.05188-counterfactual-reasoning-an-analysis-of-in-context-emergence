@@ -5,4 +5,4 @@ action: done
 gpus: 0
 test: false
 milestone: full
-notes: "Packaging audit complete: no external artifacts required; download.sh and path checks are fresh-clone safe."
+notes: "Full reproduction already achieved and revalidated this turn. Fixed container/setup packaging split; validate.py --compare and evaluate.sh smoke test pass."

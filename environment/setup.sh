@@ -7,17 +7,18 @@
 
 set -euo pipefail
 
-UV_BIN="$(command -v uv)"
 PY_BIN="${PY_BIN:-$(command -v python || command -v python3 || true)}"
-
-if [ -z "${UV_BIN}" ]; then
-    echo "uv is required during environment setup but was not found on PATH." >&2
-    exit 1
-fi
 
 if [ -z "${PY_BIN}" ] || [ ! -x "${PY_BIN}" ]; then
     echo "A Python interpreter is required in the base container but was not found." >&2
     exit 1
+fi
+
+UV_BIN="$(command -v uv || true)"
+if [ -z "${UV_BIN}" ]; then
+    echo "uv not found on PATH; installing uv in the setup overlay."
+    "${PY_BIN}" -m pip install --break-system-packages uv 2>/dev/null || "${PY_BIN}" -m pip install uv
+    UV_BIN="$(command -v uv)"
 fi
 
 have_all_packages() {

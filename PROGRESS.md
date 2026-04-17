@@ -142,3 +142,11 @@ The audit confirmed the reproduction is complete, honest, and trustworthy:
 - Fixed `scripts/run.sh` so its default `RUN_MODE` is the core `train_eval` path. A bare submitted job now starts from the primary method run rather than resuming an ablation subset.
 - The validator's comparison output is correct, but its success-summary line still reports the nested `scores.json` count as `1 experiments, 6 methods`. `validate.py` is mounted read-only as a system file in this workspace, so that display-only issue could not be patched here.
 - Several secondary ablation/depth scores remain more than 10x above the visually extracted paper numbers. This was investigated during audit: the active implementation is the released ICCR algorithm, not a surrogate, and the affected results preserve the paper's qualitative ordering. The primary core claim and all scored experiments remain covered in `scoring/scores.json`.
+
+## Final Packaging Audit (2026-04-17 07:04 UTC)
+
+- Re-ran `python validate.py --compare`; all scoring, separation, and path checks pass.
+- Smoke-tested `scripts/evaluate.sh` with the canonical `scoring/scores.json` merged into a temporary output file; it completed successfully.
+- Compiled the local Python entry points with `python -m py_compile`; only vendored warning messages were emitted during validation.
+- Moved the `uv` fallback out of `environment/container.def` and into `environment/setup.sh`, keeping the container definition limited to OS-level packages.
+- `README.md` and `manifest.json` are currently bind-mounted character devices owned by root. They cannot be removed or rewritten from this session (`Device or resource busy`), so their dirty git status is a harness artifact rather than a reproducibility file edited by this turn.

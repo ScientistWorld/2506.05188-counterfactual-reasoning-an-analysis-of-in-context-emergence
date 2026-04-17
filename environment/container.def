@@ -13,10 +13,6 @@ From: pytorch/pytorch:2.5.1-cuda12.1-cudnn9-runtime
     apt-get install -y --no-install-recommends ca-certificates wget
     rm -rf /var/lib/apt/lists/*
 
-    # Install uv for Python package management
-    pip install --break-system-packages uv 2>/dev/null || pip install uv 2>/dev/null || true
-    export UV_SYSTEM_PYTHON=1 UV_BREAK_SYSTEM_PACKAGES=1
-
 %environment
     export HOME=/home/user
     export PYTHONUNBUFFERED=1

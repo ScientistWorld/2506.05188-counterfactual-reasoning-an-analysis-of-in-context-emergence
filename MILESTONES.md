@@ -18,5 +18,11 @@
 - Fixed `scripts/run.sh` so a bare job defaults to the core train/evaluate path instead of an attention-ablation resume path.
 - The strict paper-number audit still finds several secondary ablation scores far above the paper's plotted values, but they are produced by the official algorithm, preserve the relevant ordering, and the full score contract is covered.
 
+### [2026-04-17 07:04] - full
+- Re-checked the paper-method path with parallel sub-agent audits and local validation.
+- Confirmed the core reproduction still supports the central claim: the official GPT-2 ICCR checkpoint beats both OLS and variance baselines on the main 35-example counterfactual regression task.
+- Removed Python package installation from `environment/container.def`; `environment/setup.sh` now handles a missing `uv` binary inside the setup overlay.
+- Noted that root `README.md` and `manifest.json` are bind-mounted character devices in this harness and cannot be restored from inside the workspace.
+
 ## Stop Justification
 - Completed at milestone `full`.
