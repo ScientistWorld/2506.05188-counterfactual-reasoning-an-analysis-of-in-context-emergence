@@ -249,3 +249,8 @@
 - Job `a9405d81-78b` completed the first scored depth/head-count comparison using the released ICCR variants.
 - The 8-layer/1-head full Transformer achieved `mse=1.4943`, while the 4-layer/2-head full Transformer achieved `mse=1.8676`; both are above the paper reference curve, but the ordering supports the paper's depth comparison claim.
 - The canonical score file now covers the main task, context sweep, attention ablation, and depth comparison, so the milestone advances to `majority`.
+
+### [2026-04-17 03:00] - majority
+- Job `f22d3077-882` completed the remaining full-Transformer depth variants at the same 100k target.
+- The full-model depth ordering is now monotonic in the reproduced scores: `full_8layer_1head` at `mse=1.4943`, `full_4layer_2head` at `mse=1.8676`, `full_2layer_4head` at `mse=2.3436`, and `full_1layer_8head` at `mse=3.0096`.
+- The milestone remains `majority`; the next submission targets the attention-only depth variants needed to broaden the same comparison.

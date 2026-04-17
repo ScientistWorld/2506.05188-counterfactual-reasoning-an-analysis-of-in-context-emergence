@@ -18,6 +18,7 @@ Current state: `majority`
 - Job `d257c12a-668` trained and evaluated the released attention-only and MLP-only ablation variants.
 - Job `eb118520-835` started the released depth/head-count ablation but was orphaned by Hive during the first variant; the partial checkpoint was saved and can be resumed.
 - Job `a9405d81-78b` resumed and completed the first two released depth/head-count comparison variants.
+- Job `f22d3077-882` completed the remaining two full-transformer depth/head-count variants.
 
 ## Results Achieved
 
@@ -62,14 +63,16 @@ Attention ablation from job `d257c12a-668`:
 
 The attention-only variant is about 34x lower MSE than the MLP-only variant. This supports the paper's secondary attention-ablation claim and established the `secondary_claims` milestone before the depth comparison run.
 
-Depth comparison from job `a9405d81-78b`:
+Full-transformer depth comparison from jobs `a9405d81-78b` and `f22d3077-882`:
 
 | Method | MSE | log MSE | Status |
 | --- | ---: | ---: | --- |
-| `full_8layer_1head` | 1.4943 | 0.4016 | Better of the two scored full variants |
-| `full_4layer_2head` | 1.8676 | 0.6247 | Weaker than the deeper full variant |
+| `full_8layer_1head` | 1.4943 | 0.4016 | Best reproduced full-depth variant |
+| `full_4layer_2head` | 1.8676 | 0.6247 | Weaker than 8-layer |
+| `full_2layer_4head` | 2.3436 | 0.8517 | Weaker than 4-layer |
+| `full_1layer_8head` | 3.0096 | 1.1018 | Weakest reproduced full-depth variant |
 
-The 8-layer/1-head full Transformer has about 20% lower MSE than the 4-layer/2-head full Transformer. The absolute values remain far above the visually extracted paper numbers, but the ordering supports the depth comparison claim and brings the reproduction to `majority` coverage.
+The full-transformer depth sweep is monotonic: deeper variants produce lower MSE at the same 100k target. The absolute values remain far above the visually extracted paper numbers, but the ordering supports the depth comparison claim and keeps the reproduction at `majority` coverage.
 
 ## Issues Encountered
 
@@ -83,7 +86,7 @@ The 8-layer/1-head full Transformer has about 20% lower MSE than the 4-layer/2-h
 
 ## What Remains
 
-- Train and evaluate the remaining released depth/head-count ablation variants for broader depth-comparison coverage.
+- Train and evaluate the remaining attention-only depth/head-count variants for broader depth-comparison coverage.
 - If budget remains after that, expand to a non-linear function extension.
 
 ## Deviations From Paper
@@ -92,4 +95,4 @@ The 8-layer/1-head full Transformer has about 20% lower MSE than the 4-layer/2-h
 - The successful core-claim run extended the training horizon to a 260k target, longer than the paper's main reported setting. This was needed because the reproduced 50k-179k checkpoints did not yet beat OLS, while the algorithm, data generator, and model configuration stayed aligned with the released ICCR code.
 - The context-length sweep reused the same 260k-target checkpoint rather than changing the method.
 - The attention ablation trained the paper's released attention-only and MLP-only variants for 100k target steps each. This uses a longer target than the paper's visually reported 50k-step ablation curve because the reproduced main checkpoint needed a longer training horizon to beat OLS.
-- The first scored depth comparison covers the first two released full-transformer variants (`full_8layer_1head` and `full_4layer_2head`) at a 100k target. The next job continues the same target for `full_2layer_4head` and `full_1layer_8head`.
+- The scored depth comparison now covers all four released full-transformer depth/head-count variants at a 100k target. The next job continues the same target for the released attention-only depth variants (`ao_8layer_1head` and `ao_4layer_2head`).

@@ -2,4 +2,4 @@ action: submit
 milestone: majority
 gpus: 1
 test: false
-notes: "Depth subset completed: full_8layer_1head MSE=1.4943 vs full_4layer_2head MSE=1.8676, supporting the paper's depth-ordering claim. Next job trains and scores full_2layer_4head plus full_1layer_8head at the same 100k target."
+notes: "Full-transformer depth sweep is now monotonic: 8L/1H MSE=1.4943, 4L/2H=1.8676, 2L/4H=2.3436, 1L/8H=3.0096. Next job scores the remaining attention-only depth variants ao_8layer_1head and ao_4layer_2head at the same 100k target."

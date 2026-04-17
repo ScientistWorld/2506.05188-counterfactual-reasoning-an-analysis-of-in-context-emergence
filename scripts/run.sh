@@ -138,7 +138,7 @@ fi
 if [ "${RUN_MODE}" = "depth_comparison" ]; then
     DEPTH_TRAIN_STEPS="${DEPTH_TRAIN_STEPS:-100000}"
     DEPTH_DIVERSITY="${DEPTH_DIVERSITY:-$((DEPTH_TRAIN_STEPS * BATCH_SIZE * MODEL_N_DIMS))}"
-    DEPTH_VARIANTS="${DEPTH_VARIANTS:-full_2layer_4head,full_1layer_8head}"
+    DEPTH_VARIANTS="${DEPTH_VARIANTS:-ao_8layer_1head,ao_4layer_2head}"
     DEPTH_JSONS=()
 
     should_run_depth_variant() {
