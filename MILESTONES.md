@@ -41,4 +41,4 @@
 - Noted that root `README.md` and `manifest.json` are bind-mounted character devices in this harness and cannot be restored from inside the workspace.
 
 ## Stop Justification
-- Final verification completed at milestone `majority`. The workspace is a usable gym and reproduces the central claim plus several secondary experiments, but it does not cover every reported paper result family and some secondary ablation/depth scores are not numerically close enough to justify `full`.
+- Completed at milestone `majority`.
