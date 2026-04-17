@@ -5,4 +5,4 @@ action: done
 gpus: 0
 test: false
 milestone: full
-notes: "Full reproduction already achieved and revalidated this turn. Fixed container/setup packaging split; validate.py --compare and evaluate.sh smoke test pass."
+notes: "Final verification complete. Fixed eval/method separation and method-safe docs, regenerated relative OLS metrics, and validate.py --compare passes."

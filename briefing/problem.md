@@ -16,29 +16,27 @@ Each training example is a sequence:
 - `x^CF` is the counterfactual input
 - `y^CF` is the target counterfactual output
 
-## Data Generation (Linear Regression, Additive Noise)
+## Data Generation
 
-**SCM**: X := U_X, Y := β · X + U_Y
+The benchmark uses a synthetic structural regression task with additive noise:
 
-where:
-- U_X | θ ~ N(θ, I_E) (E-dimensional)
-- U_Y | θ ~ N(θ, I_E)
-- β | θ ~ N(θ, I_E)
-- X^CF ~ U([-6, 6]^E)
+```
+X := U_X
+Y := beta * X + U_Y
+```
 
-**Key property**: counterfactual target is y^CF = β · x^CF + U_Y = β · (x^CF - x_z) + y_z
+For each prompt, a latent vector `theta` defines the distribution of the observed examples. Inputs, additive noise, and regression coefficients are sampled conditionally on this latent vector, and the counterfactual query input is sampled independently from a bounded uniform range.
+
+The counterfactual target keeps the additive noise from the indexed factual observation while changing the input to `x^CF`.
 
 ## Problem Difficulty
 
-The task requires:
-1. Identifying the latent parameter θ from in-context examples
-2. Inferring the noise U_Y consistent with the observed (x_z, y_z)
-3. Computing the counterfactual prediction using the noise and new input
+The task requires using the factual examples in the prompt to infer the relationship governing the current sequence, then applying the indexed factual residual to the counterfactual query. Methods should solve the task from the visible prompt alone; they must not access generator internals at evaluation time.
 
 ## Evaluation Metric
 
 **Primary metric**: Mean Squared Error (MSE) on counterfactual predictions, log-transformed for readability. Lower is better.
 
-The baseline of predicting the constant mean yields MSE ≈ Var(y^CF) ≈ 169 (log ≈ 5.13).
+The baseline of predicting the constant mean yields MSE around the variance of the counterfactual targets, approximately 169 in the main benchmark.
 
-The estimated optimal MSE using OLS estimation ranges from ~0.47 to ~0.61 (for 30-50 in-context examples).
+A strong prompt-only regression baseline provides an additional comparison point across context lengths.

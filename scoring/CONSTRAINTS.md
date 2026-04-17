@@ -15,8 +15,8 @@
 ## Allowed solution scope
 
 - Solve the task from the prompt itself rather than with oracle access to the latent variables or the data generator internals.
-- Do not use closed-form counterfactual calculators, symbolic shortcuts, retrieval systems, or external pretrained systems as the main scored solution.
-- Baselines may differ only where a scored experiment explicitly defines a comparison point.
+- Prompt-only estimators are allowed if they consume exactly the same prompt fields as learned methods and are evaluated through the same prediction interface.
+- Do not use retrieval systems, external pretrained systems, hidden labels, or generator-side latent variables as the main scored solution.
 
 ## Training and evaluation
 

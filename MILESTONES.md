@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-04-17 07:37] - full
+- Completed final verification of the `full` workspace.
+- Moved solution-side helper code out of `eval/` so the reusable evaluation package stays method-agnostic.
+- Tightened public problem and scoring documentation to avoid leaking the paper method to from-scratch scientist agents.
+- Added `relative_mse_to_ols` to canonical evaluation outputs and re-ran `python validate.py --compare`; all checks pass.
+
 ### [2026-04-17 06:38] - full
 - Verified `scoring/reference.json` and `scoring/scores.json` with `python validate.py --compare`.
 - All 23 reference methods across 6 experiments are scored from the released ICCR method path or method-agnostic baselines.

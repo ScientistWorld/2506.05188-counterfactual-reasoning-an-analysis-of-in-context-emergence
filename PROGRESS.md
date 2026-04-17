@@ -150,3 +150,11 @@ The audit confirmed the reproduction is complete, honest, and trustworthy:
 - Compiled the local Python entry points with `python -m py_compile`; only vendored warning messages were emitted during validation.
 - Moved the `uv` fallback out of `environment/container.def` and into `environment/setup.sh`, keeping the container definition limited to OS-level packages.
 - `README.md` and `manifest.json` are currently bind-mounted character devices owned by root. They cannot be removed or rewritten from this session (`Device or resource busy`), so their dirty git status is a harness artifact rather than a reproducibility file edited by this turn.
+
+## Final Verification Audit (2026-04-17 07:37 UTC)
+
+- Confirmed the `full` milestone remains justified: all six reference experiments and all 23 reference methods have corresponding reproduced scores.
+- Moved method-specific helper code from `eval/` to `method/reproduction_helpers/`, leaving `eval/` as a method-agnostic score and benchmark surface.
+- Revised public problem/scoring guidance to remove architecture-specific leakage from from-scratch-facing files.
+- Added canonical `relative_mse_to_ols` output in `scripts/evaluate.sh` for the context-length experiments and regenerated `scoring/scores.json`.
+- Re-ran `python validate.py --compare`; all checks pass. A standalone `scripts/evaluate.sh` smoke test also completed successfully.

@@ -73,7 +73,7 @@ def parse_args() -> argparse.Namespace:
 def load_model(checkpoint_path: str, device: str, variant: str):
     import torch
 
-    from eval.model import build_model
+    from method.reproduction_helpers.model import build_model
 
     checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=False)
     config = checkpoint.get("config", {})
@@ -94,7 +94,7 @@ def load_model(checkpoint_path: str, device: str, variant: str):
 
 
 def evaluate_entry(entry: dict, args: argparse.Namespace, device: str):
-    from eval.dataset import run_full_evaluation
+    from data.dataset import run_full_evaluation
 
     checkpoint, model = load_model(entry["checkpoint"], device, entry["variant"])
     config = {

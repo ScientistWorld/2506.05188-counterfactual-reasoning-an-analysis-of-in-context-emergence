@@ -127,6 +127,20 @@ def deep_merge_scores(base, extra):
     return base
 
 
+def add_relative_ols_metrics(scores):
+    """Add MSE ratios against the OLS reference where that baseline is present."""
+    for experiment, methods in scores.items():
+        ols = methods.get("ols_optimal", {})
+        ols_mse = ols.get("mse")
+        if not isinstance(ols_mse, (int, float)) or ols_mse <= 0:
+            continue
+        for metrics in methods.values():
+            mse = metrics.get("mse")
+            if isinstance(mse, (int, float)):
+                metrics["relative_mse_to_ols"] = mse / ols_mse
+    return scores
+
+
 method_json = sys.argv[1]
 output_json = Path(sys.argv[2])
 n_samples = int(sys.argv[3])
@@ -157,6 +171,7 @@ if method_json:
     scores = deep_merge_scores(scores, method_scores)
 
 output_json.parent.mkdir(parents=True, exist_ok=True)
+scores = add_relative_ols_metrics(scores)
 wrapped_scores = wrap_scores(scores)
 with open(output_json, "w") as f:
     json.dump(wrapped_scores, f, indent=2)
