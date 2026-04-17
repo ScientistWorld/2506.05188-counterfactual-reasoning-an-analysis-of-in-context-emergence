@@ -2,28 +2,32 @@
 
 ## Initial Assessment
 
-The workspace started this verification turn at milestone `full`. That milestone is justified: `scoring/scores.json` contains reproduced results for all six experiments in `scoring/reference.json`, including the main counterfactual-regression result, context-length sweep, ablation comparisons, depth comparison, and nonlinear extensions. The core learned method result beats both the variance and prompt-only regression baselines on the primary 35-example task.
+The workspace arrived with a previously claimed `full` milestone, but the active milestone files had already been corrected to `majority` after a stricter paper-level audit. The local gym is functional: the official ICCR code release is vendored under `method/`, the reusable score contract covers six experiments, `scoring/scores.json` contains entries for every method in `scoring/reference.json`, and `python validate.py --compare` passes.
+
+The `full` claim is not justified against the complete paper. The score contract does not include every reported result family, and several secondary ablation/depth scores are more than 10x away from the visually extracted reference values. The central claim is reproduced: the learned method beats both variance and OLS baselines on the main counterfactual-regression setting.
 
 ## Issues Found
 
-- **Critical:** `eval/` contained solution-side model and checkpoint aggregation helpers (`eval/model.py`, `eval/aggregate_scores.py`). The active evaluator did not import them, but their presence leaked the paper method into the from-scratch problem surface.
-- **Major:** The method-agnostic briefing and scoring guide documents still named or implied the paper's architecture and component choices in a few places.
-- **Major:** `scoring/reference.json` defined `relative_mse_to_ols` for the context-length experiments, but canonical `scripts/evaluate.sh` did not add that metric to `scoring/scores.json`.
-- **Minor:** Existing harness artifacts leave unrelated dirty status in `jobs/`, `trajectory/`, `README.md`, and `manifest.json`. Those are system artifacts, not gym files changed by this verification.
+- **Major:** The prior `full` milestone overstated paper-level coverage. The reusable score contract omits the SDE/cyclic-sequence, data-diversity/OOD, and residual-probing/noise-head result families.
+- **Major:** Several reproduced attention/depth ablation values are directionally aligned but more than 10x worse than the paper's plotted references. These scores come from the released method path, but they should not be treated as a numerically complete reproduction.
+- **Minor:** `jobs/` and `trajectory/` artifacts were tracked even though they are generated workflow logs and should stay out of the reusable gym repository.
+- **Minor:** The train/test split is lightweight. It uses different deterministic samples for baselines, but learned-method scores are merged from aggregate JSON rather than re-running method inference separately for a hidden split.
+- **Cosmetic:** `README.md` and `manifest.json` remain dirty harness artifacts in this environment. They are bind-mounted special files and are not part of the gym content changed by this verification.
 
 ## Fixes Applied
 
-- Moved solution-side helpers from `eval/` into `method/reproduction_helpers/` and updated their imports so `eval/` remains method-agnostic.
-- Tightened `briefing/problem.md`, `briefing/evaluation.md`, `scoring/EXPERIMENTS.md`, `scoring/TARGETS.md`, and `scoring/CONSTRAINTS.md` to describe the task, metrics, and constraints without exposing the paper's specific architecture or implementation choices.
-- Updated `scripts/evaluate.sh` to compute `relative_mse_to_ols` whenever an `ols_optimal` baseline is present, then regenerated `scoring/scores.json`.
-- Re-ran `python validate.py --compare`; all scoring and structure checks pass.
-- Smoke-tested `scripts/evaluate.sh` with canonical scores merged into a temporary output path; it completed successfully.
+- Removed tracked `jobs/` and `trajectory/` artifacts from the git index while leaving the physical ignored files in place for the current harness.
+- Confirmed `scripts/download.sh` is self-contained for this synthetic-data gym and contains no `shared/` references or unverified URLs.
+- Confirmed committed `method/`, `eval/`, `baseline/`, and `scripts/` code contains no `shared/` path dependencies.
+- Confirmed `eval/` and `data/` are independent from `method/`; `python validate.py --compare` reports import-separation checks as passing.
+- Smoke-tested `scripts/evaluate.sh` standalone with a temporary output path; it completed successfully and wrote scores.
+- Kept the milestone at `majority` because the workspace reproduces the core claim and several secondary experiments, but not the full paper.
 
 ## Final Judgment
 
-The workspace is ready to serve as a research gym. Improve-mode agents can run the packaged paper method and compare against all reproduced scores. From-scratch agents can use the problem, data, evaluation scripts, and scoring guidance without seeing method code in the `eval/` surface. The remaining limitation is numerical match quality on some ablation/depth variants: they preserve the paper's qualitative ordering but are worse than visually extracted paper values. This is documented in `PROGRESS.md` and does not invalidate the full coverage milestone because the scores come from the released method path rather than a surrogate.
+The workspace is usable as a research gym with clear limitations. Improve-mode agents can run the packaged official-method reproduction and compare against the reproduced score contract. From-scratch agents can use the method-agnostic problem, data, and evaluation surface without depending on `method/`. The benchmark should be understood as a majority reproduction of the paper's accessible scored experiments, not a full reproduction of every reported analysis.
 
-- Milestone: full
-- Ready for gym use: yes
-- Confidence: high
-- Key limitation: Some ablation/depth scores are directionally correct but not numerically close to the paper's plotted values.
+- Milestone: majority
+- Ready for gym use: partial
+- Confidence: medium
+- Key limitation: The score contract omits several paper result families and some secondary ablation/depth numbers are far from the paper's plotted values.

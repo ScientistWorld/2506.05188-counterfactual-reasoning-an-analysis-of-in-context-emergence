@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-04-17 07:20] - majority
+- Completed final verification with the stricter paper-level checklist.
+- Confirmed validation and standalone evaluation pass, and removed tracked generated `jobs/` and `trajectory/` artifacts from the repository index.
+- Kept the milestone at `majority`: the gym is usable and the core claim is reproduced, but unscored paper result families and large secondary ablation/depth numerical gaps prevent an honest `full` milestone.
+
 ### [2026-04-17 07:15] - majority
 - Re-audited the inherited `full` claim against the paper, not only against the local reference contract.
 - Confirmed the official ICCR implementation supports the core claim and covers the main linear task, context sweep, attention ablation, depth comparison, and nonlinear extensions.
@@ -36,4 +41,4 @@
 - Noted that root `README.md` and `manifest.json` are bind-mounted character devices in this harness and cannot be restored from inside the workspace.
 
 ## Stop Justification
-- Completed at milestone `full`.
+- Final verification completed at milestone `majority`. The workspace is a usable gym and reproduces the central claim plus several secondary experiments, but it does not cover every reported paper result family and some secondary ablation/depth scores are not numerically close enough to justify `full`.

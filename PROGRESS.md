@@ -168,3 +168,10 @@ The audit confirmed the local score contract is complete and trustworthy:
 - Confirmed `eval/` and `data/` do not import from `method/`.
 - Confirmed the central result remains valid: the official ICCR GPT-2 score at 35 examples (`mse=0.3187`) beats both the variance baseline (`mse=166.7156`) and OLS baseline (`mse=0.7720`).
 - Corrected the self-reported milestone to `majority`. The workspace reproduces the core claim, context-length behavior, attention/depth ablations, and nonlinear extensions, but not every reported paper result.
+
+## Final Verification Cleanup (2026-04-17 07:20 UTC)
+
+- Kept the conservative `majority` milestone after applying the final-verification checklist to the full paper, not only to the local `reference.json` contract.
+- Confirmed validation and standalone evaluation still pass.
+- Removed generated `jobs/` and `trajectory/` logs from the tracked git index so fresh clones are not burdened with run artifacts.
+- The environment is suitable for gym use, but future users should treat the current scores as a majority reproduction because SDE/cyclic-sequence, diversity/OOD, and residual-probing/noise-head studies are not part of the scored target set.

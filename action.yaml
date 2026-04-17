@@ -5,4 +5,4 @@ action: done
 gpus: 0
 test: false
 milestone: majority
-notes: "Strict audit complete. Core claim and several secondary result families are reproduced with validate.py --compare passing, but paper-level SDE, diversity/OOD, and probing/noise-head studies remain outside the score contract, so the honest milestone is majority."
+notes: "Final verification complete. The gym validates and is usable, but unscored paper result families plus large secondary ablation/depth gaps keep the honest milestone at majority."
