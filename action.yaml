@@ -1,5 +1,5 @@
 action: submit
-milestone: core_claim
+milestone: core_claim_plus
 gpus: 1
-test: true
-notes: "Core claim reached at the 260k-target official ICCR checkpoint (35-example MSE=0.3187 < OLS=0.7720). Next job runs a GPU context-length sweep at 20/35/50 in-context examples using the same checkpoint to attempt core_claim_plus."
+test: false
+notes: "Core claim plus reached: the official checkpoint beats OLS at 20/35/50 examples. Next job trains and scores the released attention-only and MLP-only ablation variants for 100k target steps to attempt secondary_claims."

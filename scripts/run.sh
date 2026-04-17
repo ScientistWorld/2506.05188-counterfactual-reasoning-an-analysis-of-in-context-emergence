@@ -4,6 +4,8 @@
 # counterfactual task before scoring. RUN_MODE=evaluate scores only the primary
 # 35-example setting. RUN_MODE=sweep_eval scores the latest checkpoint across
 # context lengths, which is useful after the core claim is established.
+# RUN_MODE=attention_ablation trains and scores the released attention-only
+# and MLP-only variants for the paper's attention ablation.
 
 set -euo pipefail
 
@@ -35,7 +37,7 @@ export TRAIN_STEPS="${TRAIN_STEPS:-260000}"
 export SAVE_EVERY_STEPS="${SAVE_EVERY_STEPS:-1000}"
 export BATCH_SIZE="${BATCH_SIZE:-64}"
 export MODEL_N_DIMS="${MODEL_N_DIMS:-5}"
-export RUN_MODE="${RUN_MODE:-sweep_eval}"
+export RUN_MODE="${RUN_MODE:-attention_ablation}"
 # The released dataset code asserts this identity for large diversity values.
 # For the paper's 50k-step run this equals 16,000,000; for continuation runs it
 # must scale with the active training horizon.
@@ -43,6 +45,93 @@ export DIVERSITY="${DIVERSITY:-$((TRAIN_STEPS * BATCH_SIZE * MODEL_N_DIMS))}"
 export EVAL_STEPS="${EVAL_STEPS:-100}"
 
 mkdir -p "${RUN_ROOT}" /home/user/tmp /home/user/scoring
+
+if [ "${RUN_MODE}" = "attention_ablation" ]; then
+    ABLATION_TRAIN_STEPS="${ABLATION_TRAIN_STEPS:-100000}"
+    ABLATION_DIVERSITY="${ABLATION_DIVERSITY:-$((ABLATION_TRAIN_STEPS * BATCH_SIZE * MODEL_N_DIMS))}"
+    ABLATION_JSONS=()
+
+    train_and_eval_ablation() {
+        local config_path="$1"
+        local run_id="$2"
+        local model_name="$3"
+        local output_json="/home/user/tmp/${run_id}_attention_ablation.json"
+        local detail_json="/home/user/tmp/${run_id}_attention_ablation_detail.json"
+
+        echo "[$(date)] Training ${model_name} with ${config_path} to ${ABLATION_TRAIN_STEPS} steps..."
+        "${PYTHON_BIN}" /home/user/method/launch_iccr.py /home/user/method/iccr/src/train.py \
+            --config "${config_path}" \
+            --out_dir "${RUN_ROOT}" \
+            --training.resume_id "${run_id}" \
+            --wandb.name "${run_id}" \
+            --wandb.project "iccr-reproduction" \
+            --wandb.entity "offline" \
+            --wandb.notes "Attention ablation reproduction for ICCR." \
+            --wandb.log_every_steps 50 \
+            --training.train_steps "${ABLATION_TRAIN_STEPS}" \
+            --training.save_every_steps "${SAVE_EVERY_STEPS}" \
+            --training.batch_size "${BATCH_SIZE}" \
+            --training.eval_steps "${EVAL_STEPS}" \
+            --training.diversity "${ABLATION_DIVERSITY}"
+
+        if [ ! -f "${RUN_ROOT}/${run_id}/state.pt" ]; then
+            echo "ERROR: No checkpoint at ${RUN_ROOT}/${run_id}/state.pt" >&2
+            exit 1
+        fi
+
+        echo "[$(date)] Evaluating ${model_name} on attention_ablation..."
+        "${PYTHON_BIN}" /home/user/method/launch_iccr.py /home/user/method/iccr_eval_official.py \
+            --run_dir "${RUN_ROOT}/${run_id}" \
+            --experiment "attention_ablation" \
+            --model_name "${model_name}" \
+            --n_points 35 \
+            --eval_steps 100 \
+            --batch_size 64 \
+            --output_json "${output_json}" \
+            --detail_json "${detail_json}"
+        ABLATION_JSONS+=("${output_json}")
+    }
+
+    train_and_eval_ablation "/home/user/method/iccr/src/conf/attentiononly.yaml" "official_ao_8layer_1head" "ao_8layer_1head"
+    train_and_eval_ablation "/home/user/method/iccr/src/conf/mlponly.yaml" "official_mlp_only" "mlp_only"
+
+    COMBINED_JSON="/home/user/tmp/attention_ablation_with_context_scores.json"
+    "${PYTHON_BIN}" - "${COMBINED_JSON}" /home/user/scoring/scores.json /home/user/tmp/official_gpt2_standard_main_context_sweep.json "${ABLATION_JSONS[@]}" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+
+def deep_merge(base, extra):
+    for experiment, methods in extra.items():
+        base.setdefault(experiment, {})
+        for method, metrics in methods.items():
+            base[experiment].setdefault(method, {})
+            base[experiment][method].update(metrics)
+    return base
+
+
+out_path = Path(sys.argv[1])
+payload = {}
+for raw_path in sys.argv[2:]:
+    path = Path(raw_path)
+    if not path.exists():
+        continue
+    with open(path, "r") as f:
+        payload = deep_merge(payload, json.load(f))
+
+out_path.parent.mkdir(parents=True, exist_ok=True)
+with open(out_path, "w") as f:
+    json.dump(payload, f, indent=2)
+    f.write("\n")
+print(json.dumps(payload, indent=2))
+PY
+
+    echo "[$(date)] Building scores.json with context sweep plus attention ablation scores..."
+    bash /home/user/scripts/evaluate.sh "${COMBINED_JSON}" /home/user/scoring/scores.json
+    echo "[$(date)] Attention ablation job complete."
+    exit 0
+fi
 
 if [ "${RUN_MODE}" = "train_eval" ]; then
     # Step 1: Training (resumes from existing partial checkpoint if available)
@@ -71,7 +160,7 @@ elif [ "${RUN_MODE}" = "evaluate" ]; then
 elif [ "${RUN_MODE}" = "sweep_eval" ]; then
     echo "[$(date)] RUN_MODE=sweep_eval: scoring the latest existing checkpoint across context lengths."
 else
-    echo "ERROR: RUN_MODE must be 'train_eval', 'evaluate', or 'sweep_eval', got '${RUN_MODE}'" >&2
+    echo "ERROR: RUN_MODE must be 'train_eval', 'evaluate', 'sweep_eval', or 'attention_ablation', got '${RUN_MODE}'" >&2
     exit 2
 fi
 

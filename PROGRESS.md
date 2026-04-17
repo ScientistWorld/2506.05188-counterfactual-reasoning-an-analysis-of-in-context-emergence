@@ -2,7 +2,7 @@
 
 ## Status
 
-Current state: `core_claim`
+Current state: `core_claim_plus`
 
 ## What Works
 
@@ -14,6 +14,7 @@ Current state: `core_claim`
 - Job `e5c77660-4ca` continued the same official checkpoint toward 200k target steps until Hive reassigned the node. The training trace was healthy and the checkpoint file timestamp advanced, but the job was killed before evaluation.
 - Job `e59d9c35-492` recovered by evaluating the latest saved official checkpoint from that interrupted continuation.
 - Job `dcec3e80-62f` completed the 260k-target continuation and scored the official checkpoint on the primary 35-example setting.
+- Job `66bf159a-c74` evaluated the same official checkpoint across 20, 35, and 50 in-context examples.
 
 ## Results Achieved
 
@@ -25,9 +26,17 @@ Primary reproduced experiment at 35 in-context examples:
 | `ols_optimal` | 0.7720 | -0.2587 | Recomputed baseline |
 | `gpt2_standard` | 0.3187 | -1.1436 | Official ICCR 260k-target checkpoint |
 
-The learned GPT-2 model is about 523x lower MSE than the variance baseline and now beats the reproduced OLS baseline by about 2.4x. This supports the paper's central claim on the main linear counterfactual task, so the current milestone is `core_claim`. The result is still worse than the paper's visually extracted GPT-2 reference (`mse~0.05`), so higher milestones require more coverage or better convergence.
+The learned GPT-2 model is about 523x lower MSE than the variance baseline and now beats the reproduced OLS baseline by about 2.4x. This supports the paper's central claim on the main linear counterfactual task. The result is still worse than the paper's visually extracted GPT-2 reference (`mse~0.05`), so higher milestones require more coverage or better convergence.
 
-The latest checkpoint detail file reports `train_step=98000` even though the completed job targeted 100k steps. This appears to be the released trainer's save cadence/semantics; the next job resumes the same checkpoint and extends the target to 200k steps.
+Context-length sweep from job `66bf159a-c74`:
+
+| Experiment | OLS MSE | `gpt2_standard` MSE | Status |
+| --- | ---: | ---: | --- |
+| `counterfactual_regression_20pt` | 1.4738 | 0.4325 | Beats OLS |
+| `counterfactual_regression_main` | 0.7720 | 0.3187 | Beats OLS |
+| `counterfactual_regression_50pt` | 0.5221 | 0.4268 | Beats OLS |
+
+The context-sweep detail file reports `train_step=259000` for the latest 260k-target checkpoint, which is consistent with the released trainer's save cadence.
 
 Job `1cd2dcb2-119` failed before additional training because the 100k continuation still used the 50k-step diversity value. The released sampler requires `diversity == train_steps * batch_size * n_dims`, so the run scripts now derive diversity dynamically.
 
@@ -39,7 +48,7 @@ Job `e59d9c35-492` scored the recovered checkpoint at `train_step=179000`, yield
 
 Job `dcec3e80-62f` completed the planned 260k-target continuation and produced `mse=0.3187`, which is the first valid official-method score that beats both benchmark comparators on the primary target.
 
-The canonical score file now also includes variance and OLS comparators for 20- and 50-example context settings. The next submitted job will add the official method's learned scores for those same settings.
+The canonical score file now includes variance, OLS, and official-method scores for 20-, 35-, and 50-example context settings. Since the same released method beats OLS on additional context lengths beyond the primary setting, the current milestone is `core_claim_plus`.
 
 ## Issues Encountered
 
@@ -51,12 +60,13 @@ The canonical score file now also includes variance and OLS comparators for 20- 
 
 ## What Remains
 
-- Run the new context-length sweep on the same official checkpoint at 20, 35, and 50 in-context examples.
-- If the sweep shows the same model beats OLS at additional context lengths, promote the milestone to `core_claim_plus`.
-- If budget remains after the sweep, reproduce a secondary paper axis such as attention/depth ablations or a non-linear function extension.
+- Train and evaluate the released attention-only and MLP-only variants for the paper's attention ablation.
+- If the attention-only variant clearly outperforms the MLP-only variant on the same task, promote the milestone to `secondary_claims`.
+- If budget remains after that, expand to depth ablations or a non-linear function extension.
 
 ## Deviations From Paper
 
 - The active method is the released ICCR algorithm and configuration for the main linear-regression task.
 - The successful core-claim run extended the training horizon to a 260k target, longer than the paper's main reported setting. This was needed because the reproduced 50k-179k checkpoints did not yet beat OLS, while the algorithm, data generator, and model configuration stayed aligned with the released ICCR code.
-- The next job evaluates additional context lengths using the same checkpoint rather than changing the method.
+- The context-length sweep reused the same 260k-target checkpoint rather than changing the method.
+- The next job trains the paper's released attention-only and MLP-only ablation variants for 100k target steps each. This uses a longer target than the paper's visually reported 50k-step ablation curve because the reproduced main checkpoint needed a longer training horizon to beat OLS.

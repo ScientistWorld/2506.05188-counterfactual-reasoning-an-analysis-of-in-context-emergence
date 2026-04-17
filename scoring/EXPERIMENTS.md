@@ -13,3 +13,7 @@ Tests the same counterfactual prediction task with fewer factual examples in the
 ## counterfactual_regression_50pt
 
 Tests the same counterfactual prediction task with more factual examples in the prompt. This setting checks whether additional context continues to improve held-out counterfactual prediction.
+
+## attention_ablation
+
+Compares two constrained candidate model classes on the same counterfactual prediction task. The experiment tests whether the component under study is necessary for strong prediction accuracy, with lower MSE indicating better counterfactual prediction.
