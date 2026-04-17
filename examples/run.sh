@@ -13,8 +13,8 @@ set -e
 
 cd /home/user
 
-# Example: train a model
-python method/train.py --epochs 10 --lr 0.001
+# Example: run the paper's official ICCR method path
+bash scripts/method.sh
 
-# Example: evaluate
-./evaluate.sh checkpoints/best.pt
+# Example: rebuild method-agnostic baseline scores
+bash scripts/evaluate.sh

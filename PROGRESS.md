@@ -132,3 +132,4 @@ The audit confirmed the reproduction is complete, honest, and trustworthy:
 - All validation checks pass
 - Previous agent correctly completed work through `full` milestone
 - Milestone restored from `near_complete` to `full`
+- Obsolete simplified top-level method training/evaluation files and scripts were removed, leaving the vendored official ICCR implementation as the active method path.
