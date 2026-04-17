@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: full
-notes: "CPU job to run scripts/evaluate_train.sh and scripts/evaluate_test.sh on the existing reproduction scores, writing scoring/scores_train.json and scoring/scores_test.json."
+notes: "Designer split complete: seed-split train/test evaluators with 3 relative-MSE metrics; generated scores_train.json and scores_test.json. OLS MSE train/test deltas are -0.0157, -0.0163, -0.0029 for 20/35/50 contexts; gpt2 relative-MSE deltas are +0.0031, +0.0084, +0.0043."
