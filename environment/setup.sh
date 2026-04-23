@@ -14,11 +14,10 @@ if [ -z "${PY_BIN}" ] || [ ! -x "${PY_BIN}" ]; then
     exit 1
 fi
 
-UV_BIN="$(command -v uv || true)"
-if [ -z "${UV_BIN}" ]; then
-    echo "uv not found on PATH; installing uv in the setup overlay."
-    "${PY_BIN}" -m pip install --break-system-packages uv 2>/dev/null || "${PY_BIN}" -m pip install uv
-    UV_BIN="$(command -v uv)"
+UV_BIN="${UV_BIN:-$(command -v uv || true)}"
+if [ -z "${UV_BIN}" ] || [ ! -x "${UV_BIN}" ]; then
+    echo "uv is required but was not found on PATH." >&2
+    exit 1
 fi
 
 have_all_packages() {
