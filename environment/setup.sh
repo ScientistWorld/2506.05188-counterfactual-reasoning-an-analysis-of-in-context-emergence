@@ -16,7 +16,13 @@ fi
 
 UV_BIN="${UV_BIN:-$(command -v uv || true)}"
 if [ -z "${UV_BIN}" ] || [ ! -x "${UV_BIN}" ]; then
-    echo "uv is required but was not found on PATH." >&2
+    echo "uv not found on PATH; installing it into the setup overlay."
+    "${PY_BIN}" -m pip install --break-system-packages uv 2>/dev/null || "${PY_BIN}" -m pip install uv
+    UV_BIN="$(command -v uv || true)"
+fi
+
+if [ -z "${UV_BIN}" ] || [ ! -x "${UV_BIN}" ]; then
+    echo "uv installation failed." >&2
     exit 1
 fi
 
