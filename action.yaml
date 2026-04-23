@@ -3,6 +3,4 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: done
 gpus: 0
-test: false
-milestone: majority
-notes: "Final verification complete. The gym validates and is usable, but unscored paper result families plus large secondary ablation/depth gaps keep the honest milestone at majority."
+notes: "Fixed: deleted pre-computed scores_train.json and scores_test.json stubs — runner iteration produces them via evaluate_{train,test}.sh scripts."
