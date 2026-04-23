@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-04-23 22:20] - majority
+- Completed the first real train/test design run on compute job `8d6d7f63-799`.
+- Produced `scoring/scores_train.json` and `scoring/scores_test.json` from frozen-checkpoint re-inference rather than copied `scores.json` values.
+- Verified `validate.py --post-design`: both split score files are structurally valid, method keys match exactly across slices, and train/test values are differentiated.
+- Kept the milestone at `majority`: the benchmark split is now usable and anti-shortcut, but the broader paper coverage is still limited to the scored families already documented in the existing audit.
+
 ### [2026-04-17 07:20] - majority
 - Completed final verification with the stricter paper-level checklist.
 - Confirmed validation and standalone evaluation pass, and removed tracked generated `jobs/` and `trajectory/` artifacts from the repository index.

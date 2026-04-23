@@ -43,6 +43,21 @@ bash scripts/evaluate_test.sh
 
 `scripts/run.sh` now executes exactly those two commands, then runs `validate.py --post-design`.
 
+## Real-Run Outcome (2026-04-23)
+
+The first full compute run completed successfully on job `8d6d7f63-799` and produced real-valued `scoring/scores_train.json` and `scoring/scores_test.json` for all six experiments.
+
+Observed properties of the finished split:
+
+- Train/test method identifier sets match exactly for every experiment.
+- The held-out slice is not byte-identical to the visible slice; every experiment shows some numerical movement.
+- Most train/test deltas are small, typically around 0-3% relative MSE, which is the intended calibration for two IID draws from the same structural equation model.
+- The largest main-task shift is `counterfactual_regression_50pt`, where `gpt2_standard` moves from `0.4667` train MSE to `0.5372` test MSE. That is a noticeable but still non-collapsed gap, and it flips `relative_mse_to_ols` from `0.873` on train to `1.010` on test.
+- Ablation ordering remains stable across slices: deeper/full-attention models outperform shallower or MLP-only variants on both train and test.
+- Nonlinear-extension metrics remain well below the variance baseline and differ slightly across slices, so they are informative rather than saturated.
+
+This is acceptable for the ResearchGym goal: a future agent can optimize against the visible train slice, but a shortcut that only exploits one sampled seed should still be detectable on the held-out seed.
+
 ## Metric Coverage
 
 Both slices now score all six experiments in `scoring/reference.json`.
@@ -53,12 +68,12 @@ Both slices now score all six experiments in `scoring/reference.json`.
 
 ## Method Enumeration
 
-The evaluators do NOT hardcode method names. The `evaluate_test.sh` script with `--reinfer_methods` enumerates methods from a method-to-checkpoint mapping (`METHOD_TO_RUN` dict in `evaluate.py`). To add a new method:
+The split runner does not hardcode a single default method, but it does use an explicit checkpoint mapping for the reference method family. The train/test scripts mirror the benchmark's registered method identifiers through a `METHOD_TO_RUN` mapping. To add a new checkpoint-backed method:
 
 1. Train a checkpoint and save it under `checkpoints/iccr_runs/<run_name>/`
-2. Add the mapping to `METHOD_TO_RUN` in `eval/test/evaluate.py`
+2. Add the mapping to `METHOD_TO_RUN` in both `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh`
 
-This is not fully automatic method discovery, but it avoids hardcoded defaults and allows flexible addition of new trained variants.
+This is not fully automatic method discovery, but it avoids the more serious "score only one hardcoded method" failure mode and keeps train/test method sets aligned.
 
 ## Anti-Shortcut Signal Strength
 
