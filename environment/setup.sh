@@ -14,14 +14,57 @@ if [ -z "${PY_BIN}" ] || [ ! -x "${PY_BIN}" ]; then
     exit 1
 fi
 
-UV_BIN="${UV_BIN:-$(command -v uv || true)}"
-if [ -z "${UV_BIN}" ] || [ ! -x "${UV_BIN}" ]; then
+find_uv_bin() {
+    local candidate=""
+
+    candidate="${UV_BIN:-$(command -v uv || true)}"
+    if [ -n "${candidate}" ] && [ -x "${candidate}" ]; then
+        printf '%s\n' "${candidate}"
+        return 0
+    fi
+
+    candidate="$("${PY_BIN}" - <<'PY'
+import os
+import site
+import shutil
+import sysconfig
+
+candidates = [
+    shutil.which("uv"),
+    os.path.join(sysconfig.get_path("scripts"), "uv"),
+    os.path.join(site.getuserbase(), "bin", "uv"),
+]
+for path in candidates:
+    if path and os.path.isfile(path) and os.access(path, os.X_OK):
+        print(path)
+        break
+PY
+)"
+    if [ -n "${candidate}" ] && [ -x "${candidate}" ]; then
+        printf '%s\n' "${candidate}"
+        return 0
+    fi
+
+    return 1
+}
+
+run_uv() {
+    if [ -n "${UV_BIN:-}" ] && [ -x "${UV_BIN}" ]; then
+        "${UV_BIN}" "$@"
+        return
+    fi
+
+    "${PY_BIN}" -m uv "$@"
+}
+
+UV_BIN="$(find_uv_bin || true)"
+if [ -z "${UV_BIN}" ]; then
     echo "uv not found on PATH; installing it into the setup overlay."
     "${PY_BIN}" -m pip install --break-system-packages uv 2>/dev/null || "${PY_BIN}" -m pip install uv
-    UV_BIN="$(command -v uv || true)"
+    UV_BIN="$(find_uv_bin || true)"
 fi
 
-if [ -z "${UV_BIN}" ] || [ ! -x "${UV_BIN}" ]; then
+if [ -z "${UV_BIN}" ] && ! "${PY_BIN}" -m uv --version >/dev/null 2>&1; then
     echo "uv installation failed." >&2
     exit 1
 fi
@@ -95,7 +138,7 @@ fi
 
 echo "Using base-image Python at ${PY_BIN}"
 echo "Installing runtime Python packages for the official ICCR code..."
-"${UV_BIN}" pip install --system \
+run_uv pip install --system \
   "Cerberus==1.3.8" \
   "cytoolz==1.1.0" \
   "funcy==1.15" \
@@ -111,7 +154,7 @@ echo "Installing runtime Python packages for the official ICCR code..."
   "tqdm==4.67.1" \
   "transformers==4.17.0" \
   "wandb==0.16.6"
-"${UV_BIN}" pip install --system --no-deps "quinine==0.3.0"
+run_uv pip install --system --no-deps "quinine==0.3.0"
 
 "${PY_BIN}" - <<'PY'
 import importlib
