@@ -18,7 +18,7 @@ find_uv_bin() {
     local candidate=""
 
     candidate="${UV_BIN:-$(command -v uv || true)}"
-    if [ -n "${candidate}" ] && [ -x "${candidate}" ]; then
+    if [ -n "${candidate}" ] && [ -x "${candidate}" ] && "${candidate}" --version >/dev/null 2>&1; then
         printf '%s\n' "${candidate}"
         return 0
     fi
@@ -40,7 +40,7 @@ for path in candidates:
         break
 PY
 )"
-    if [ -n "${candidate}" ] && [ -x "${candidate}" ]; then
+    if [ -n "${candidate}" ] && [ -x "${candidate}" ] && "${candidate}" --version >/dev/null 2>&1; then
         printf '%s\n' "${candidate}"
         return 0
     fi
@@ -49,7 +49,7 @@ PY
 }
 
 run_uv() {
-    if [ -n "${UV_BIN:-}" ] && [ -x "${UV_BIN}" ]; then
+    if [ -n "${UV_BIN:-}" ] && [ -x "${UV_BIN}" ] && "${UV_BIN}" --version >/dev/null 2>&1; then
         "${UV_BIN}" "$@"
         return
     fi
