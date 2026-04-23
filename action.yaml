@@ -1,6 +1,7 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
-gpus: 0
-notes: "Fixed: deleted pre-computed scores_train.json and scores_test.json stubs — runner iteration produces them via evaluate_{train,test}.sh scripts."
+action: submit
+gpus: 1
+test: false
+notes: "Run scripts/evaluate_{train,test}.sh against frozen ICCR checkpoints with slice-specific sampler seeds; populate scoring/scores_{train,test}.json and validate post-design artifacts."

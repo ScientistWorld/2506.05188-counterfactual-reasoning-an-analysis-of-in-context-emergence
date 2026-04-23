@@ -20,39 +20,36 @@ Other options considered and rejected:
 
 - **Sample-level train/test within the same seed**: Would require re-running model inference for both slices, which is expensive. The seed-based split achieves independence without this cost.
 
-## Improvement: Re-inference on Held-Out Slice (this iteration)
+## Improvement: Full Train/Test Re-Inference (this iteration)
 
-**Problem identified:** Previously, the test evaluator (`eval/test/evaluate.py`) computed baselines from scratch using the test seed, but merged learned-method scores from a static JSON file. This meant learned-method scores were IDENTICAL between train and test slices, defeating the purpose of the split: a shortcut method optimized against train would score identically on test.
+**Problem identified:** Previously, `scripts/run.sh` built both split score files by copying learned-method numbers out of `scoring/scores.json`. That meant the visible train slice was not produced by a real evaluation run, and the held-out slice only differed in its baselines unless a separate re-inference flag was wired in correctly.
 
-**Fix applied:** Added `--reinfer_methods` flag to `evaluate_test.sh` and `eval/test/evaluate.py`. When enabled, the test evaluator:
+**Fix applied:** `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh` now both:
 
-1. Loads trained model checkpoints from `checkpoints/iccr_runs/`
-2. Runs model inference using the TEST seed (producing genuinely held-out predictions)
-3. Computes MSE on the held-out test data
-4. Returns method scores that differ from train (since the test data differs)
+1. Enumerate the benchmark's registered checkpoint-backed methods under `checkpoints/iccr_runs/`
+2. Re-run those frozen checkpoints on the slice's own sampler seed
+3. Write method-only numeric JSONs under `tmp/`
+4. Invoke the slice-local evaluator in `eval/train/` or `eval/test/` to merge those method scores with slice-specific baselines
 
-This produces a genuine train/test gap: a method genuinely learning the counterfactual task scores similarly on both slices; a shortcut method overfitting to train-seed patterns regresses on test.
+This makes both `scores_train.json` and `scores_test.json` real outputs of checkpoint evaluation, not copied paper values.
+
+**Seed handling:** The scripts now pass distinct sampler seeds into the ICCR data generator itself, so train and test differ at the actual prompt-generation level rather than only in post-hoc baseline computation.
 
 **Usage:**
 ```bash
-# Default: baselines only (backwards compatible)
+bash scripts/evaluate_train.sh
 bash scripts/evaluate_test.sh
-
-# With re-inference: re-infer all trained methods on held-out test slice
-bash scripts/evaluate_test.sh --reinfer_methods
-# or
-REINFER=1 bash scripts/evaluate_test.sh
 ```
 
-**Trade-off:** Re-inference is expensive (GPU recommended) and slow. It is the correct mode for final evaluation but too slow for development iteration.
+`scripts/run.sh` now executes exactly those two commands, then runs `validate.py --post-design`.
 
 ## Metric Coverage
 
-Both slices evaluate the same 3 context-length experiments (20pt, main/35pt, 50pt). The ablation and depth-comparison experiments are NOT split — they use the same trained checkpoints across both slices. Rationale:
+Both slices now score all six experiments in `scoring/reference.json`.
 
-- These experiments compare different model architectures trained on the same task
-- Splitting them would require separate training runs for each slice, which is prohibitively expensive
-- The ablation results still provide useful signal: if a method is genuinely better on the task, its ablation variants should also perform consistently
+- The three context-length experiments use the same checkpoint with different `n_points`
+- The ablation, depth, and non-linear experiments re-run their own frozen checkpoints on the slice seed as well
+- This keeps method identifiers aligned across `scores_train.json` and `scores_test.json` for every experiment
 
 ## Method Enumeration
 
@@ -71,14 +68,13 @@ This is not fully automatic method discovery, but it avoids hardcoded defaults a
 | Re-inferred method on test | Strong | Method genuinely re-evaluated on held-out data; overfit methods will regress |
 | Ablation consistency | Medium | Consistent ablation ordering across train/test supports genuine learning |
 
-**Bottom line:** Use `--reinfer_methods` for final evaluation. Without it, the test slice only verifies baseline robustness, not method robustness.
+**Bottom line:** The default train/test scripts now perform the correct full split evaluation. There is no separate re-inference mode to remember to enable.
 
 ## Known Limitations
 
-1. Re-inference requires GPU and is slow (~10-30 minutes for all method variants)
-2. Method-to-checkpoint mapping is hand-written; new variants must be explicitly registered
-3. Only 3 experiments are split (context length). Ablation and depth experiments are not split.
-4. The split uses different seeds, not different DGP parameters (would require OOD evaluation, which is a separate scored experiment in this gym)
+1. Full checkpoint re-inference requires GPU and is slow
+2. Method-to-checkpoint mapping is still hand-written; new variants must be explicitly registered
+3. The split still uses different seeds, not different DGP parameters (OOD remains a separate evaluation target)
 
 ## Future Improvement Opportunities
 
