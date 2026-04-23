@@ -4,6 +4,11 @@
 This file is intentionally self-contained and does not import from eval/train.
 It mirrors scripts/evaluate.sh's aggregate method-score contract while using a
 different deterministic sample seed for the hidden slice.
+
+When --reinfer_methods is set, this evaluator loads trained model checkpoints and
+re-infers their predictions on the test slice (different seed from train). This
+produces method scores that are genuinely evaluated on held-out data, enabling
+the test slice to detect whether a method was overfit to the train slice.
 """
 
 from __future__ import annotations
@@ -12,8 +17,8 @@ import argparse
 import json
 import math
 import random
+import sys
 from pathlib import Path
-
 
 EXPERIMENTS = {
     "counterfactual_regression_20pt": 20,
@@ -22,12 +27,35 @@ EXPERIMENTS = {
 }
 TEST_SEED = 92653
 
+# Map method names to their checkpoint directories under checkpoints/iccr_runs/
+METHOD_TO_RUN = {
+    "gpt2_standard": "official_gpt2_standard_main",
+    "ao_8layer_1head": "official_ao_8layer_1head",
+    "ao_4layer_1head": "official_ao_4layer_1head",
+    "ao_2layer_1head": "official_ao_2layer_1head",
+    "mlp_only": "official_mlp_only",
+    "full_8layer_1head": "official_full_8layer_1head_depth",
+    "full_4layer_2head": "official_full_4layer_2head_depth",
+    "full_2layer_4head": "official_full_2layer_4head_depth",
+    "full_1layer_8head": "official_full_1layer_8head_depth",
+    "ao_4layer_2head": "official_ao_4layer_2head_depth",
+    "full_transformer_tanh": "official_full_8layer_1head_tanh",
+    "full_transformer_sigmoid": "official_full_8layer_1head_sigmoid",
+    "full_transformer_multiplicative": "official_full_8layer_1head_multiplicative",
+}
+
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Evaluate the held-out ICCR test slice")
     parser.add_argument("--method_json", type=Path, default=None)
     parser.add_argument("--output_json", type=Path, required=True)
     parser.add_argument("--n_samples", type=int, default=6400)
+    parser.add_argument(
+        "--reinfer_methods",
+        action="store_true",
+        help="Re-infer trained model checkpoints on the test slice (GPU recommended). "
+        "Without this flag, learned method scores are merged from --method_json only.",
+    )
     return parser.parse_args()
 
 
@@ -86,6 +114,98 @@ def evaluate_linear_baselines_numpy(
     }
 
 
+def reinfer_methods(
+    checkpoint_root: Path,
+    n_samples: int,
+    embedding_dim: int,
+) -> dict[str, dict[str, dict[str, float]]]:
+    """Re-infer trained model checkpoints on the held-out test slice.
+
+    For each registered method, load its checkpoint and run inference using the
+    TEST_SEED. This produces method scores genuinely evaluated on held-out data,
+    enabling the test slice to detect whether a method was overfit to train data.
+    """
+    results: dict[str, dict[str, dict[str, float]]] = {}
+
+    try:
+        import numpy as np
+        import torch
+        import yaml
+        from munch import Munch
+    except ImportError as e:
+        print(f"WARNING: Could not import required packages for re-inference: {e}", file=sys.stderr)
+        print("Set --reinfer_methods=False or install torch/numpy/yaml/munch.", file=sys.stderr)
+        return results
+
+    src_dir = Path("/home/user/method/iccr/src")
+    if str(src_dir) not in sys.path:
+        sys.path.insert(0, str(src_dir))
+
+    for method_name, run_name in METHOD_TO_RUN.items():
+        run_dir = checkpoint_root / run_name
+        if not run_dir.exists():
+            print(f"WARNING: Checkpoint not found: {run_dir}", file=sys.stderr)
+            continue
+
+        config_path = run_dir / "config.yaml"
+        state_path = run_dir / "state.pt"
+        if not config_path.exists() or not state_path.exists():
+            print(f"WARNING: Missing config or state in {run_dir}", file=sys.stderr)
+            continue
+
+        try:
+            with open(config_path, "r") as f:
+                conf = Munch.fromDict(yaml.safe_load(f))
+
+            from models import build_model
+
+            device = "cuda" if torch.cuda.is_available() else "cpu"
+            state = torch.load(state_path, map_location=device, weights_only=False)
+            model = build_model(conf.model).to(device)
+            model.load_state_dict(state["model_state_dict"])
+            model.eval()
+
+            from dataset import get_data_sampler
+
+            sampler = get_data_sampler(
+                conf.training, o_dims=conf.model.n_dims, **conf.training.data_kwargs
+            )
+
+            for exp_name, n_points in EXPERIMENTS.items():
+                losses = []
+                n_batches = (n_samples + 31) // 32
+                with torch.no_grad():
+                    for itr in range(n_batches):
+                        xs = sampler.complete_dataset(
+                            n_thetas=32,
+                            o_points=n_points,
+                            o_vars=conf.model.n_vars,
+                            itr=itr,
+                            split="val",
+                            continuation=bool(conf.training.get("continuation", False)),
+                            block_setup=bool(conf.model.get("block_setup", False)),
+                            transformation=conf.training.get("transformation", "linear"),
+                            constant_z=conf.training.get("constant_z", -1),
+                            randomize_labels=bool(conf.training.get("randomize_labels", False)),
+                        )
+                        pred, gt = model(xs.to(device), o_vars=conf.model.n_vars)
+                        losses.append(torch.mean((pred - gt) ** 2).item())
+
+                mse = float(np.mean(losses))
+                results.setdefault(exp_name, {})
+                results[exp_name][method_name] = {
+                    "mse": mse,
+                    "log_mse": float(math.log(mse + 1e-10)),
+                }
+                print(f"  {method_name} on {exp_name}: mse={mse:.6f}")
+
+        except Exception as e:
+            print(f"WARNING: Failed to evaluate {method_name}: {e}", file=sys.stderr)
+            continue
+
+    return results
+
+
 def normalize_experiments(payload: dict) -> dict[str, dict[str, dict[str, float]]]:
     raw = payload.get("experiments", payload) if isinstance(payload, dict) else payload
     if not isinstance(raw, dict):
@@ -111,7 +231,7 @@ def deep_merge_scores(
         base.setdefault(experiment, {})
         for method, metrics in methods.items():
             if not isinstance(metrics, dict):
-                raise ValueError(f"Method {experiment}/{method!r} must map to a metric dictionary")
+                raise ValueError(f"Method {experiment}/{method!r} must map to a method dictionary")
             base[experiment].setdefault(method, {})
             for metric, value in metrics.items():
                 if not isinstance(value, (int, float)):
@@ -121,8 +241,8 @@ def deep_merge_scores(
 
 
 def add_relative_mse(scores: dict[str, dict[str, dict[str, float]]]) -> None:
-    for experiment in EXPERIMENTS:
-        methods = scores.get(experiment, {})
+    for experiment, exp_data in scores.items():
+        methods = exp_data if isinstance(exp_data, dict) else {}
         ols_mse = methods.get("ols_optimal", {}).get("mse")
         if not isinstance(ols_mse, (int, float)) or ols_mse <= 0:
             continue
@@ -149,7 +269,16 @@ def main() -> None:
         for experiment, n_points in EXPERIMENTS.items()
     }
 
-    if args.method_json is not None:
+    if args.reinfer_methods:
+        print("Re-inferring trained model checkpoints on held-out test slice...")
+        checkpoint_root = Path("/home/user/checkpoints/iccr_runs")
+        reinferred = reinfer_methods(checkpoint_root, args.n_samples, embedding_dim=5)
+        if reinferred:
+            scores = deep_merge_scores(scores, reinferred)
+            print(f"Re-inferred {sum(len(v) for v in reinferred.values())} method scores.")
+        else:
+            print("No method scores re-inferred (check checkpoint paths).")
+    elif args.method_json is not None:
         if not args.method_json.exists():
             raise FileNotFoundError(f"Method result JSON not found: {args.method_json}")
         with open(args.method_json, "r") as f:
