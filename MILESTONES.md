@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-04-24 14:46] - core_claim
+- Completed final verification of the packaged workspace and kept the milestone at `core_claim`.
+- Confirmed that `eval/` remains independent from `method/`, the score files align across reference/public/train/test, and no committed `shared/` paths leak into portable code.
+- Rewrote the top-level verification and progress records so future scientist agents see one consistent benchmark state instead of stale historical `majority`/`full` claims.
+
 ### [2026-04-24 14:40] - core_claim
 - Patched the vendored SDE sampler so validation prompts use validation event-time seeds instead of the train split.
 - Made the released `conf/sde.yaml` self-consistent for standalone use by setting `training_loss: masked_mse` and `poisson: 0`, matching the paper's official SDE launcher.

@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 milestone: core_claim
-gpus: 1
-test: true
-notes: "Smoke-test the official ICCR SDE/cyclic-sequence path end-to-end: generate the Lotka-Volterra SDE cache under data/downloads, train a short resumable GPT-2 SDE run, and evaluate masked MSE on held-out SDE prompts."
+gpus: 0
+test: false
+notes: "Final verification completed. Workspace is ready for gym use at the verified core_claim milestone."
