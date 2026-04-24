@@ -12,6 +12,8 @@ training:
     train_steps: 50000
     diversity: 2000000
     save_every_steps: 40000
+    training_loss: "masked_mse"
+    poisson: 0
     # learning_rate: 0.0001
     lamb: 40
     max_time: .5

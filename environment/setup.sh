@@ -82,6 +82,7 @@ mods = [
     "funcy",
     "gin",
     "huggingface_hub",
+    "matplotlib",
     "munch",
     "numpy",
     "packaging",
@@ -94,6 +95,7 @@ mods = [
     "tokenizers",
     "toposort",
     "torch",
+    "torchsde",
     "tqdm",
     "wandb",
     "yaml",
@@ -111,12 +113,14 @@ required_versions = {
     "funcy": "1.15",
     "gin-config": "0.5.0",
     "munch": "2.5.0",
+    "matplotlib": "3.9.2",
     "numpy": "1.26.4",
     "pandas": "2.2.3",
     "protobuf": "3.20.3",
     "PyYAML": "6.0.2",
     "quinine": "0.3.0",
     "scipy": "1.11.4",
+    "torchsde": "0.2.6",
     "toposort": "1.10",
     "tqdm": "4.67.1",
     "wandb": "0.16.6",
@@ -143,6 +147,7 @@ run_uv pip install --system \
   "cytoolz==1.1.0" \
   "funcy==1.15" \
   "gin-config==0.5.0" \
+  "matplotlib==3.9.2" \
   "munch==2.5.0" \
   "numpy==1.26.4" \
   "packaging==25.0" \
@@ -153,6 +158,7 @@ run_uv pip install --system \
   "toposort==1.10" \
   "tqdm==4.67.1" \
   "transformers==4.17.0" \
+  "torchsde==0.2.6" \
   "wandb==0.16.6"
 run_uv pip install --system --no-deps "quinine==0.3.0"
 
@@ -162,6 +168,7 @@ import importlib
 for name in [
     "filelock",
     "huggingface_hub",
+    "matplotlib",
     "packaging",
     "quinine",
     "quinine.common.argparse",
@@ -171,6 +178,7 @@ for name in [
     "scipy",
     "pandas",
     "tokenizers",
+    "torchsde",
     "wandb",
     "yaml",
 ]:

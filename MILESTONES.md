@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-04-24 14:40] - core_claim
+- Patched the vendored SDE sampler so validation prompts use validation event-time seeds instead of the train split.
+- Made the released `conf/sde.yaml` self-consistent for standalone use by setting `training_loss: masked_mse` and `poisson: 0`, matching the paper's official SDE launcher.
+- Added a dedicated official SDE train/eval wrapper and switched `scripts/run.sh` to a small resumable SDE smoke job.
+- Kept the milestone at `core_claim`: the SDE branch is now wired for compute, but no new SDE result can be claimed until the submitted job finishes.
+
 ### [2026-04-24 00:00] - core_claim
 - Final verification found that `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh` were still coupled to the shipped ICCR checkpoints instead of accepting the same generic method-score JSON contract as `scripts/evaluate.sh`.
 - Replaced those wrappers with lightweight, method-agnostic score-merging entry points and smoke-tested both against the existing split score files.

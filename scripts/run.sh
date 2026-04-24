@@ -1,45 +1,47 @@
 #!/bin/bash
-# Designer job: build train/test score files by re-running the frozen official
-# ICCR checkpoints on independent train/test evaluation slices.
+# Smoke-test the paper's released SDE/cyclic-sequence path end-to-end.
+#
+# This first submission is intentionally small and resumable: it generates the
+# official Lotka-Volterra SDE cache, trains the released GPT-2 SDE model for a
+# short horizon, and evaluates masked MSE on held-out SDE prompts.
 
 set -euo pipefail
 
 cd /home/user
 source /home/user/scripts/python_env.sh
 
-bash /home/user/scripts/evaluate_train.sh
-bash /home/user/scripts/evaluate_test.sh
+export RUN_ID="${RUN_ID:-official_gpt2_sde_smoke}"
+export TRAIN_STEPS="${TRAIN_STEPS:-500}"
+export SAVE_EVERY_STEPS="${SAVE_EVERY_STEPS:-100}"
+export EVAL_STEPS="${EVAL_STEPS:-8}"
+export BATCH_SIZE="${BATCH_SIZE:-8}"
+export POISSON="${POISSON:-0}"
+export LAMB="${LAMB:-40}"
+export MAX_TIME="${MAX_TIME:-0.5}"
+export N_POINTS="${N_POINTS:-60}"
+export EXPERIMENT_NAME="${EXPERIMENT_NAME:-cyclic_sequential_sde_smoke}"
+export MODEL_NAME="${MODEL_NAME:-gpt2_sde}"
+export MERGE_INTO_CANONICAL="${MERGE_INTO_CANONICAL:-0}"
+export OUTPUT_JSON="${OUTPUT_JSON:-/home/user/tmp/${RUN_ID}_validated_scores.json}"
+export DETAIL_JSON="${DETAIL_JSON:-/home/user/tmp/${RUN_ID}_details.json}"
 
-for score_path in /home/user/scoring/scores_train.json /home/user/scoring/scores_test.json; do
-    if [[ ! -s "${score_path}" ]]; then
-        echo "Expected split score artifact was not written: ${score_path}" >&2
-        exit 1
-    fi
-done
+bash /home/user/scripts/method_sde.sh
 
-"${PYTHON_BIN}" /home/user/validate.py --post-design
+if [[ ! -s "${OUTPUT_JSON}" ]]; then
+    echo "Expected validated SDE score artifact was not written: ${OUTPUT_JSON}" >&2
+    exit 1
+fi
 
 "${PYTHON_BIN}" - <<'PY'
 import json
+import os
 from pathlib import Path
 
-def load(path):
-    with open(path, "r") as f:
-        return json.load(f)["experiments"]
-
-train = load(Path("/home/user/scoring/scores_train.json"))
-test = load(Path("/home/user/scoring/scores_test.json"))
-for exp in sorted(set(train) & set(test)):
-    train_results = train[exp]["results"]
-    test_results = test[exp]["results"]
-    shared_methods = sorted(set(train_results) & set(test_results))
-    if not shared_methods:
-        continue
-    print(f"{exp}:")
-    for method_name in shared_methods:
-        if "mse" not in train_results[method_name] or "mse" not in test_results[method_name]:
-            continue
-        train_mse = train_results[method_name]["mse"]
-        test_mse = test_results[method_name]["mse"]
-        print(f"  {method_name}: train={train_mse:.6f}, test={test_mse:.6f}, delta={test_mse - train_mse:+.6f}")
+detail_path = Path(os.environ["DETAIL_JSON"])
+if detail_path.exists():
+    with open(detail_path, "r") as f:
+        detail = json.load(f)
+    metrics = detail.get("metrics", {})
+    print("SDE smoke metrics:")
+    print(json.dumps(metrics, indent=2))
 PY

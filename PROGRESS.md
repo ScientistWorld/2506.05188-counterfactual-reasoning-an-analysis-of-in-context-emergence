@@ -6,6 +6,8 @@ Current state: `core_claim`
 
 The workspace still supports the paper's core claim on the main linear counterfactual reasoning task, but the final verifier downgraded the reported milestone to `core_claim`. Two issues prevent a broader claim: the original train/test wrappers were still tied to shipped ICCR checkpoints instead of the generic evaluation interface, and several scored secondary results remain more than 10x away from the paper reference values. The broader paper-level gaps also remain: the reusable gym does not reproduce the SDE/cyclic-sequence, data-diversity/OOD, or latent-probe/noise-abduction-head studies.
 
+Current turn (2026-04-24 14:40 UTC): wired the released SDE/cyclic-sequence path into the packaged environment for the first compute submission. This includes adding `torchsde` and `matplotlib` to `environment/setup.sh`, fixing a validation-split event-time seeding bug in the vendored SDE sampler, making `conf/sde.yaml` self-consistent (`training_loss: masked_mse`, `poisson: 0`), and adding resumable SDE train/eval wrappers. The submitted job is a small end-to-end smoke run of the official SDE Transformer, not yet a scored paper-level SDE result.
+
 ## What Works
 
 - The workspace contains the paper-specific benchmark scaffold for linear counterfactual regression, with method-agnostic problem, data, baseline, and evaluation code.

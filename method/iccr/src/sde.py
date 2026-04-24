@@ -297,7 +297,7 @@ class SDESampler(LinearAssignments):
         self.upper_bound = 2
         self.diffusion_parameter = diffusion_parameter
         brownian_list = self._sample_brownian_motions(n_thetas, o_vars, max_time, itr=itr, split=split)
-        o_points, event_times = self._poisson_process(lamb, max_time, max_events = n_points, itr = itr, split = "train", poisson = poisson, number_events = number_events)
+        o_points, event_times = self._poisson_process(lamb, max_time, max_events = n_points, itr = itr, split = split, poisson = poisson, number_events = number_events)
 
         self.max_time_bound = 1
         if o_vars != 2: raise NotImplementedError
