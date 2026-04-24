@@ -2,9 +2,9 @@
 
 ## Status
 
-Current state: `majority`
+Current state: `core_claim`
 
-The inherited workspace covered the complete local `scoring/reference.json` contract, but that contract is narrower than the full paper. A strict paper-level audit leaves the milestone at `majority`: the reproduction covers the core linear counterfactual reasoning result plus several secondary result families, but it does not reproduce the SDE/cyclic-sequence, data-diversity/OOD, or latent-probe/noise-abduction-head studies.
+The workspace still supports the paper's core claim on the main linear counterfactual reasoning task, but the final verifier downgraded the reported milestone to `core_claim`. Two issues prevent a broader claim: the original train/test wrappers were still tied to shipped ICCR checkpoints instead of the generic evaluation interface, and several scored secondary results remain more than 10x away from the paper reference values. The broader paper-level gaps also remain: the reusable gym does not reproduce the SDE/cyclic-sequence, data-diversity/OOD, or latent-probe/noise-abduction-head studies.
 
 ## What Works
 

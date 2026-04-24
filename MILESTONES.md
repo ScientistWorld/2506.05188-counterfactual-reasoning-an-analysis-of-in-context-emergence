@@ -1,8 +1,14 @@
 # Reproduction Milestones
 
-**Current: majority**
+**Current: core_claim**
 
 ## Progress Log
+
+### [2026-04-24 00:00] - core_claim
+- Final verification found that `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh` were still coupled to the shipped ICCR checkpoints instead of accepting the same generic method-score JSON contract as `scripts/evaluate.sh`.
+- Replaced those wrappers with lightweight, method-agnostic score-merging entry points and smoke-tested both against the existing split score files.
+- Kept the central result: the main GPT-2 reproduction still beats both the variance and OLS baselines on the primary task.
+- Downgraded the reported milestone from `majority` to `core_claim` because several scored secondary results remain more than 10x away from the paper reference values, so they are not strong enough to justify a broader milestone claim.
 
 ### [2026-04-23 22:20] - majority
 - Completed the first real train/test design run on compute job `8d6d7f63-799`.

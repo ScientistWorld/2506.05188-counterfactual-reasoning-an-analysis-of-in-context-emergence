@@ -2,21 +2,27 @@
 
 ## Initial Assessment
 
-The workspace arrived with milestone `majority` (as set by previous agents after self-correction from `full`). All validation checks pass (`python validate.py` → All checks passed). The core claim is reproduced: `gpt2_standard` (MSE 0.319) beats both `variance_baseline` (MSE 167) and `ols_optimal` (MSE 0.772). All 6 experiments are covered with 23 methods total. Train/test split artifacts exist and pass their checks.
+The workspace started in a mostly usable state with the official ICCR method vendored, the primary benchmark score reproduced, and `python validate.py --compare` passing. The claimed `majority` milestone was too strong for the current evidence, though: the core claim on the main linear task is supported, but some secondary scored results are still far from the paper values and the train/test split wrappers were not yet generic enough for a future scientist workflow.
 
 ## Issues Found
 
-- **Minor (structural):** `environment/container.def` contained a duplicate copy of the Python package installation logic from `environment/setup.sh`. This bloated the container image definition with pip/uv install commands that belong in setup.sh. Fixed by restoring the minimal container.def template.
+- Critical: `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh` were coupled to hardcoded shipped ICCR checkpoints rather than the same generic method-score JSON interface used by `scripts/evaluate.sh`. That would have broken improve-mode scientists with a different method implementation.
+- Critical: several scored secondary results, especially in `attention_ablation` and `depth_comparison`, are more than 10x away from the corresponding values in `scoring/reference.json`. The central claim still holds, but these gaps are too large to justify a milestone above `core_claim`.
+- Minor: the root bookkeeping files disagreed about the current milestone and verifier state.
 
 ## Fixes Applied
 
-- Cleaned `environment/container.def` by removing the duplicate package installation block. The OS-level only setup (base image, apt packages, uv install) now stays in container.def; Python packages remain in setup.sh only.
+- Rewrote [scripts/evaluate_train.sh](/home/user/scripts/evaluate_train.sh) and [scripts/evaluate_test.sh](/home/user/scripts/evaluate_test.sh) so they now behave like lightweight wrappers around [eval/train/evaluate.py](/home/user/eval/train/evaluate.py) and [eval/test/evaluate.py](/home/user/eval/test/evaluate.py): optional method JSON in, split scores out, no retraining, no checkpoint assumptions.
+- Smoke-tested both split evaluators against the existing split score files:
+  - `bash scripts/evaluate_train.sh /home/user/scoring/scores_train.json /home/user/tmp/verify_scores_train.json`
+  - `bash scripts/evaluate_test.sh /home/user/scoring/scores_test.json /home/user/tmp/verify_scores_test.json`
+- Reconciled milestone bookkeeping across [MILESTONES.md](/home/user/MILESTONES.md), [PROGRESS.md](/home/user/PROGRESS.md), [CHECKLIST.md](/home/user/CHECKLIST.md), and [action.yaml](/home/user/action.yaml), and recorded the conservative final milestone as `core_claim`.
 
 ## Final Judgment
 
-The workspace is well-structured and ready for gym use. The problem definition is method-agnostic (no leakage of the paper's approach in briefing/ files), evaluation is independent from method/, all scripts are functional, and all metrics are scientific quantities. The primary claim is reproduced. The `majority` milestone is honest.
+The workspace is usable as a gym, but only as a `core_claim` reproduction. From-scratch mode is in good shape: the problem, evaluation, data, and scoring docs are method-agnostic, and `eval/` stays independent of `method/`. Improve mode is now viable as well because the split evaluators no longer assume the bundled ICCR checkpoints. The main limitation is that several secondary scored families are numerically far from the paper references, so those scores should be treated as exploratory baselines rather than strong reproductions of the paper's broader claims.
 
-- Milestone: majority
-- Ready for gym use: yes
-- Confidence: high
-- Key limitation: Some secondary ablation/depth results are numerically far from the paper's values (produced by the official method at reduced training scale)
+- Milestone: core_claim
+- Ready for gym use: partial
+- Confidence: medium
+- Key limitation: Secondary ablation and depth scores are still far from the paper references, so only the main core-claim result is solid enough to anchor the gym.
