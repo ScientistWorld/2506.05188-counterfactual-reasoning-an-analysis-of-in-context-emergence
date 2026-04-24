@@ -1,7 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+action: submit
 milestone: core_claim
-gpus: 0
-notes: "Verification fixed the train/test evaluator interface to be method-agnostic and downgraded the reported milestone to core_claim because several secondary scored results remain far from the paper references."
+gpus: 1
+test: true
+notes: "Smoke-test the official ICCR SDE/cyclic-sequence path end-to-end: generate the Lotka-Volterra SDE cache under data/downloads, train a short resumable GPT-2 SDE run, and evaluate masked MSE on held-out SDE prompts."
