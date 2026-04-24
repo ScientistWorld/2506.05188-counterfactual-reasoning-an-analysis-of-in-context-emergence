@@ -14,13 +14,15 @@
 
 set -euo pipefail
 
-cd /home/user
-source /home/user/scripts/python_env.sh
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+cd "${REPO_ROOT}"
+source "${REPO_ROOT}/scripts/python_env.sh"
 
 mkdir -p scoring
 
 METHOD_JSON="${1:-}"
-OUTPUT_JSON="${2:-/home/user/scoring/scores.json}"
+OUTPUT_JSON="${2:-${REPO_ROOT}/scoring/scores.json}"
 N_SAMPLES="${N_SAMPLES:-6400}"
 
 echo "=== ICCR Counterfactual Reasoning Evaluation ==="
@@ -182,7 +184,7 @@ PY
 
 echo ""
 echo "Validation..."
-"${PYTHON_BIN}" /home/user/validate.py --compare || true
+"${PYTHON_BIN}" "${REPO_ROOT}/validate.py" --compare || true
 
 echo ""
 echo "=== Evaluation complete ==="

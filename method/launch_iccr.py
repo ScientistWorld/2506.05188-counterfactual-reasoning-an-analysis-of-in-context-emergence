@@ -19,7 +19,7 @@ def main() -> None:
     if len(sys.argv) < 2:
         raise SystemExit("Usage: launch_iccr.py /path/to/script.py [args...]")
 
-    workspace = Path("/home/user")
+    workspace = Path(__file__).resolve().parents[1]
     method_dir = workspace / "method"
     src_dir = method_dir / "iccr" / "src"
     vendor_dir = method_dir / "vendor"

@@ -3,7 +3,7 @@
 
 set -euo pipefail
 
-export PATH="/home/user/.local/bin:/usr/local/bin:${PATH}"
+export PATH="${HOME:-/home/user}/.local/bin:/usr/local/bin:${PATH}"
 
 resolve_python_bin() {
     local candidate

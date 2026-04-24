@@ -1,23 +1,19 @@
 #!/bin/bash
-# Download all datasets, pretrained models, and external resources needed by this environment.
+# Download all datasets, pretrained models, and external resources needed by
+# this environment.
 #
 # Estimated total download size: 0 MB
-# This paper uses SYNTHETIC data only — all data is generated procedurally at runtime.
-# No external datasets or pretrained models are needed.
-#
-# Key dependencies (installed via setup.sh):
-#   - PyTorch
-#   - NumPy, SciPy
-#   - Transformers
-#   - Matplotlib, Pandas, Seaborn
-#
-# The upstream reference implementation is already vendored in
-# method/iccr/. No runtime download or environment-time clone is needed.
+# This paper uses SYNTHETIC data only — all data is generated procedurally at
+# runtime. No external datasets or pretrained models are required before
+# running the method.
 
-set -e
+set -euo pipefail
 
-cd /home/user
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
-echo "No external downloads required — all data is synthetic."
-echo "This paper generates data procedurally using the CounterfactualDataGenerator."
-echo "All dependencies are installed via setup.sh."
+cd "${REPO_ROOT}"
+mkdir -p data/downloads
+
+echo "No external downloads required."
+echo "The benchmark data is generated procedurally at runtime."
+echo "The official ICCR implementation is vendored under method/iccr/."

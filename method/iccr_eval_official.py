@@ -16,6 +16,9 @@ import torch
 import yaml
 from munch import Munch
 
+REPO_ROOT = Path(__file__).resolve().parents[1]
+SRC_DIR = REPO_ROOT / "method" / "iccr" / "src"
+
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Evaluate an official ICCR run directory")
@@ -47,8 +50,7 @@ def load_config(run_dir: Path) -> Munch:
 
 
 def load_model(run_dir: Path, conf: Munch, device: str):
-    src_dir = Path("/home/user/method/iccr/src")
-    sys.path.insert(0, str(src_dir))
+    sys.path.insert(0, str(SRC_DIR))
 
     from models import build_model
 
@@ -60,8 +62,7 @@ def load_model(run_dir: Path, conf: Munch, device: str):
 
 
 def build_sampler(conf: Munch):
-    src_dir = Path("/home/user/method/iccr/src")
-    sys.path.insert(0, str(src_dir))
+    sys.path.insert(0, str(SRC_DIR))
 
     from dataset import get_data_sampler
 

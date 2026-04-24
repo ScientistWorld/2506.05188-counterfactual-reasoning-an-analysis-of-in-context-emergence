@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 
-_WORKSPACE_ROOT = Path("/home/user")
+_WORKSPACE_ROOT = Path(__file__).resolve().parents[1]
 _RUN_ROOT = _WORKSPACE_ROOT / "checkpoints" / "iccr_runs"
 _PROBING_ROOT = _WORKSPACE_ROOT / "checkpoints" / "iccr_probing"
 

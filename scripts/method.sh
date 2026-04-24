@@ -7,16 +7,18 @@
 
 set -euo pipefail
 
-cd /home/user
-source /home/user/scripts/python_env.sh
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
-export PYTHONPATH="/home/user/method/vendor:/home/user/method/iccr/src:/home/user/method:/home/user:${PYTHONPATH:-}"
+cd "${REPO_ROOT}"
+source "${REPO_ROOT}/scripts/python_env.sh"
+
+export PYTHONPATH="${REPO_ROOT}/method/vendor:${REPO_ROOT}/method/iccr/src:${REPO_ROOT}/method:${REPO_ROOT}:${PYTHONPATH:-}"
 export WANDB_MODE="${WANDB_MODE:-offline}"
 export WANDB_SILENT="${WANDB_SILENT:-true}"
 
-CONFIG_PATH="${CONFIG_PATH:-/home/user/method/iccr/src/conf/counterfactual.yaml}"
+CONFIG_PATH="${CONFIG_PATH:-${REPO_ROOT}/method/iccr/src/conf/counterfactual.yaml}"
 RUN_ID="${RUN_ID:-official_gpt2_standard_main}"
-RUN_ROOT="${RUN_ROOT:-/home/user/checkpoints/iccr_runs}"
+RUN_ROOT="${RUN_ROOT:-${REPO_ROOT}/checkpoints/iccr_runs}"
 RUN_DIR="${RUN_ROOT}/${RUN_ID}"
 TRAIN_STEPS="${TRAIN_STEPS:-50000}"
 SAVE_EVERY_STEPS="${SAVE_EVERY_STEPS:-1000}"
@@ -30,10 +32,10 @@ EVAL_STEPS="${EVAL_STEPS:-100}"
 N_POINTS="${N_POINTS:-35}"
 MODEL_NAME="${MODEL_NAME:-gpt2_standard}"
 EXPERIMENT_NAME="${EXPERIMENT_NAME:-counterfactual_regression_main}"
-DETAIL_JSON="${DETAIL_JSON:-/home/user/tmp/${RUN_ID}_details.json}"
-TMP_JSON="${TMP_JSON:-/home/user/tmp/${RUN_ID}_scores.json}"
+DETAIL_JSON="${DETAIL_JSON:-${REPO_ROOT}/tmp/${RUN_ID}_details.json}"
+TMP_JSON="${TMP_JSON:-${REPO_ROOT}/tmp/${RUN_ID}_scores.json}"
 
-mkdir -p "${RUN_ROOT}" /home/user/tmp
+mkdir -p "${RUN_ROOT}" "${REPO_ROOT}/tmp"
 
 echo "Running official ICCR method"
 echo "  config_path: ${CONFIG_PATH}"
@@ -43,7 +45,7 @@ echo "  train_steps: ${TRAIN_STEPS}"
 echo "  diversity: ${DIVERSITY}"
 echo "  eval_steps: ${EVAL_STEPS}"
 
-"${PYTHON_BIN}" /home/user/method/launch_iccr.py /home/user/method/iccr/src/train.py \
+"${PYTHON_BIN}" "${REPO_ROOT}/method/launch_iccr.py" "${REPO_ROOT}/method/iccr/src/train.py" \
     --config "${CONFIG_PATH}" \
     --out_dir "${RUN_ROOT}" \
     --training.resume_id "${RUN_ID}" \
@@ -63,7 +65,7 @@ if [ ! -f "${RUN_DIR}/state.pt" ]; then
     exit 1
 fi
 
-"${PYTHON_BIN}" /home/user/method/launch_iccr.py /home/user/method/iccr_eval_official.py \
+"${PYTHON_BIN}" "${REPO_ROOT}/method/launch_iccr.py" "${REPO_ROOT}/method/iccr_eval_official.py" \
     --run_dir "${RUN_DIR}" \
     --experiment "${EXPERIMENT_NAME}" \
     --model_name "${MODEL_NAME}" \
@@ -74,6 +76,6 @@ fi
     --detail_json "${DETAIL_JSON}"
 
 # Rebuild the baseline scaffold, then merge in the official-model result.
-bash /home/user/scripts/evaluate.sh "${TMP_JSON}" /home/user/scoring/scores.json
+bash "${REPO_ROOT}/scripts/evaluate.sh" "${TMP_JSON}" "${REPO_ROOT}/scoring/scores.json"
 
 echo "Official ICCR method complete."
