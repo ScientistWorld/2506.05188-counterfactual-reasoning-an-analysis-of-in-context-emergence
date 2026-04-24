@@ -1,6 +1,7 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
-gpus: 0
-notes: "seed-based split; 55 train metric values and 55 test metric values across 6 experiments; train/test gaps are small but nonzero with the largest shift on 50-point GPT-2 (0.4667 train vs 0.5372 test MSE); all split artifacts validate."
+action: submit
+gpus: 1
+test: false
+notes: "Regenerate missing scoring/scores_{train,test}.json via real split evaluation on frozen ICCR checkpoints, then run post-design validation."

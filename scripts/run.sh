@@ -10,6 +10,13 @@ source /home/user/scripts/python_env.sh
 bash /home/user/scripts/evaluate_train.sh
 bash /home/user/scripts/evaluate_test.sh
 
+for score_path in /home/user/scoring/scores_train.json /home/user/scoring/scores_test.json; do
+    if [[ ! -s "${score_path}" ]]; then
+        echo "Expected split score artifact was not written: ${score_path}" >&2
+        exit 1
+    fi
+done
+
 "${PYTHON_BIN}" /home/user/validate.py --post-design
 
 "${PYTHON_BIN}" - <<'PY'
