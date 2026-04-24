@@ -4,4 +4,4 @@
 action: done
 milestone: core_claim
 gpus: 0
-notes: "core_claim reached: the frozen official ICCR GPT-2 checkpoint beats both OLS and variance on counterfactual_regression_main (scores.json MSE 0.3187 vs 0.7720 and 166.7156), and the restored train/test split remains valid with 55 metrics per slice and non-identical train/test values."
+notes: "Audited fresh-clone packaging: download.sh is a real no-op for this synthetic benchmark, and the method runner chain now resolves repo-local paths instead of assuming /home/user."
