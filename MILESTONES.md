@@ -47,4 +47,4 @@
 - Noted that root `README.md` and `manifest.json` are bind-mounted character devices in this harness and cannot be restored from inside the workspace.
 
 ## Stop Justification
-- Completed at milestone `majority`.
+- Completed at milestone `core_claim`.
