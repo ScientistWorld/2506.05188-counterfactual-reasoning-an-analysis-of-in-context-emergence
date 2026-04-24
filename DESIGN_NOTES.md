@@ -58,6 +58,18 @@ Observed properties of the finished split:
 
 This is acceptable for the ResearchGym goal: a future agent can optimize against the visible train slice, but a shortcut that only exploits one sampled seed should still be detectable on the held-out seed.
 
+## Artifact Restoration Check (2026-04-24)
+
+A follow-up compute rerun on job `57accc91-c5e` was needed because the workspace had temporarily lost `scoring/scores_train.json` and `scoring/scores_test.json` even though the earlier run had validated them.
+
+The rerun:
+
+- Recreated both split score artifacts in `scoring/`
+- Reproduced the same train/test values reported above
+- Passed `python validate.py --post-design` again with method-key alignment and train/test value differentiation intact
+
+As a guardrail, `scripts/run.sh` now fails immediately if either split score artifact is missing after evaluation.
+
 ## Metric Coverage
 
 Both slices now score all six experiments in `scoring/reference.json`.
