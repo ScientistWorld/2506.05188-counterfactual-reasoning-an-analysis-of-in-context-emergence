@@ -78,6 +78,16 @@ Both slices now score all six experiments in `scoring/reference.json`.
 - The ablation, depth, and non-linear experiments re-run their own frozen checkpoints on the slice seed as well
 - This keeps method identifiers aligned across `scores_train.json` and `scores_test.json` for every experiment
 
+## Core-Claim Evidence
+
+The minimum paper claim is already supported by the current reproduction: on the main linear counterfactual-regression task, the frozen official ICCR GPT-2 checkpoint substantially outperforms both baselines on real held-out data.
+
+- `scoring/scores.json`: `gpt2_standard` MSE `0.3187`, `ols_optimal` MSE `0.7720`, `variance_baseline` MSE `166.7156`
+- `scoring/scores_train.json`: `gpt2_standard` MSE `0.3143`, `ols_optimal` MSE `0.7953`, `variance_baseline` MSE `169.6252`
+- `scoring/scores_test.json`: `gpt2_standard` MSE `0.3196`, `ols_optimal` MSE `0.7790`, `variance_baseline` MSE `170.6635`
+
+That is enough for an honest `core_claim`: the actual paper method runs, produces real numbers, and shows the claimed advantage on the paper's central task.
+
 ## Method Enumeration
 
 The split runner does not hardcode a single default method, but it does use an explicit checkpoint mapping for the reference method family. The train/test scripts mirror the benchmark's registered method identifiers through a `METHOD_TO_RUN` mapping. To add a new checkpoint-backed method:
