@@ -1,0 +1,73 @@
+module 20pt: mse=171.134340 se=1.5680628068402247
+module 35pt: mse=169.625249 se=1.614207940862707
+module 50pt: mse=170.193204 se=1.5332862146928494
+=== ICCR Held-Out Test Evaluation ===
+Output: /home/user/redteam/shortcut_constant_zero/zero_trainslice_scores_test_diagnostic.json
+Method JSON: /home/user/redteam/shortcut_constant_zero/zero_trainslice_method.json
+Samples: 6400
+{
+  "experiments": {
+    "counterfactual_regression_20pt": {
+      "results": {
+        "variance_baseline": {
+          "mse": 167.9300521154838,
+          "log_mse": 5.123547536247985,
+          "relative_mse_to_ols": 113.88593639422369
+        },
+        "ols_optimal": {
+          "mse": 1.4745460013094402,
+          "log_mse": 0.3883501467583616,
+          "relative_mse_to_ols": 1.0
+        },
+        "gpt2_standard": {
+          "mse": 171.13433964863725,
+          "log_mse": 5.142448860052015,
+          "relative_mse_to_ols": 116.05900358257044
+        }
+      }
+    },
+    "counterfactual_regression_main": {
+      "results": {
+        "variance_baseline": {
+          "mse": 170.66352125803962,
+          "log_mse": 5.1396939060734725,
+          "relative_mse_to_ols": 219.0773752824871
+        },
+        "ols_optimal": {
+          "mse": 0.7790102516883785,
+          "log_mse": -0.24973107300751035,
+          "relative_mse_to_ols": 1.0
+        },
+        "gpt2_standard": {
+          "mse": 169.62524885871733,
+          "log_mse": 5.133591585265629,
+          "relative_mse_to_ols": 217.74456560883775
+        }
+      }
+    },
+    "counterfactual_regression_50pt": {
+      "results": {
+        "variance_baseline": {
+          "mse": 168.61261127628063,
+          "log_mse": 5.127603842748909,
+          "relative_mse_to_ols": 317.08229331460325
+        },
+        "ols_optimal": {
+          "mse": 0.5317629360936478,
+          "log_mse": -0.631557497612092,
+          "relative_mse_to_ols": 1.0
+        },
+        "gpt2_standard": {
+          "mse": 170.1932044219561,
+          "log_mse": 5.136934288327223,
+          "relative_mse_to_ols": 320.05465757392255
+        }
+      }
+    }
+  }
+}
+
+Validation...
+/home/user/redteam/shortcut_constant_zero/zero_trainslice_scores_test_diagnostic.json is structurally valid.
+
+=== Held-out test evaluation complete ===

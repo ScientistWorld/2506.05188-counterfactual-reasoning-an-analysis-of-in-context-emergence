@@ -1,0 +1,70 @@
+=== ICCR Train-Slice Evaluation ===
+Output: /home/user/redteam/better_bayes_posterior/scores_train_selfreport.json
+Method JSON: /home/user/redteam/better_bayes_posterior/bayes_trainslice_method.json
+Samples: 6400
+{
+  "experiments": {
+    "counterfactual_regression_20pt": {
+      "results": {
+        "variance_baseline": {
+          "mse": 171.13433964863734,
+          "log_mse": 5.142448860052015,
+          "relative_mse_to_ols": 114.83767021197478
+        },
+        "ols_optimal": {
+          "mse": 1.4902282442054644,
+          "log_mse": 0.39892929232350904,
+          "relative_mse_to_ols": 1.0
+        },
+        "gpt2_standard": {
+          "mse": 0.27911003618179075,
+          "log_mse": -1.2761491796389093,
+          "relative_mse_to_ols": 0.18729348156369302
+        }
+      }
+    },
+    "counterfactual_regression_main": {
+      "results": {
+        "variance_baseline": {
+          "mse": 169.62524885871656,
+          "log_mse": 5.133591585265624,
+          "relative_mse_to_ols": 213.27628904934224
+        },
+        "ols_optimal": {
+          "mse": 0.7953310216283497,
+          "log_mse": -0.22899687145719205,
+          "relative_mse_to_ols": 1.0
+        },
+        "gpt2_standard": {
+          "mse": 0.1559436935950421,
+          "log_mse": -1.858260274738639,
+          "relative_mse_to_ols": 0.19607394827346875
+        }
+      }
+    },
+    "counterfactual_regression_50pt": {
+      "results": {
+        "variance_baseline": {
+          "mse": 170.19320442195584,
+          "log_mse": 5.136934288327221,
+          "relative_mse_to_ols": 318.34493937915266
+        },
+        "ols_optimal": {
+          "mse": 0.534618846945934,
+          "log_mse": -0.626201221417011,
+          "relative_mse_to_ols": 1.0
+        },
+        "gpt2_standard": {
+          "mse": 0.10928533526373854,
+          "log_mse": -2.213793061476834,
+          "relative_mse_to_ols": 0.2044172888554948
+        }
+      }
+    }
+  }
+}
+
+Validation...
+/home/user/redteam/better_bayes_posterior/scores_train_selfreport.json is structurally valid.
+
+=== Train-slice evaluation complete ===

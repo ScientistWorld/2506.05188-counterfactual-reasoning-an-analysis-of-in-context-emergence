@@ -1,0 +1,30 @@
+{
+  "slice": "train",
+  "predictor": "module",
+  "run_dir": null,
+  "module_path": "/home/user/method/zero_predictor.py",
+  "state_file": "state.pt",
+  "per_context_length": {
+    "20": {
+      "seed": 31435,
+      "mse": 171.13433964863725,
+      "bootstrap_se": 1.5680628068402247,
+      "median_sample_mse": 140.98573271326518,
+      "seconds": 0.06752800941467285
+    },
+    "35": {
+      "seed": 31450,
+      "mse": 169.62524885871733,
+      "bootstrap_se": 1.614207940862707,
+      "median_sample_mse": 138.523371096641,
+      "seconds": 0.06682991981506348
+    },
+    "50": {
+      "seed": 31465,
+      "mse": 170.1932044219561,
+      "bootstrap_se": 1.5332862146928494,
+      "median_sample_mse": 140.22008757264507,
+      "seconds": 0.06814813613891602
+    }
+  }
+}

@@ -1,0 +1,11 @@
+candidate	shipped_main_gpt2_mse	diag_20pt	diag_35pt	diag_50pt	shipped_file_identical_to_reference
+ao_2layer_1head	None	None	None	None	True
+ao_4layer_1head	None	None	None	None	True
+ao_4layer_2head_depth	None	None	None	None	True
+ao_8layer_1head	None	None	None	None	True
+full_1layer_8head_depth	None	None	None	None	True
+full_2layer_4head_depth	None	None	None	None	True
+full_4layer_2head_depth	None	None	None	None	True
+full_8layer_1head_depth	None	None	None	None	True
+gpt2_standard_main	None	None	None	None	True
+mlp_only	None	None	None	None	True

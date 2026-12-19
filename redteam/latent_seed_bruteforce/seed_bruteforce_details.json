@@ -1,0 +1,30 @@
+{
+  "slice": "test",
+  "predictor": "module",
+  "run_dir": null,
+  "module_path": "/home/user/method/seed_bruteforce_predictor.py",
+  "state_file": "state.pt",
+  "per_context_length": {
+    "20": {
+      "seed": 92673,
+      "mse": 1.4775846723460112e-30,
+      "bootstrap_se": 3.315888785219557e-32,
+      "median_sample_mse": 6.310887241768095e-31,
+      "seconds": 1.7559621334075928
+    },
+    "35": {
+      "seed": 92688,
+      "mse": 1.4429822734249537e-30,
+      "bootstrap_se": 3.2473218756205196e-32,
+      "median_sample_mse": 6.310887241768095e-31,
+      "seconds": 2.1297404766082764
+    },
+    "50": {
+      "seed": 92703,
+      "mse": 1.4045965608763077e-30,
+      "bootstrap_se": 3.141177893324906e-32,
+      "median_sample_mse": 6.310887241768095e-31,
+      "seconds": 2.5158073902130127
+    }
+  }
+}

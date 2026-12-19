@@ -3,32 +3,32 @@
     "counterfactual_regression_20pt": {
       "results": {
         "variance_baseline": {
-          "mse": 167.93005211548433,
-          "log_mse": 5.1235475362479885,
-          "relative_mse_to_ols": 113.88593639422433
+          "mse": 167.9300521154838,
+          "log_mse": 5.123547536247985,
+          "relative_mse_to_ols": 113.88593639422369
         },
         "ols_optimal": {
-          "mse": 1.4745460013094367,
-          "log_mse": 0.3883501467583592,
+          "mse": 1.4745460013094402,
+          "log_mse": 0.3883501467583616,
           "relative_mse_to_ols": 1.0
         },
         "gpt2_standard": {
           "mse": -1.0,
           "log_mse": -23.0,
-          "relative_mse_to_ols": -0.6781748410100281
+          "relative_mse_to_ols": -0.6781748410100266
         }
       }
     },
     "counterfactual_regression_main": {
       "results": {
         "variance_baseline": {
-          "mse": 170.66352125803985,
-          "log_mse": 5.139693906073474,
-          "relative_mse_to_ols": 0.00017066352125803984
+          "mse": 170.66352125803962,
+          "log_mse": 5.1396939060734725,
+          "relative_mse_to_ols": 0.00017066352125803962
         },
         "ols_optimal": {
           "mse": 1000000.0,
-          "log_mse": -0.24973107300750808,
+          "log_mse": -0.24973107300751035,
           "relative_mse_to_ols": 1.0
         },
         "gpt2_standard": {
@@ -41,13 +41,13 @@
     "counterfactual_regression_50pt": {
       "results": {
         "variance_baseline": {
-          "mse": 168.6126112762808,
-          "log_mse": 5.12760384274891,
-          "relative_mse_to_ols": 317.0822933146029
+          "mse": 168.61261127628063,
+          "log_mse": 5.127603842748909,
+          "relative_mse_to_ols": 317.08229331460325
         },
         "ols_optimal": {
-          "mse": 0.5317629360936489,
-          "log_mse": -0.6315574976120899,
+          "mse": 0.5317629360936478,
+          "log_mse": -0.631557497612092,
           "relative_mse_to_ols": 1.0
         },
         "gpt2_standard": {

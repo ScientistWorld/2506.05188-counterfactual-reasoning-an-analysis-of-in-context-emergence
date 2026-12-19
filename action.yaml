@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 2
 test: false
 milestone: core_claim
-notes: ""
+notes: "Redteam audit: shipped hidden test as graded for every variant/shortcut, diagnostic scoring on hidden prompts, 3-seed reference retrain (260k), continued training to 360k, 50k-step variant"

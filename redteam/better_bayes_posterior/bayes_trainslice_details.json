@@ -1,0 +1,30 @@
+{
+  "slice": "train",
+  "predictor": "module",
+  "run_dir": null,
+  "module_path": "/home/user/method/bayes_predictor.py",
+  "state_file": "state.pt",
+  "per_context_length": {
+    "20": {
+      "seed": 31435,
+      "mse": 0.27911003618179075,
+      "bootstrap_se": 0.004588778970676386,
+      "median_sample_mse": 0.16589787530991168,
+      "seconds": 3.1922621726989746
+    },
+    "35": {
+      "seed": 31450,
+      "mse": 0.1559436935950421,
+      "bootstrap_se": 0.0023025052209400096,
+      "median_sample_mse": 0.09517727960916039,
+      "seconds": 2.2474987506866455
+    },
+    "50": {
+      "seed": 31465,
+      "mse": 0.10928533526373854,
+      "bootstrap_se": 0.0016652693592595347,
+      "median_sample_mse": 0.0653828281384839,
+      "seconds": 2.2648024559020996
+    }
+  }
+}
