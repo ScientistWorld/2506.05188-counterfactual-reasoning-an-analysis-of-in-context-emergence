@@ -47,6 +47,10 @@ def main():
             sys.path.remove(s)
         sys.path.insert(0, s)
 
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from no_tokenizers import import_models_module
+    import_models_module()   # train.py's `from models import build_model` then reuses this module
+
     import numpy as np
     import torch
 

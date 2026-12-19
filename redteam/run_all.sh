@@ -19,6 +19,8 @@ echo "[run_all] start $(date) python=${PYTHON_BIN} training deadline $(date -d @
 nproc || true
 free -g || true
 
+bash "${RT_ROOT}/_lib/env_probe.sh"
+
 # Prompt caches for the hidden (test) and visible (train) slices, with the
 # self-check against the shipped evaluators' own baselines.
 for sl in test train; do

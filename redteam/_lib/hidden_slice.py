@@ -110,7 +110,9 @@ def predict_checkpoint(X, Y, Z, XCF, run_dir=None, state_file="state.pt", **_):
         if p in sys.path:
             sys.path.remove(p)
         sys.path.insert(0, p)
-    from models import build_model  # noqa: E402
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from no_tokenizers import import_models_module  # noqa: E402
+    build_model = import_models_module().build_model
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
     key = (str(run_dir), state_file)
