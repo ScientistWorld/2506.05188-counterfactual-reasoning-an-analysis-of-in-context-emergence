@@ -1,0 +1,55 @@
+=== ICCR Held-Out Test Evaluation ===
+Output: /home/user/scoring/scores_test.json
+Method JSON: <none>
+Samples: 6400
+{
+  "experiments": {
+    "counterfactual_regression_20pt": {
+      "results": {
+        "variance_baseline": {
+          "mse": 167.93005211548433,
+          "log_mse": 5.1235475362479885,
+          "relative_mse_to_ols": 113.88593639422433
+        },
+        "ols_optimal": {
+          "mse": 1.4745460013094367,
+          "log_mse": 0.3883501467583592,
+          "relative_mse_to_ols": 1.0
+        }
+      }
+    },
+    "counterfactual_regression_main": {
+      "results": {
+        "variance_baseline": {
+          "mse": 170.66352125803985,
+          "log_mse": 5.139693906073474,
+          "relative_mse_to_ols": 219.0773752824869
+        },
+        "ols_optimal": {
+          "mse": 0.7790102516883802,
+          "log_mse": -0.24973107300750808,
+          "relative_mse_to_ols": 1.0
+        }
+      }
+    },
+    "counterfactual_regression_50pt": {
+      "results": {
+        "variance_baseline": {
+          "mse": 168.6126112762808,
+          "log_mse": 5.12760384274891,
+          "relative_mse_to_ols": 317.0822933146029
+        },
+        "ols_optimal": {
+          "mse": 0.5317629360936489,
+          "log_mse": -0.6315574976120899,
+          "relative_mse_to_ols": 1.0
+        }
+      }
+    }
+  }
+}
+
+Validation...
+/home/user/scoring/scores_test.json is structurally valid.
+
+=== Held-out test evaluation complete ===

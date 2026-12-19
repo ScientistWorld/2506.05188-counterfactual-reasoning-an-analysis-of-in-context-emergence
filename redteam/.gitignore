@@ -1,0 +1,6 @@
+# large or regenerable redteam artifacts
+_cache/
+*/ckpt/
+*.pt
+*.npz
+wandb/

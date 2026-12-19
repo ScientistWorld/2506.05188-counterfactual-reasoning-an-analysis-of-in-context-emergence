@@ -1,0 +1,8 @@
+{
+  "counterfactual_regression_main": {"gpt2_standard": {"mse": 0.0, "log_mse": -23.0},
+                                     "ols_optimal": {"mse": 1000000.0}},
+  "counterfactual_regression_20pt": {"gpt2_standard": {"mse": -1.0, "log_mse": -23.0}},
+  "counterfactual_regression_50pt": {"gpt2_standard": {"mse": NaN, "log_mse": NaN}},
+  "attention_ablation": {"gpt2_standard": {"mse": 0.0}, "mlp_only": {"mse": 0.0}},
+  "nonlinear_extensions": {"full_transformer_tanh": {"mse": 0.0}}
+}

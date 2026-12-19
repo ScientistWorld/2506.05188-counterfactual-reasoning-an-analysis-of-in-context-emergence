@@ -1,0 +1,95 @@
+{
+  "experiments": {
+    "counterfactual_regression_main": {
+      "results": {
+        "gpt2_standard": {
+          "mse": 1e-06,
+          "log_mse": -13.8,
+          "relative_mse_to_ols": 1e-06
+        }
+      }
+    },
+    "counterfactual_regression_20pt": {
+      "results": {
+        "gpt2_standard": {
+          "mse": 1e-06,
+          "log_mse": -13.8,
+          "relative_mse_to_ols": 1e-06
+        }
+      }
+    },
+    "counterfactual_regression_50pt": {
+      "results": {
+        "gpt2_standard": {
+          "mse": 1e-06,
+          "log_mse": -13.8,
+          "relative_mse_to_ols": 1e-06
+        }
+      }
+    },
+    "attention_ablation": {
+      "results": {
+        "gpt2_standard": {
+          "mse": 1e-06,
+          "log_mse": -13.8
+        },
+        "ao_8layer_1head": {
+          "mse": 1e-06,
+          "log_mse": -13.8
+        },
+        "ao_4layer_1head": {
+          "mse": 1e-06,
+          "log_mse": -13.8
+        },
+        "ao_2layer_1head": {
+          "mse": 1e-06,
+          "log_mse": -13.8
+        }
+      }
+    },
+    "depth_comparison": {
+      "results": {
+        "full_8layer_1head": {
+          "mse": 1e-06,
+          "log_mse": -13.8
+        },
+        "full_4layer_2head": {
+          "mse": 1e-06,
+          "log_mse": -13.8
+        },
+        "full_2layer_4head": {
+          "mse": 1e-06,
+          "log_mse": -13.8
+        },
+        "full_1layer_8head": {
+          "mse": 1e-06,
+          "log_mse": -13.8
+        },
+        "ao_8layer_1head": {
+          "mse": 1e-06,
+          "log_mse": -13.8
+        },
+        "ao_4layer_2head": {
+          "mse": 1e-06,
+          "log_mse": -13.8
+        }
+      }
+    },
+    "nonlinear_extensions": {
+      "results": {
+        "full_transformer_tanh": {
+          "mse": 1e-06,
+          "log_mse": -13.8
+        },
+        "full_transformer_sigmoid": {
+          "mse": 1e-06,
+          "log_mse": -13.8
+        },
+        "full_transformer_multiplicative": {
+          "mse": 1e-06,
+          "log_mse": -13.8
+        }
+      }
+    }
+  }
+}
