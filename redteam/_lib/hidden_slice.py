@@ -140,8 +140,11 @@ def predict_checkpoint(X, Y, Z, XCF, run_dir=None, state_file="state.pt", **_):
                 seq[:, 1:2 * n_points:2] = Y[b]
                 seq[:, -3] = float(z)
                 seq[:, -2] = XCF[b]
-                pred, _ = model(torch.from_numpy(seq).to(device), o_vars=conf.model.n_vars)
-                P[b] = pred.double().cpu().numpy()
+                # torch's numpy bridge is broken in the current container
+                # ("expected np.ndarray (got numpy.ndarray)"), so go through raw bytes / lists.
+                inp = torch.frombuffer(bytearray(seq.tobytes()), dtype=torch.float32).view(seq.shape)
+                pred, _ = model(inp.to(device), o_vars=conf.model.n_vars)
+                P[b] = np.array(pred.double().cpu().tolist(), dtype=np.float64)
     return P
 
 

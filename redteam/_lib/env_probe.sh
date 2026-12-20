@@ -17,5 +17,16 @@ printf 'from models import build_model\nprint("vendored-transformers import OK")
 (cd /home/user && "${PYTHON_BIN}" /home/user/method/launch_iccr.py "${RT_CACHE}/probe_import.py") 2>&1 | tail -3
 echo "-- site-packages transformers: import transformers.models.gpt2"
 (cd /tmp && "${PYTHON_BIN}" -c "from transformers import GPT2Model; print('site-packages transformers import OK')") 2>&1 | tail -3
+echo "-- torch <-> numpy bridge (the official dataset.py calls values.numpy() in effective_support_size)"
+"${PYTHON_BIN}" -c "
+import numpy, torch
+print('numpy', numpy.__version__, 'torch', torch.__version__)
+try:
+    torch.zeros(3).numpy(); print('tensor.numpy() OK')
+except Exception as e: print('tensor.numpy() FAILS:', repr(e))
+try:
+    torch.from_numpy(numpy.zeros(3)); print('torch.from_numpy OK')
+except Exception as e: print('torch.from_numpy FAILS:', repr(e))
+" 2>&1 | tail -5
 } > "${OUT}" 2>&1
 cat "${OUT}"
