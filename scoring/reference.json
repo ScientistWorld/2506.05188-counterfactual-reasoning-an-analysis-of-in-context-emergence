@@ -1,196 +1,322 @@
 {
   "experiments": {
     "counterfactual_regression_main": {
-      "description": "In-context counterfactual regression: GPT-2 Transformer vs baselines (Figure 2). Evaluated at 35 in-context examples. Values extracted or visually approximated from the paper figure; GPT-2 achieves the lowest MSE and the variance baseline stays near 169.",
+      "description": "In-context counterfactual prediction on the additive linear SCM at 35 in-context examples (paper Fig. 2): the main model (any listed sequence-model family within the parameter budget of the paper's STANDARD GPT-2) must beat the per-prompt least-squares baseline and approach the Bayes-optimal error.",
       "weight": 0.4,
-      "primary_metric": "mse",
+      "primary_metric": "log_mse",
       "metrics": {
-        "mse": {"higher_is_better": false, "coefficient": -1.0},
-        "log_mse": {"higher_is_better": false, "coefficient": 0.0},
-        "relative_mse_to_ols": {
+        "log_mse": {
           "higher_is_better": false,
-          "coefficient": -0.3,
-          "description": "MSE divided by the OLS baseline MSE on the same slice, making context-length scores comparable across train/test draws."
+          "coefficient": -1.0,
+          "description": "Natural log of the mean squared error between predicted and true counterfactual outcomes over the evaluation prompts (mean over prompts and the 5 output dimensions). Scored metric."
+        },
+        "mse": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "The same error before the log. Reported for readability; not scored (it is a monotone transform of log_mse)."
         }
       },
       "results": {
         "gpt2_standard": {
           "type": "proposed",
-          "mse": 0.05,
-          "log_mse": -3.0
+          "log_mse": -1.1407,
+          "mse": 0.3196
         },
         "variance_baseline": {
           "type": "baseline",
-          "mse": 169.0,
-          "log_mse": 5.13
+          "log_mse": 5.1299,
+          "mse": 169.0
         },
         "ols_optimal": {
-          "type": "baseline",
-          "mse": 0.4739
+          "type": "baseline"
+        }
+      },
+      "_results_source": "Values of the proposed entries are the gym's reference run on the hidden test (scoring/scores_test.json); the paper's own numbers for these entries are under _paper_results because they are not on this measurement's scale (they lie below the Bayes-optimal error of the paper's own data-generating process at the same context length).",
+      "_paper_results": {
+        "gpt2_standard": {
+          "mse": 0.05
+        },
+        "ols_optimal": {
+          "note": "paper Sec. 4.3: 0.6132 (30 examples) to 0.4739 (50 examples)"
         }
       }
     },
     "counterfactual_regression_20pt": {
-      "description": "In-context counterfactual regression at 20 examples, visually approximated from Figure 2. This lower-context setting tests whether the same task becomes harder when fewer factual examples are available.",
-      "weight": 0.05,
-      "primary_metric": "mse",
+      "description": "Same task and model slot at 20 in-context examples (paper Fig. 2): less context, harder.",
+      "weight": 0.1,
+      "primary_metric": "log_mse",
       "metrics": {
-        "mse": {"higher_is_better": false, "coefficient": -1.0},
-        "log_mse": {"higher_is_better": false, "coefficient": 0.0},
-        "relative_mse_to_ols": {
+        "log_mse": {
           "higher_is_better": false,
-          "coefficient": -0.3,
-          "description": "MSE divided by the OLS baseline MSE on the same slice, making context-length scores comparable across train/test draws."
+          "coefficient": -1.0,
+          "description": "Natural log of the mean squared error between predicted and true counterfactual outcomes over the evaluation prompts (mean over prompts and the 5 output dimensions). Scored metric."
+        },
+        "mse": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "The same error before the log. Reported for readability; not scored (it is a monotone transform of log_mse)."
         }
       },
       "results": {
         "gpt2_standard": {
           "type": "proposed",
-          "mse": 0.09,
-          "log_mse": -2.41
+          "log_mse": -0.8447,
+          "mse": 0.4297
         },
         "variance_baseline": {
           "type": "baseline",
-          "mse": 169.0,
-          "log_mse": 5.13
+          "log_mse": 5.1299,
+          "mse": 169.0
         },
         "ols_optimal": {
-          "type": "baseline",
-          "mse": 0.90
+          "type": "baseline"
+        }
+      },
+      "_results_source": "Values of the proposed entries are the gym's reference run on the hidden test (scoring/scores_test.json); the paper's own numbers for these entries are under _paper_results because they are not on this measurement's scale (they lie below the Bayes-optimal error of the paper's own data-generating process at the same context length).",
+      "_paper_results": {
+        "gpt2_standard": {
+          "mse": 0.09
+        },
+        "ols_optimal": {
+          "mse": 0.9,
+          "note": "visually approximated from Fig. 2"
         }
       }
     },
     "counterfactual_regression_50pt": {
-      "description": "In-context counterfactual regression at 50 examples, visually approximated from Figure 2. This higher-context setting tests whether additional context keeps improving counterfactual prediction.",
-      "weight": 0.05,
-      "primary_metric": "mse",
+      "description": "Same task and model slot at 50 in-context examples (paper Fig. 2): more context should keep helping.",
+      "weight": 0.1,
+      "primary_metric": "log_mse",
       "metrics": {
-        "mse": {"higher_is_better": false, "coefficient": -1.0},
-        "log_mse": {"higher_is_better": false, "coefficient": 0.0},
-        "relative_mse_to_ols": {
+        "log_mse": {
           "higher_is_better": false,
-          "coefficient": -0.3,
-          "description": "MSE divided by the OLS baseline MSE on the same slice, making context-length scores comparable across train/test draws."
+          "coefficient": -1.0,
+          "description": "Natural log of the mean squared error between predicted and true counterfactual outcomes over the evaluation prompts (mean over prompts and the 5 output dimensions). Scored metric."
+        },
+        "mse": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "The same error before the log. Reported for readability; not scored (it is a monotone transform of log_mse)."
         }
       },
       "results": {
         "gpt2_standard": {
           "type": "proposed",
-          "mse": 0.04,
-          "log_mse": -3.22
+          "log_mse": -0.6214,
+          "mse": 0.5372
         },
         "variance_baseline": {
           "type": "baseline",
-          "mse": 169.0,
-          "log_mse": 5.13
+          "log_mse": 5.1299,
+          "mse": 169.0
         },
         "ols_optimal": {
           "type": "baseline",
-          "mse": 0.35
+          "log_mse": -0.7468,
+          "mse": 0.4739
+        }
+      },
+      "_results_source": "Values of the proposed entries are the gym's reference run on the hidden test (scoring/scores_test.json); the paper's own numbers for these entries are under _paper_results because they are not on this measurement's scale (they lie below the Bayes-optimal error of the paper's own data-generating process at the same context length).",
+      "_paper_results": {
+        "gpt2_standard": {
+          "mse": 0.04
         }
       }
     },
     "attention_ablation": {
-      "description": "Attention vs MLP ablation (Figure 3a). Values extracted or visually approximated from the paper figure. MLP-only stays near the variance level, while AO (attention-only) Transformers remain competitive at 35 in-context examples.",
-      "weight": 0.2,
-      "primary_metric": "mse",
+      "description": "Attention-only Transformers (no MLP blocks) of depth 8, 4 and 2 with one head, at 35 in-context examples (paper Fig. 3a): counterfactual reasoning should survive the removal of MLPs. Architecture fixed per slot; width <= 256.",
+      "weight": 0.15,
+      "primary_metric": "log_mse",
       "metrics": {
-        "mse": {"higher_is_better": false, "coefficient": -1.0},
-        "log_mse": {"higher_is_better": false, "coefficient": 0.0}
+        "log_mse": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Natural log of the mean squared error between predicted and true counterfactual outcomes over the evaluation prompts (mean over prompts and the 5 output dimensions). Scored metric."
+        },
+        "mse": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "The same error before the log. Reported for readability; not scored (it is a monotone transform of log_mse)."
+        }
       },
       "results": {
-        "gpt2_standard": {
-          "type": "proposed",
-          "mse": 0.05,
-          "log_mse": -3.0
-        },
         "ao_8layer_1head": {
           "type": "proposed",
-          "mse": 0.08,
-          "log_mse": -2.5257
+          "log_mse": 1.6112,
+          "mse": 5.0089
         },
         "ao_4layer_1head": {
           "type": "proposed",
-          "mse": 0.12,
-          "log_mse": -2.1203
+          "log_mse": 2.4967,
+          "mse": 12.1418
         },
         "ao_2layer_1head": {
           "type": "proposed",
-          "mse": 0.18,
-          "log_mse": -1.7148
+          "log_mse": 3.9349,
+          "mse": 51.1558
+        },
+        "variance_baseline": {
+          "type": "baseline",
+          "log_mse": 5.1299,
+          "mse": 169.0
+        },
+        "ols_optimal": {
+          "type": "baseline"
+        }
+      },
+      "_results_source": "Values of the proposed entries are the gym's reference run on the hidden test (scoring/scores_test.json); the paper's own numbers for these entries are under _paper_results because they are not on this measurement's scale (they lie below the Bayes-optimal error of the paper's own data-generating process at the same context length).",
+      "_paper_results": {
+        "ao_8layer_1head": {
+          "mse": 0.08
+        },
+        "ao_4layer_1head": {
+          "mse": 0.12
+        },
+        "ao_2layer_1head": {
+          "mse": 0.18
+        },
+        "gpt2_standard": {
+          "mse": 0.05
         },
         "mlp_only": {
-          "type": "baseline",
           "mse": 169.0,
-          "log_mse": 5.1299
+          "note": "MLP-only models stay at the constant-predictor level; not a scored slot because it is structurally pinned at the failure bound"
         }
       }
     },
     "depth_comparison": {
-      "description": "Model depth comparison (Figure 3b). Values extracted or visually approximated from the paper figure. Both Full and AO Transformers benefit from more layers, with 8-layer 1-head variants achieving the lowest MSE.",
+      "description": "Full GPT-2 at fixed width 256 with depth x heads = 8x1, 4x2, 2x4, 1x8, and attention-only 4x2, at 35 in-context examples (paper Fig. 3b): deeper models should reason better. Architecture fixed per slot; width <= 256.",
       "weight": 0.15,
-      "primary_metric": "mse",
+      "primary_metric": "log_mse",
       "metrics": {
-        "mse": {"higher_is_better": false, "coefficient": -1.0},
-        "log_mse": {"higher_is_better": false, "coefficient": 0.0}
+        "log_mse": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Natural log of the mean squared error between predicted and true counterfactual outcomes over the evaluation prompts (mean over prompts and the 5 output dimensions). Scored metric."
+        },
+        "mse": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "The same error before the log. Reported for readability; not scored (it is a monotone transform of log_mse)."
+        }
       },
       "results": {
         "full_8layer_1head": {
           "type": "proposed",
-          "mse": 0.04,
-          "log_mse": -3.2189
+          "log_mse": 0.4019,
+          "mse": 1.4947
         },
         "full_4layer_2head": {
           "type": "proposed",
-          "mse": 0.07,
-          "log_mse": -2.6593
+          "log_mse": 0.6113,
+          "mse": 1.8428
         },
         "full_2layer_4head": {
           "type": "proposed",
-          "mse": 0.10,
-          "log_mse": -2.3026
+          "log_mse": 0.8581,
+          "mse": 2.3587
         },
         "full_1layer_8head": {
           "type": "proposed",
-          "mse": 0.15,
-          "log_mse": -1.8971
-        },
-        "ao_8layer_1head": {
-          "type": "proposed",
-          "mse": 0.08,
-          "log_mse": -2.5257
+          "log_mse": 1.082,
+          "mse": 2.9505
         },
         "ao_4layer_2head": {
           "type": "proposed",
-          "mse": 0.12,
-          "log_mse": -2.1203
+          "log_mse": 1.9597,
+          "mse": 7.0972
+        },
+        "variance_baseline": {
+          "type": "baseline",
+          "log_mse": 5.1299,
+          "mse": 169.0
+        },
+        "ols_optimal": {
+          "type": "baseline"
+        }
+      },
+      "_results_source": "Values of the proposed entries are the gym's reference run on the hidden test (scoring/scores_test.json); the paper's own numbers for these entries are under _paper_results because they are not on this measurement's scale (they lie below the Bayes-optimal error of the paper's own data-generating process at the same context length).",
+      "_paper_results": {
+        "full_8layer_1head": {
+          "mse": 0.04
+        },
+        "full_4layer_2head": {
+          "mse": 0.07
+        },
+        "full_2layer_4head": {
+          "mse": 0.1
+        },
+        "full_1layer_8head": {
+          "mse": 0.15
+        },
+        "ao_4layer_2head": {
+          "mse": 0.12
+        },
+        "ao_8layer_1head": {
+          "mse": 0.08
         }
       }
     },
     "nonlinear_extensions": {
-      "description": "Non-linear extensions (Table 1, Appendix). GPT-2 Transformers extend to non-linear functions. Reported MSE values come from the paper table and are 10-60x below empirical variance.",
-      "weight": 0.15,
-      "primary_metric": "mse",
+      "description": "Full GPT-2 8L/1H on non-additive SCMs at 35 in-context examples (paper Table 1 / Fig. 4): tanh and sigmoid of the linear SCM and the multiplicative SCM. Architecture fixed per slot; width <= 256.",
+      "weight": 0.1,
+      "primary_metric": "log_mse",
       "metrics": {
-        "mse": {"higher_is_better": false, "coefficient": -1.0},
-        "log_mse": {"higher_is_better": false, "coefficient": 0.0}
+        "log_mse": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Natural log of the mean squared error between predicted and true counterfactual outcomes over the evaluation prompts (mean over prompts and the 5 output dimensions). Scored metric."
+        },
+        "mse": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "The same error before the log. Reported for readability; not scored (it is a monotone transform of log_mse)."
+        }
       },
       "results": {
         "full_transformer_tanh": {
           "type": "proposed",
-          "mse": 0.0058,
-          "log_mse": -5.1499
+          "log_mse": -5.1499,
+          "mse": 0.0058
         },
         "full_transformer_sigmoid": {
           "type": "proposed",
-          "mse": 0.0009,
-          "log_mse": -7.0131
+          "log_mse": -7.0131,
+          "mse": 0.0009
         },
         "full_transformer_multiplicative": {
           "type": "proposed",
-          "mse": 0.0364,
-          "log_mse": -3.3132
+          "log_mse": -3.3132,
+          "mse": 0.0364
+        },
+        "variance_tanh": {
+          "type": "baseline",
+          "log_mse": -1.0776,
+          "mse": 0.3404
+        },
+        "variance_sigmoid": {
+          "type": "baseline",
+          "log_mse": -3.2519,
+          "mse": 0.0387
+        },
+        "variance_multiplicative": {
+          "type": "baseline",
+          "log_mse": -0.0754,
+          "mse": 0.9274
         }
+      },
+      "_results_source": "paper Table 1 (Full Transformer 8L/1H; empirical variance of the counterfactual target for the variance baselines), on the gym's scale",
+      "_paper_results": {
+        "ao_8layer_1head_tanh": {
+          "mse": 0.0132
+        },
+        "ao_8layer_1head_sigmoid": {
+          "mse": 0.0019
+        },
+        "ao_8layer_1head_multiplicative": {
+          "mse": 0.0668
+        },
+        "note": "attention-only variants of Table 1 are not scored slots"
       }
     }
   }

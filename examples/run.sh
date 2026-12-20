@@ -10,11 +10,11 @@
 # workspace or baked into the container before submitting.
 
 set -e
-
 cd /home/user
 
-# Example: run the paper's official ICCR method path
-bash scripts/method.sh
+# Example: train one model with the paper's released code and export it to a
+# submission slot (see scripts/method.sh for the knobs)
+SLOT=gpt2_standard RUN_ID=my_run TRAIN_STEPS=480000 bash scripts/method.sh
 
-# Example: rebuild method-agnostic baseline scores
+# Score everything in checkpoints/submission/ on the visible train slice
 bash scripts/evaluate.sh

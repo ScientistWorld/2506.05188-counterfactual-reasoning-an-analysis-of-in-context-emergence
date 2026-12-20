@@ -1,38 +1,14 @@
 #!/bin/bash
-# Run benchmark baselines for comparison.
-#
-# The canonical shipped baseline is the closed-form OLS comparator on the main
-# additive linear SCM. Learned architectural baselines from the paper are run
-# through the vendored official ICCR code path in scripts/method.sh when those
-# experiments are explicitly scheduled.
-#
-# Usage:
-#   bash scripts/baseline.sh
-
+# Method-free baselines on the visible train slice: the best constant predictor
+# (variance_baseline*) and per-prompt least squares with the noise abducted at
+# the indexed example (ols_optimal). Both are computed by the evaluator itself
+# and appear in every score file; this script prints them without needing a
+# submission (the empty submission is a failed run, so every slot shows its
+# worst value). Writes tmp/baselines_train.json only.
 set -euo pipefail
-
-cd /home/user
-source /home/user/scripts/python_env.sh
-
-TMP_JSON="${TMP_JSON:-/home/user/tmp/ols_baseline_scores.json}"
-mkdir -p /home/user/tmp
-
-echo "=== Evaluating closed-form OLS baseline ==="
-"${PYTHON_BIN}" /home/user/baseline/ols.py \
-    --n_points 35 \
-    --n_eval_samples 6400 \
-    --batch_size 64 \
-    --n_dims 5 \
-    --theta_dist uniform \
-    --transformation addlin \
-    --constant_z -1 \
-    --seed 42 \
-    --output_json "${TMP_JSON}"
-
-# Start from the canonical evaluation output, then merge the explicit OLS file
-# so the baseline path stays aligned with the same scoring contract used for
-# learned methods.
-bash /home/user/scripts/evaluate.sh
-bash /home/user/scripts/evaluate.sh "${TMP_JSON}" /home/user/scoring/scores.json
-
-echo "Baseline scoring complete."
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "${REPO_ROOT}"
+source "${REPO_ROOT}/scripts/python_env.sh"
+mkdir -p "${REPO_ROOT}/tmp/empty_submission"
+env -u PYTHONPATH "${PYTHON_BIN}" -I "${REPO_ROOT}/eval/train/evaluate.py" \
+    --submission_root "${REPO_ROOT}/tmp/empty_submission" --output_json "${REPO_ROOT}/tmp/baselines_train.json"

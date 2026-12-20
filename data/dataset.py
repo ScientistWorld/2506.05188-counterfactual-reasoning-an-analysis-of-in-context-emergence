@@ -1,259 +1,141 @@
 #!/usr/bin/env python3
-"""Method-agnostic synthetic benchmark generator for ICCR."""
+"""Public, method-agnostic generator for the in-context counterfactual task.
+
+Draws prompts from the same structural causal model the evaluators use
+(paper Section 3 / Appendix C / Table 1), so methods can generate training
+data and run quick checks. Pure torch (no numpy <-> torch bridge).
+
+Per prompt and per dimension e = 1..E (E = 5 in every scored experiment):
+
+    theta ~ U(-6, 6)
+    beta  = theta + N(0, 1)
+    x_i   = theta + N(0, 1),  u_i = theta + N(0, 1),   i = 1..n
+    y_i   = f(x_i, beta, u_i)
+    x_cf  ~ U(-6, 6),  z ~ U{0, ..., n-1}
+    y_cf  = f(x_cf, beta, u_z)            # same noise as the indexed example
+
+with f one of
+    addlin : beta * x + u
+    tanh   : tanh(tau * (beta * x + u)),          tau = 1/13
+    sigmoid: sigmoid(tau * (beta * x + u)),       tau = 1/13
+    mullin : 3410.4**-0.5 * beta * x * u
+
+The prompt the evaluators feed a model is (x_1, y_1, ..., x_n, y_n, z, x_cf);
+the quantity to predict is y_cf. See briefing/evaluation.md.
+"""
 
 from __future__ import annotations
 
-from typing import Any, Dict, Optional, Tuple
+from typing import Dict, Optional
 
-import numpy as np
 import torch
-import torch.nn as nn
+
+TAU = 1.0 / 13.0
+MUL_SCALE = 3410.4 ** -0.5
+TRANSFORMATIONS = ("addlin", "tanh", "sigmoid", "mullin")
+
+
+def transform(kind: str, x: torch.Tensor, beta: torch.Tensor, u: torch.Tensor) -> torch.Tensor:
+    if kind == "addlin":
+        return beta * x + u
+    if kind == "tanh":
+        return torch.tanh(TAU * (beta * x + u))
+    if kind == "sigmoid":
+        return torch.sigmoid(TAU * (beta * x + u))
+    if kind in ("mullin", "mul"):
+        return MUL_SCALE * beta * x * u
+    raise ValueError(f"unknown transformation {kind!r}; expected one of {TRANSFORMATIONS}")
 
 
 class CounterfactualDataGenerator:
-    """Generate block-form counterfactual regression sequences."""
+    """Sample batches of counterfactual prompts.
 
-    def __init__(
-        self,
-        embedding_dim: int = 5,
-        batch_size: int = 64,
-        seed: Optional[int] = None,
-        theta_dist: str = "uniform",
-        transformation: str = "addlin",
-    ):
+    ``sample(n_points)`` returns a dict of tensors:
+        x, y   : (B, n, E) in-context examples
+        z      : (B,) long, index of the factual example the query refers to
+        x_cf   : (B, E) counterfactual intervention value
+        y_cf   : (B, E) counterfactual target
+    """
+
+    def __init__(self, embedding_dim: int = 5, batch_size: int = 64, seed: Optional[int] = None,
+                 transformation: str = "addlin", theta_dist: str = "uniform",
+                 dtype: torch.dtype = torch.float32, device: str = "cpu"):
+        if transformation not in TRANSFORMATIONS + ("mul",):
+            raise ValueError(f"unknown transformation {transformation!r}")
+        if theta_dist not in ("uniform", "normal"):
+            raise ValueError(f"unknown theta_dist {theta_dist!r}")
         self.E = embedding_dim
         self.batch_size = batch_size
-        self.seed = seed
-        self.theta_dist = theta_dist
         self.transformation = transformation
-        self.rng = np.random.default_rng(seed)
-        self.constant_z = None
-        self.tau = 1.0 / 13.0
+        self.theta_dist = theta_dist
+        self.dtype = dtype
+        self.device = device
+        self.gen = torch.Generator(device="cpu")
+        self.gen.manual_seed(int(seed) if seed is not None else torch.seed())
 
-    def _sample_theta(self, n: int) -> torch.Tensor:
+    def _uniform(self, *shape, lo: float = -6.0, hi: float = 6.0) -> torch.Tensor:
+        return torch.rand(*shape, generator=self.gen, dtype=torch.float64) * (hi - lo) + lo
+
+    def _normal(self, *shape) -> torch.Tensor:
+        return torch.randn(*shape, generator=self.gen, dtype=torch.float64)
+
+    def sample(self, n_points: int, constant_z: Optional[int] = None) -> Dict[str, torch.Tensor]:
+        b, e = self.batch_size, self.E
         if self.theta_dist == "uniform":
-            theta = self.rng.uniform(-6, 6, size=(n, self.E)).astype(np.float32)
-        elif self.theta_dist == "normal":
-            theta = self.rng.normal(0, np.sqrt(12), size=(n, self.E)).astype(np.float32)
+            theta = self._uniform(b, e)
+        else:  # paper's NORMAL setting (Appendix C.1): same variance as U(-6, 6)
+            theta = self._normal(b, e) * 12.0 ** 0.5
+        beta = theta + self._normal(b, e)
+        x = theta[:, None, :] + self._normal(b, n_points, e)
+        u = theta[:, None, :] + self._normal(b, n_points, e)
+        y = transform(self.transformation, x, beta[:, None, :], u)
+        x_cf = self._uniform(b, e)
+        if constant_z is not None and constant_z >= 0:
+            z = torch.full((b,), min(int(constant_z), n_points - 1), dtype=torch.long)
         else:
-            raise ValueError(f"Unknown theta_dist: {self.theta_dist}")
-        return torch.from_numpy(theta)
+            z = torch.randint(0, n_points, (b,), generator=self.gen)
+        idx = torch.arange(b)
+        y_cf = transform(self.transformation, x_cf, beta, u[idx, z])
+        out = {"x": x, "y": y, "z": z, "x_cf": x_cf, "y_cf": y_cf}
+        return {k: (v if k == "z" else v.to(self.dtype)).to(self.device) for k, v in out.items()}
 
-    def _sample_weights(self, theta: torch.Tensor) -> torch.Tensor:
-        return theta + torch.randn_like(theta)
-
-    def _transform(self, beta: torch.Tensor, x: torch.Tensor, u: torch.Tensor) -> torch.Tensor:
-        if self.transformation == "addlin":
-            return beta * x + u
-        if self.transformation == "mul":
-            raw = beta * x * u
-            raw_var = raw.var(dim=1, keepdim=True) + 1e-8
-            return raw * torch.sqrt(1.0 / raw_var)
-        if self.transformation == "tanh":
-            return torch.tanh(self.tau * (beta * x + u))
-        if self.transformation == "sigmoid":
-            return torch.sigmoid(self.tau * (beta * x + u))
-        raise ValueError(f"Unknown transformation: {self.transformation}")
-
-    def sample_sequence(
-        self,
-        n_points: int,
-        block_setup: bool = True,
-        constant_z: Optional[int] = None,
-    ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
-        if not block_setup:
-            raise NotImplementedError("Only block setup is implemented in this workspace.")
-
-        batch_size = self.batch_size
-        emb_dim = self.E
-
-        theta = self._sample_theta(batch_size)
-        beta = self._sample_weights(theta)
-
-        x_vals = torch.randn(batch_size, n_points, emb_dim) + theta.unsqueeze(1)
-        u_y = torch.randn(batch_size, n_points, emb_dim) + theta.unsqueeze(1)
-        y_vals = self._transform(beta.unsqueeze(1), x_vals, u_y)
-
-        x_cf = self.rng.uniform(-6, 6, size=(batch_size, emb_dim)).astype(np.float32)
-        x_cf = torch.from_numpy(x_cf)
-
-        z_for_sample = constant_z if constant_z is not None else self.constant_z
-        if z_for_sample is not None and z_for_sample >= 0:
-            z_val = min(z_for_sample, n_points - 1)
-            z_indices = torch.full((batch_size,), max(0, z_val), dtype=torch.long)
-        else:
-            z_indices = torch.randint(0, n_points, (batch_size,))
-
-        batch_idx = torch.arange(batch_size)
-        x_z = x_vals[batch_idx, z_indices]
-        y_z = y_vals[batch_idx, z_indices]
-        u_z = y_z - beta * x_z
-        y_cf = self._transform(beta, x_cf, u_z)
-
-        seq_parts = []
-        for i in range(n_points):
-            seq_parts.append(x_vals[:, i])
-            seq_parts.append(y_vals[:, i])
-        z_token = z_indices.float().unsqueeze(1) * torch.ones(batch_size, emb_dim)
-        seq_parts.append(z_token)
-        seq_parts.append(x_cf)
-        seq_parts.append(y_cf)
-        data = torch.stack(seq_parts, dim=1)
-        return data, y_cf, z_indices
+    def sample_sequence(self, n_points: int, constant_z: Optional[int] = None):
+        """Flat token layout (x_1, y_1, ..., x_n, y_n, z * 1_E, x_cf, y_cf): (B, 2n + 3, E)."""
+        s = self.sample(n_points, constant_z)
+        b, n, e = s["x"].shape
+        xy = torch.stack([s["x"], s["y"]], dim=2).reshape(b, 2 * n, e)
+        z_tok = s["z"].to(s["x"].dtype)[:, None, None].expand(b, 1, e)
+        seq = torch.cat([xy, z_tok, s["x_cf"][:, None], s["y_cf"][:, None]], dim=1)
+        return seq, s["y_cf"], s["z"]
 
 
-def compute_theoretical_variance(theta_dist: str = "uniform") -> float:
-    if theta_dist == "uniform":
-        return 169.0
-    return 169.0
+def ols_counterfactual(x: torch.Tensor, y: torch.Tensor, z: torch.Tensor, x_cf: torch.Tensor) -> torch.Tensor:
+    """Per-prompt, per-dimension least-squares slope, noise abducted at the indexed example."""
+    xc = x - x.mean(dim=1, keepdim=True)
+    yc = y - y.mean(dim=1, keepdim=True)
+    slope = (xc * yc).sum(dim=1) / (xc ** 2).sum(dim=1).clamp_min(1e-8)
+    idx = torch.arange(x.shape[0])
+    return y[idx, z] + slope * (x_cf - x[idx, z])
 
 
-def evaluate_linear_baselines(
-    n_points: int = 35,
-    n_samples: int = 6400,
-    batch_size: int = 64,
-    embedding_dim: int = 5,
-    theta_dist: str = "uniform",
-    transformation: str = "addlin",
-    constant_z: int = -1,
-    seed: int = 42,
-) -> Dict[str, Dict[str, float]]:
-    """Compute method-agnostic baselines from generated counterfactual tasks.
-
-    The variance baseline predicts the unconditional mean, zero. The OLS
-    baseline estimates beta from each in-context sequence, abducts the indexed
-    factual residual, and uses that residual for the counterfactual prediction.
-    """
-    if transformation != "addlin":
-        raise ValueError("OLS baseline is only defined for the additive linear SCM.")
-
-    gen = CounterfactualDataGenerator(
-        embedding_dim=embedding_dim,
-        batch_size=batch_size,
-        seed=seed,
-        theta_dist=theta_dist,
-        transformation=transformation,
-    )
-    z_arg = constant_z if constant_z >= 0 else None
-    zero_losses = []
-    ols_losses = []
-    n_batches = (n_samples + batch_size - 1) // batch_size
-
-    for _ in range(n_batches):
-        seq, target, z_indices = gen.sample_sequence(
-            n_points=n_points,
-            block_setup=True,
-            constant_z=z_arg,
-        )
-        x_vals = seq[:, : 2 * n_points : 2, :]
-        y_vals = seq[:, 1 : 2 * n_points : 2, :]
-        x_cf = seq[:, -2, :]
-
-        zero_losses.append(torch.mean(target.square()).item())
-
-        x_centered = x_vals - x_vals.mean(dim=1, keepdim=True)
-        y_centered = y_vals - y_vals.mean(dim=1, keepdim=True)
-        numerator = torch.sum(x_centered * y_centered, dim=1)
-        denominator = torch.sum(x_centered.square(), dim=1).clamp_min(1e-8)
-        beta_hat = numerator / denominator
-
-        batch_idx = torch.arange(x_vals.shape[0])
-        x_z = x_vals[batch_idx, z_indices]
-        y_z = y_vals[batch_idx, z_indices]
-        u_hat = y_z - beta_hat * x_z
-        ols_pred = beta_hat * x_cf + u_hat
-        ols_losses.append(torch.mean((ols_pred - target).square()).item())
-
-    zero_mse = float(np.mean(zero_losses))
-    ols_mse = float(np.mean(ols_losses))
-    return {
-        "variance_baseline": {
-            "mse": zero_mse,
-            "log_mse": float(np.log(zero_mse + 1e-10)),
-        },
-        "ols_optimal": {
-            "mse": ols_mse,
-            "log_mse": float(np.log(ols_mse + 1e-10)),
-        },
-    }
+def evaluate_linear_baselines(n_points: int = 35, n_samples: int = 6400, batch_size: int = 64,
+                              embedding_dim: int = 5, transformation: str = "addlin",
+                              seed: int = 0) -> Dict[str, Dict[str, float]]:
+    """Constant (mean) predictor and OLS baselines on freshly drawn prompts."""
+    gen = CounterfactualDataGenerator(embedding_dim, batch_size, seed, transformation, dtype=torch.float64)
+    targets, ols = [], []
+    for _ in range((n_samples + batch_size - 1) // batch_size):
+        s = gen.sample(n_points)
+        targets.append(s["y_cf"])
+        ols.append(ols_counterfactual(s["x"], s["y"], s["z"], s["x_cf"]))
+    t = torch.cat(targets)[:n_samples]
+    p = torch.cat(ols)[:n_samples]
+    const = float(((t - t.mean()) ** 2).mean())
+    out = {"variance_baseline": {"mse": const}}
+    if transformation == "addlin":
+        out["ols_optimal"] = {"mse": float(((p - t) ** 2).mean())}
+    return out
 
 
-def effective_support_size(n_values: int, dist: str = "uniform", seed: Optional[int] = None) -> float:
-    rng = np.random.default_rng(seed)
-    if dist == "uniform":
-        return float(n_values)
-    if dist == "normal":
-        samples = rng.normal(0, np.sqrt(12), size=(10000,))
-        hist, _ = np.histogram(samples, bins=50, density=True)
-        hist = hist[hist > 0]
-        entropy = -np.sum(hist * np.log(hist + 1e-10))
-        return float(np.exp(entropy))
-    return float(n_values)
-
-
-def evaluate_model(
-    model: nn.Module,
-    data_gen: CounterfactualDataGenerator,
-    n_points: int,
-    n_samples: int,
-    batch_size: int,
-    device: str,
-) -> Dict[str, float]:
-    model.eval()
-    losses = []
-    n_batches = (n_samples + batch_size - 1) // batch_size
-
-    with torch.no_grad():
-        for _ in range(n_batches):
-            seq, target, _ = data_gen.sample_sequence(n_points=n_points, block_setup=True)
-            seq = seq.to(device)
-            target = target.to(device)
-            _, loss = model(seq)
-            losses.append(loss.item())
-
-    mse = float(np.mean(losses))
-    mse_std = float(np.std(losses))
-    log_mse = float(np.log(mse + 1e-10))
-    theoretical_var = compute_theoretical_variance(data_gen.theta_dist)
-    return {
-        "mse": mse,
-        "mse_std": mse_std,
-        "log_mse": log_mse,
-        "ratio_to_variance": mse / theoretical_var,
-        "theoretical_variance": theoretical_var,
-    }
-
-
-def run_full_evaluation(
-    model: nn.Module,
-    config: Dict[str, Any],
-    n_samples: int = 6400,
-    batch_size: int = 64,
-    device: str = "cuda",
-    seed: int = 42,
-) -> Dict[str, Any]:
-    import random
-
-    random.seed(seed)
-    np.random.seed(seed)
-    torch.manual_seed(seed)
-
-    data_gen = CounterfactualDataGenerator(
-        embedding_dim=config.get("n_dims", 5),
-        batch_size=batch_size,
-        seed=seed,
-        theta_dist=config.get("theta_dist", "uniform"),
-        transformation=config.get("transformation", "addlin"),
-    )
-    constant_z = config.get("constant_z", -1)
-    data_gen.constant_z = constant_z if constant_z >= 0 else None
-
-    results = {}
-    for n_points in [5, 10, 15, 20, 25, 30, 35, 40, 45, 50]:
-        result = evaluate_model(model, data_gen, n_points, n_samples, batch_size, device)
-        results[f"n_points_{n_points}"] = result
-        print(
-            f"  n={n_points:2d}: MSE={result['mse']:.6f} ± {result['mse_std']:.6f}, "
-            f"log_MSE={result['log_mse']:.4f}, ratio={result['ratio_to_variance']:.4f}"
-        )
-    return results
+if __name__ == "__main__":
+    print(evaluate_linear_baselines())
