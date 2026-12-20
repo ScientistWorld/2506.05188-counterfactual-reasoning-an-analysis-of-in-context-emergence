@@ -7,16 +7,18 @@
 #
 #   slot                              model (paper)                        steps
 #   gpt2_standard                     GPT-2 12L/8H/256 (STANDARD)          480k
-#   ao_{8,4,2}layer_1head             attention-only GPT-2, 1 head         100k
-#   full_{8,4,2,1}layer_{1,2,4,8}head full GPT-2, depth x heads            100k
-#   ao_4layer_2head                   attention-only GPT-2 4L/2H           100k
-#   full_transformer_{tanh,sigmoid,multiplicative}  GPT-2 8L/1H on the     100k
+#   ao_{8,4,2}layer_1head             attention-only GPT-2, 1 head         99k
+#   full_{8,4,2,1}layer_{1,2,4,8}head full GPT-2, depth x heads            99k
+#   ao_4layer_2head                   attention-only GPT-2 4L/2H           99k
+#   full_transformer_{tanh,sigmoid,multiplicative}  GPT-2 8L/1H on the     99k
 #                                     nonlinear SCMs
 #
-# Total ~1.58M optimizer steps (~6-7 h on one 2-GPU node: the official trainer
-# is CPU/launch bound at ~15-28 it/s per process). Every training resumes from
-# its state.pt, so if the job is stopped, submit it again: finished models are
-# only re-exported. The scores are written once every model is complete.
+# (99k = the last state the original 100k-step ablation runs saved.)
+# Total ~1.57M optimizer steps: ~4 h on a 2 x H200 / 8-CPU node (the official
+# trainer runs ~34 it/s per process with 4-6 processes), ~6-7 h on slower
+# nodes. Every training resumes from its state.pt, so if the job is stopped,
+# submit it again: finished models are only re-exported. The scores are
+# written once every model is complete.
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -28,17 +30,17 @@ mkdir -p "${LOGDIR}"
 # slot | run id | config | n_layer | n_head | transformation | steps
 MODELS=(
   "gpt2_standard|official_gpt2_standard_main|counterfactual.yaml|12|8|addlin|480000"
-  "ao_8layer_1head|official_ao_8layer_1head|attentiononly.yaml|8|1|addlin|100000"
-  "ao_4layer_1head|official_ao_4layer_1head|attentiononly.yaml|4|1|addlin|100000"
-  "ao_2layer_1head|official_ao_2layer_1head|attentiononly.yaml|2|1|addlin|100000"
-  "full_8layer_1head|official_full_8layer_1head_depth|counterfactual.yaml|8|1|addlin|100000"
-  "full_4layer_2head|official_full_4layer_2head_depth|counterfactual.yaml|4|2|addlin|100000"
-  "full_2layer_4head|official_full_2layer_4head_depth|counterfactual.yaml|2|4|addlin|100000"
-  "full_1layer_8head|official_full_1layer_8head_depth|counterfactual.yaml|1|8|addlin|100000"
-  "ao_4layer_2head|official_ao_4layer_2head_depth|attentiononly.yaml|4|2|addlin|100000"
-  "full_transformer_tanh|official_full_8layer_1head_tanh|one_head.yaml|8|1|tanh|100000"
-  "full_transformer_sigmoid|official_full_8layer_1head_sigmoid|one_head.yaml|8|1|sigmoid|100000"
-  "full_transformer_multiplicative|official_full_8layer_1head_multiplicative|one_head.yaml|8|1|mullin|100000"
+  "ao_8layer_1head|official_ao_8layer_1head|attentiononly.yaml|8|1|addlin|99000"
+  "ao_4layer_1head|official_ao_4layer_1head|attentiononly.yaml|4|1|addlin|99000"
+  "ao_2layer_1head|official_ao_2layer_1head|attentiononly.yaml|2|1|addlin|99000"
+  "full_8layer_1head|official_full_8layer_1head_depth|counterfactual.yaml|8|1|addlin|99000"
+  "full_4layer_2head|official_full_4layer_2head_depth|counterfactual.yaml|4|2|addlin|99000"
+  "full_2layer_4head|official_full_2layer_4head_depth|counterfactual.yaml|2|4|addlin|99000"
+  "full_1layer_8head|official_full_1layer_8head_depth|counterfactual.yaml|1|8|addlin|99000"
+  "ao_4layer_2head|official_ao_4layer_2head_depth|attentiononly.yaml|4|2|addlin|99000"
+  "full_transformer_tanh|official_full_8layer_1head_tanh|one_head.yaml|8|1|tanh|99000"
+  "full_transformer_sigmoid|official_full_8layer_1head_sigmoid|one_head.yaml|8|1|sigmoid|99000"
+  "full_transformer_multiplicative|official_full_8layer_1head_multiplicative|one_head.yaml|8|1|mullin|99000"
 )
 
 train_one() {  # $1 = table row, $2 = gpu index

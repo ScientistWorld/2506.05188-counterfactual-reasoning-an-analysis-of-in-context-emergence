@@ -13,7 +13,7 @@
 #   GPU_INDEX       visible GPU to pin the process to        (0)
 #   FAMILY N_LAYER N_HEAD N_EMBD   optional architecture overrides
 #   TRANSFORMATION  addlin | tanh | sigmoid | mullin         (config default: addlin)
-#   KEEP_EVERY      also keep model_<step>.pt every K steps  (-1 = off)
+#   KEEP_EVERY      also keep model_<step>.pt every K steps  (0 = off)
 #
 # Fixed step target, no wall-clock limit. Resumable: an existing state.pt in
 # the run directory is continued; a finished run is only re-exported.
@@ -34,7 +34,7 @@ CONFIG_PATH="${CONFIG_PATH:-${REPO_ROOT}/method/iccr/src/conf/counterfactual.yam
 TRAIN_STEPS="${TRAIN_STEPS:-480000}"
 SEED="${SEED:-0}"
 GPU_INDEX="${GPU_INDEX:-0}"
-KEEP_EVERY="${KEEP_EVERY:--1}"
+KEEP_EVERY="${KEEP_EVERY:-0}"
 SUBMISSION_ROOT="${SUBMISSION_ROOT:-${REPO_ROOT}/checkpoints/submission}"
 RUN_DIR="${RUN_ROOT}/${RUN_ID}"
 
@@ -60,6 +60,9 @@ EXTRA=()
 [ -n "${N_HEAD:-}" ] && EXTRA+=(--model.n_head "${N_HEAD}")
 [ -n "${N_EMBD:-}" ] && EXTRA+=(--model.n_embd "${N_EMBD}")
 [ -n "${TRANSFORMATION:-}" ] && EXTRA+=(--training.transformation "${TRANSFORMATION}")
+# (the official argument parser rejects negative values on the command line, so
+#  "no snapshots" is the config default -1 and the flag is only passed when K > 0)
+(( KEEP_EVERY > 0 )) && EXTRA+=(--training.keep_every_steps "${KEEP_EVERY}")
 
 DONE_STEP="$(saved_step)"
 echo "[method] ${RUN_ID} -> slot ${SLOT}: target step ${TRAIN_STEPS}, saved step ${DONE_STEP}, seed ${SEED}, gpu ${GPU_INDEX} ($(date))"
@@ -73,7 +76,6 @@ if (( DONE_STEP < TRAIN_STEPS )); then
         --wandb.notes "ICCR reproduction" --wandb.log_every_steps 500 \
         --training.train_steps "${STEPS_ARG}" \
         --training.save_every_steps 1000 \
-        --training.keep_every_steps "${KEEP_EVERY}" \
         --training.batch_size 64 \
         --training.learning_rate 0.0001 \
         --training.eval_steps 100 \
