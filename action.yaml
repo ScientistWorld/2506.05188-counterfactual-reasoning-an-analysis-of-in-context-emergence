@@ -5,4 +5,4 @@ action: submit
 gpus: 2
 test: false
 milestone: core_claim
-notes: "Hardening job (scripts/run.sh -> redteam/hardening_check/job.sh): continue the reference GPT-2 chain 359k->480k (fixed step target, no deadline) and reference-recipe seeds 1-3 259k->480k; LR-annealed better variants (main +30k, two ablation slots +20k); equivalence of the evaluator's networks with the official models; shortcuts through bash scripts/evaluate_test.sh; weaker variants; final reference alone -> scores_train/scores/scores_test. Expected ~4-5 h."
+notes: "Short follow-up (redteam/hardening_check/job2.sh, ~30 min): ablation better variants (+20k annealed steps; part 1 died on the parser rejecting -1), fresh-training smoke test of scripts/method.sh, hidden test of the better variants, then scripts/reproduce.sh alone (all models already at their step targets -> export + evaluate.sh + evaluate_test.sh = stored reference scores), train-slice numbers, paired analysis."

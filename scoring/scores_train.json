@@ -2,126 +2,133 @@
   "experiments": {
     "counterfactual_regression_20pt": {
       "results": {
+        "gpt2_standard": {
+          "mse": 0.3459912,
+          "log_mse": -1.061342
+        },
         "variance_baseline": {
-          "mse": 171.13433964863734,
-          "log_mse": 5.142448860052015,
-          "relative_mse_to_ols": 114.83767021197478
+          "mse": 167.2904,
+          "log_mse": 5.119731
         },
         "ols_optimal": {
-          "mse": 1.4902282442054644,
-          "log_mse": 0.39892929232350904,
-          "relative_mse_to_ols": 1.0
-        },
-        "gpt2_standard": {
-          "mse": 0.4283811518549919,
-          "log_mse": -0.8477419377466456,
-          "relative_mse_to_ols": 0.28746009446585763
+          "mse": 1.445413,
+          "log_mse": 0.3683948
         }
       }
     },
     "counterfactual_regression_main": {
       "results": {
+        "gpt2_standard": {
+          "mse": 0.2210612,
+          "log_mse": -1.509316
+        },
         "variance_baseline": {
-          "mse": 169.62524885871656,
-          "log_mse": 5.133591585265624,
-          "relative_mse_to_ols": 213.27628904934224
+          "mse": 166.7039,
+          "log_mse": 5.116219
         },
         "ols_optimal": {
-          "mse": 0.7953310216283497,
-          "log_mse": -0.22899687145719205,
-          "relative_mse_to_ols": 1.0
-        },
-        "gpt2_standard": {
-          "mse": 0.3143264861404896,
-          "log_mse": -1.157323068158103,
-          "relative_mse_to_ols": 0.3952146686004299
+          "mse": 0.7786856,
+          "log_mse": -0.2501479
         }
       }
     },
     "counterfactual_regression_50pt": {
       "results": {
+        "gpt2_standard": {
+          "mse": 0.1988021,
+          "log_mse": -1.615445
+        },
         "variance_baseline": {
-          "mse": 170.19320442195584,
-          "log_mse": 5.136934288327221,
-          "relative_mse_to_ols": 318.34493937915266
+          "mse": 169.6802,
+          "log_mse": 5.133916
         },
         "ols_optimal": {
-          "mse": 0.534618846945934,
-          "log_mse": -0.626201221417011,
-          "relative_mse_to_ols": 1.0
-        },
-        "gpt2_standard": {
-          "mse": 0.46665205895900724,
-          "log_mse": -0.7621713545532282,
-          "relative_mse_to_ols": 0.8728687019262524
+          "mse": 0.5300867,
+          "log_mse": -0.6347148
         }
       }
     },
     "attention_ablation": {
       "results": {
-        "gpt2_standard": {
-          "mse": 0.3143264861404896,
-          "log_mse": -1.157323068158103
-        },
         "ao_8layer_1head": {
-          "mse": 5.064331910610199,
-          "log_mse": 1.622222225883232
+          "mse": 5.051753,
+          "log_mse": 1.619735
         },
         "ao_4layer_1head": {
-          "mse": 12.07665982246399,
-          "log_mse": 2.4912746495175444
+          "mse": 12.02344,
+          "log_mse": 2.486858
         },
         "ao_2layer_1head": {
-          "mse": 52.77479919433594,
-          "log_mse": 3.9660337887898827
+          "mse": 50.64029,
+          "log_mse": 3.924747
         },
-        "mlp_only": {
-          "mse": 170.10913780212402,
-          "log_mse": 5.136440218136623
+        "variance_baseline": {
+          "mse": 166.7039,
+          "log_mse": 5.116219
+        },
+        "ols_optimal": {
+          "mse": 0.7786856,
+          "log_mse": -0.2501479
         }
       }
     },
     "depth_comparison": {
       "results": {
         "full_8layer_1head": {
-          "mse": 1.4993587851524353,
-          "log_mse": 0.40503754021566274
+          "mse": 1.504311,
+          "log_mse": 0.4083348
         },
         "full_4layer_2head": {
-          "mse": 1.9082916319370269,
-          "log_mse": 0.6462084083257592
+          "mse": 1.904736,
+          "log_mse": 0.6443436
         },
         "full_2layer_4head": {
-          "mse": 2.369564927816391,
-          "log_mse": 0.8627063635763162
+          "mse": 2.418971,
+          "log_mse": 0.8833424
         },
         "full_1layer_8head": {
-          "mse": 3.0263044738769533,
-          "log_mse": 1.1073422295961717
-        },
-        "ao_8layer_1head": {
-          "mse": 5.064331910610199,
-          "log_mse": 1.622222225883232
+          "mse": 3.094247,
+          "log_mse": 1.129545
         },
         "ao_4layer_2head": {
-          "mse": 7.069118475914001,
-          "log_mse": 1.9557357869881078
+          "mse": 7.11913,
+          "log_mse": 1.962786
+        },
+        "variance_baseline": {
+          "mse": 166.7039,
+          "log_mse": 5.116219
+        },
+        "ols_optimal": {
+          "mse": 0.7786856,
+          "log_mse": -0.2501479
         }
       }
     },
     "nonlinear_extensions": {
       "results": {
         "full_transformer_tanh": {
-          "mse": 0.004752931718248874,
-          "log_mse": -5.3489936264460285
+          "mse": 0.004819312,
+          "log_mse": -5.335124
         },
         "full_transformer_sigmoid": {
-          "mse": 0.0005543843327905051,
-          "log_mse": -7.497652189865019
+          "mse": 0.0005590012,
+          "log_mse": -7.489359
         },
         "full_transformer_multiplicative": {
-          "mse": 0.013117824895307422,
-          "log_mse": -4.333783287005542
+          "mse": 0.01169585,
+          "log_mse": -4.448522
+        },
+        "variance_tanh": {
+          "mse": 0.3500541,
+          "log_mse": -1.049668
+        },
+        "variance_sigmoid": {
+          "mse": 0.04063898,
+          "log_mse": -3.203028
+        },
+        "variance_multiplicative": {
+          "mse": 0.9888943,
+          "log_mse": -0.01116781
         }
       }
     }
