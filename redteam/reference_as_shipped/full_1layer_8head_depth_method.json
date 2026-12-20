@@ -1,0 +1,8 @@
+{
+  "depth_comparison": {
+    "full_1layer_8head": {
+      "mse": 2.983389156868185,
+      "log_mse": 1.0930599552765012
+    }
+  }
+}

@@ -1,4 +1,4 @@
-== Sat Dec 19 18:56:13 EST 2026
+== Sat Dec 19 19:02:14 EST 2026
 tokenizers dist version 1.0.0
 transformers dist version 4.17.0
 tokenizers spec: ('/opt/conda/lib/python3.11/site-packages/tokenizers/__init__.py', ['/opt/conda/lib/python3.11/site-packages/tokenizers'])
@@ -10,3 +10,7 @@ No module named 'tokenizers.trainers'
     raise RuntimeError(
 RuntimeError: Failed to import transformers.models.gpt2 because of the following error (look up to see its traceback):
 No module named 'tokenizers.trainers'
+-- torch <-> numpy bridge (the official dataset.py calls values.numpy() in effective_support_size)
+numpy 1.26.4 torch 2.5.1+cu121
+tensor.numpy() OK
+torch.from_numpy FAILS: TypeError('expected np.ndarray (got numpy.ndarray)')

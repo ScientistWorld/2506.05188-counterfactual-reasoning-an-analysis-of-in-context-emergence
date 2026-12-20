@@ -1,0 +1,30 @@
+{
+  "slice": "test",
+  "predictor": "checkpoint",
+  "run_dir": "/home/user/checkpoints/iccr_runs/official_ao_4layer_2head_depth",
+  "module_path": null,
+  "state_file": "state.pt",
+  "per_context_length": {
+    "20": {
+      "seed": 92673,
+      "mse": 7.124136999529859,
+      "bootstrap_se": 0.08737404057224432,
+      "median_sample_mse": 5.004467717116972,
+      "seconds": 3.8168532848358154
+    },
+    "35": {
+      "seed": 92688,
+      "mse": 7.000454494421412,
+      "bootstrap_se": 0.08884042527319207,
+      "median_sample_mse": 4.968377932970252,
+      "seconds": 0.624060869216919
+    },
+    "50": {
+      "seed": 92703,
+      "mse": 7.056174810890696,
+      "bootstrap_se": 0.08638424615977781,
+      "median_sample_mse": 4.9129051202699685,
+      "seconds": 0.8457627296447754
+    }
+  }
+}

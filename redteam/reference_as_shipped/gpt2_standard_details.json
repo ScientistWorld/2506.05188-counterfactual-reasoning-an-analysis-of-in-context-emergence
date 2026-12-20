@@ -1,0 +1,30 @@
+{
+  "slice": "test",
+  "predictor": "checkpoint",
+  "run_dir": "/home/user/checkpoints/iccr_runs/official_gpt2_standard_main",
+  "module_path": null,
+  "state_file": "state.pt",
+  "per_context_length": {
+    "20": {
+      "seed": 92673,
+      "mse": 0.4193294445321694,
+      "bootstrap_se": 0.005381537963796567,
+      "median_sample_mse": 0.29251896874949046,
+      "seconds": 7.832747459411621
+    },
+    "35": {
+      "seed": 92688,
+      "mse": 0.31071683843170295,
+      "bootstrap_se": 0.00351508857902802,
+      "median_sample_mse": 0.22921761064216437,
+      "seconds": 3.7166924476623535
+    },
+    "50": {
+      "seed": 92703,
+      "mse": 0.4368554730191701,
+      "bootstrap_se": 0.006130508071085581,
+      "median_sample_mse": 0.25788846080269606,
+      "seconds": 5.255375862121582
+    }
+  }
+}

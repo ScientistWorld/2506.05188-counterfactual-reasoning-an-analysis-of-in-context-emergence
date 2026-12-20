@@ -1,0 +1,30 @@
+{
+  "slice": "test",
+  "predictor": "checkpoint",
+  "run_dir": "/home/user/redteam/seed_spread/ckpt/seed_3",
+  "module_path": null,
+  "state_file": "model_250000.pt",
+  "per_context_length": {
+    "20": {
+      "seed": 92673,
+      "mse": 0.9352667903639384,
+      "bootstrap_se": 0.009837984558140648,
+      "median_sample_mse": 0.7071075093246684,
+      "seconds": 3.7464373111724854
+    },
+    "35": {
+      "seed": 92688,
+      "mse": 0.9929243443801105,
+      "bootstrap_se": 0.00960663120637246,
+      "median_sample_mse": 0.7915868458031305,
+      "seconds": 1.2056818008422852
+    },
+    "50": {
+      "seed": 92703,
+      "mse": 1.0812025237634533,
+      "bootstrap_se": 0.010195656805938948,
+      "median_sample_mse": 0.8855118678178502,
+      "seconds": 1.6836402416229248
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "slice": "test",
+  "predictor": "checkpoint",
+  "run_dir": "/home/user/checkpoints/iccr_runs/official_ao_8layer_1head",
+  "module_path": null,
+  "state_file": "state.pt",
+  "per_context_length": {
+    "35": {
+      "seed": 92688,
+      "mse": 4.984625289459437,
+      "bootstrap_se": 0.06535709960702878,
+      "median_sample_mse": 3.483434385232328,
+      "seconds": 4.696231842041016
+    }
+  }
+}

@@ -1,0 +1,77 @@
+[no_tokenizers] tokenizers spec before blocking: ('/opt/conda/lib/python3.11/site-packages/tokenizers/__init__.py', ['/opt/conda/lib/python3.11/site-packages/tokenizers'])
+[no_tokenizers] models imported with transformers from /home/user/method/vendor/transformers/__init__.py
+checkpoint 20pt: mse=1.443986 se=0.012435201874328377
+[no_tokenizers] models imported with transformers from /home/user/method/vendor/transformers/__init__.py
+checkpoint 35pt: mse=1.313406 se=0.010776377098300672
+[no_tokenizers] models imported with transformers from /home/user/method/vendor/transformers/__init__.py
+checkpoint 50pt: mse=1.303506 se=0.010917403969979577
+=== ICCR Held-Out Test Evaluation ===
+Output: /home/user/redteam/seed_spread/seed_1/step_100000_scores_test_diagnostic.json
+Method JSON: /home/user/redteam/seed_spread/seed_1/step_100000_method.json
+Samples: 6400
+{
+  "experiments": {
+    "counterfactual_regression_20pt": {
+      "results": {
+        "variance_baseline": {
+          "mse": 167.9300521154838,
+          "log_mse": 5.123547536247985,
+          "relative_mse_to_ols": 113.88593639422369
+        },
+        "ols_optimal": {
+          "mse": 1.4745460013094402,
+          "log_mse": 0.3883501467583616,
+          "relative_mse_to_ols": 1.0
+        },
+        "gpt2_standard": {
+          "mse": 1.4439857918533117,
+          "log_mse": 0.3674072010547149,
+          "relative_mse_to_ols": 0.9792748348108569
+        }
+      }
+    },
+    "counterfactual_regression_main": {
+      "results": {
+        "variance_baseline": {
+          "mse": 170.66352125803962,
+          "log_mse": 5.1396939060734725,
+          "relative_mse_to_ols": 219.0773752824871
+        },
+        "ols_optimal": {
+          "mse": 0.7790102516883785,
+          "log_mse": -0.24973107300751035,
+          "relative_mse_to_ols": 1.0
+        },
+        "gpt2_standard": {
+          "mse": 1.3134063291967886,
+          "log_mse": 0.27262401378001777,
+          "relative_mse_to_ols": 1.6859936391725183
+        }
+      }
+    },
+    "counterfactual_regression_50pt": {
+      "results": {
+        "variance_baseline": {
+          "mse": 168.61261127628063,
+          "log_mse": 5.127603842748909,
+          "relative_mse_to_ols": 317.08229331460325
+        },
+        "ols_optimal": {
+          "mse": 0.5317629360936478,
+          "log_mse": -0.631557497612092,
+          "relative_mse_to_ols": 1.0
+        },
+        "gpt2_standard": {
+          "mse": 1.3035056204059987,
+          "log_mse": 0.2650572662394296,
+          "relative_mse_to_ols": 2.4512908514865743
+        }
+      }
+    }
+  }
+}
+
+Validation...
+/home/user/redteam/seed_spread/seed_1/step_100000_scores_test_diagnostic.json is structurally valid.
+
+=== Held-out test evaluation complete ===

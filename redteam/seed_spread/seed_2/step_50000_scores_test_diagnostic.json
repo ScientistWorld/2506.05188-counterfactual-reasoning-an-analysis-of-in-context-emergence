@@ -1,0 +1,61 @@
+{
+  "experiments": {
+    "counterfactual_regression_20pt": {
+      "results": {
+        "variance_baseline": {
+          "mse": 167.9300521154838,
+          "log_mse": 5.123547536247985,
+          "relative_mse_to_ols": 113.88593639422369
+        },
+        "ols_optimal": {
+          "mse": 1.4745460013094402,
+          "log_mse": 0.3883501467583616,
+          "relative_mse_to_ols": 1.0
+        },
+        "gpt2_standard": {
+          "mse": 1.8268351225481314,
+          "log_mse": 0.6025850284675814,
+          "relative_mse_to_ols": 1.2389136187856113
+        }
+      }
+    },
+    "counterfactual_regression_main": {
+      "results": {
+        "variance_baseline": {
+          "mse": 170.66352125803962,
+          "log_mse": 5.1396939060734725,
+          "relative_mse_to_ols": 219.0773752824871
+        },
+        "ols_optimal": {
+          "mse": 0.7790102516883785,
+          "log_mse": -0.24973107300751035,
+          "relative_mse_to_ols": 1.0
+        },
+        "gpt2_standard": {
+          "mse": 1.7270283413842646,
+          "log_mse": 0.5464022098487996,
+          "relative_mse_to_ols": 2.2169520075521607
+        }
+      }
+    },
+    "counterfactual_regression_50pt": {
+      "results": {
+        "variance_baseline": {
+          "mse": 168.61261127628063,
+          "log_mse": 5.127603842748909,
+          "relative_mse_to_ols": 317.08229331460325
+        },
+        "ols_optimal": {
+          "mse": 0.5317629360936478,
+          "log_mse": -0.631557497612092,
+          "relative_mse_to_ols": 1.0
+        },
+        "gpt2_standard": {
+          "mse": 1.7540192497794007,
+          "log_mse": 0.5619098687354925,
+          "relative_mse_to_ols": 3.298498505113007
+        }
+      }
+    }
+  }
+}

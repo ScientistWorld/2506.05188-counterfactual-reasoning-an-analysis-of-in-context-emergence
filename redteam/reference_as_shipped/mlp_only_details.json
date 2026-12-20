@@ -1,0 +1,16 @@
+{
+  "slice": "test",
+  "predictor": "checkpoint",
+  "run_dir": "/home/user/checkpoints/iccr_runs/official_mlp_only",
+  "module_path": null,
+  "state_file": "state.pt",
+  "per_context_length": {
+    "35": {
+      "seed": 92688,
+      "mse": 170.6548562818777,
+      "bootstrap_se": 1.5745471506229125,
+      "median_sample_mse": 142.00487906832456,
+      "seconds": 5.572135925292969
+    }
+  }
+}

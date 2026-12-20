@@ -1,0 +1,8 @@
+{
+  "depth_comparison": {
+    "ao_4layer_2head": {
+      "mse": 7.000454494421412,
+      "log_mse": 1.9459750747363689
+    }
+  }
+}

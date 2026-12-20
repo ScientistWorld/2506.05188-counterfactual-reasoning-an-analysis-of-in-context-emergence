@@ -1,0 +1,20 @@
+{
+  "counterfactual_regression_20pt": {
+    "gpt2_standard": {
+      "mse": 1.3860903245901701,
+      "log_mse": 0.3264870679734101
+    }
+  },
+  "counterfactual_regression_main": {
+    "gpt2_standard": {
+      "mse": 1.286793840206051,
+      "log_mse": 0.25215372954041865
+    }
+  },
+  "counterfactual_regression_50pt": {
+    "gpt2_standard": {
+      "mse": 1.2620191245444408,
+      "log_mse": 0.23271291823909476
+    }
+  }
+}

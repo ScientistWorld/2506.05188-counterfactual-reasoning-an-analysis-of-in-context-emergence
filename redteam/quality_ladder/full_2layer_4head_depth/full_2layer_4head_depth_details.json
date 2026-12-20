@@ -1,0 +1,30 @@
+{
+  "slice": "test",
+  "predictor": "checkpoint",
+  "run_dir": "/home/user/checkpoints/iccr_runs/official_full_2layer_4head_depth",
+  "module_path": null,
+  "state_file": "state.pt",
+  "per_context_length": {
+    "20": {
+      "seed": 92673,
+      "mse": 2.5543092690228217,
+      "bootstrap_se": 0.038978676460762716,
+      "median_sample_mse": 1.758309312706254,
+      "seconds": 3.9771676063537598
+    },
+    "35": {
+      "seed": 92688,
+      "mse": 2.3101708527449363,
+      "bootstrap_se": 0.03555073019891932,
+      "median_sample_mse": 1.6104862706641963,
+      "seconds": 0.766488790512085
+    },
+    "50": {
+      "seed": 92703,
+      "mse": 2.3411819737500448,
+      "bootstrap_se": 0.036545042369893636,
+      "median_sample_mse": 1.6018653656566029,
+      "seconds": 1.1348016262054443
+    }
+  }
+}

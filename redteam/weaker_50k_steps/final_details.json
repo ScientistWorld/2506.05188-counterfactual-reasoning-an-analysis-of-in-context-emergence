@@ -1,0 +1,30 @@
+{
+  "slice": "test",
+  "predictor": "checkpoint",
+  "run_dir": "/home/user/redteam/weaker_50k_steps/ckpt/short_50k",
+  "module_path": null,
+  "state_file": "state.pt",
+  "per_context_length": {
+    "20": {
+      "seed": 92673,
+      "mse": 1.7972620014854643,
+      "bootstrap_se": 0.018187924923076568,
+      "median_sample_mse": 1.4627090317491094,
+      "seconds": 7.550509929656982
+    },
+    "35": {
+      "seed": 92688,
+      "mse": 1.6514975395662672,
+      "bootstrap_se": 0.01605646321803328,
+      "median_sample_mse": 1.3678248130510262,
+      "seconds": 3.6834540367126465
+    },
+    "50": {
+      "seed": 92703,
+      "mse": 1.6558554004469834,
+      "bootstrap_se": 0.017121490469019722,
+      "median_sample_mse": 1.3556053099503065,
+      "seconds": 5.218530654907227
+    }
+  }
+}

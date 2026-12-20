@@ -1,0 +1,8 @@
+{
+  "attention_ablation": {
+    "ao_4layer_1head": {
+      "mse": 12.328874415468784,
+      "log_mse": 2.511944024734187
+    }
+  }
+}

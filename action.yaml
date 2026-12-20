@@ -5,4 +5,4 @@ action: submit
 gpus: 2
 test: false
 milestone: core_claim
-notes: "Redteam audit rerun after tokenizers import fix: checkpoint diagnostics on hidden prompts, 3-seed reference retrain (260k), continued training to 360k, 50k-step variant, plus all shipped-test shortcut runs"
+notes: "Redteam audit rerun (numpy-bridge fix in scorer): checkpoint diagnostics on hidden prompts, 3-seed reference retrain (260k), continued training to 360k, 50k-step variant, shipped-test shortcut runs"

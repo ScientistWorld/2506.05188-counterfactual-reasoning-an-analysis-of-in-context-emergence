@@ -1,0 +1,30 @@
+{
+  "slice": "test",
+  "predictor": "checkpoint",
+  "run_dir": "/home/user/redteam/better_longer_training/ckpt/continued",
+  "module_path": null,
+  "state_file": "model_300000.pt",
+  "per_context_length": {
+    "20": {
+      "seed": 92673,
+      "mse": 0.4079156061456045,
+      "bootstrap_se": 0.005472801003681883,
+      "median_sample_mse": 0.271581441324573,
+      "seconds": 6.163498163223267
+    },
+    "35": {
+      "seed": 92688,
+      "mse": 0.29115989836062706,
+      "bootstrap_se": 0.0035722916069943597,
+      "median_sample_mse": 0.206956428730611,
+      "seconds": 3.6736645698547363
+    },
+    "50": {
+      "seed": 92703,
+      "mse": 0.3421434158359578,
+      "bootstrap_se": 0.004917766299543905,
+      "median_sample_mse": 0.2123560334361989,
+      "seconds": 5.1916210651397705
+    }
+  }
+}

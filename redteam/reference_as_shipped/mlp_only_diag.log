@@ -1,12 +1,66 @@
 [no_tokenizers] tokenizers spec before blocking: ('/opt/conda/lib/python3.11/site-packages/tokenizers/__init__.py', ['/opt/conda/lib/python3.11/site-packages/tokenizers'])
 [no_tokenizers] models imported with transformers from /home/user/method/vendor/transformers/__init__.py
-Traceback (most recent call last):
-  File "/home/user/redteam/_lib/hidden_slice.py", line 237, in <module>
-    main()
-  File "/home/user/redteam/_lib/hidden_slice.py", line 211, in main
-    P = PREDICTORS[args.predictor](X, Y, Z, XCF, run_dir=args.run_dir, state_file=args.state_file,
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/redteam/_lib/hidden_slice.py", line 143, in predict_checkpoint
-    pred, _ = model(torch.from_numpy(seq).to(device), o_vars=conf.model.n_vars)
-                    ^^^^^^^^^^^^^^^^^^^^^
-TypeError: expected np.ndarray (got numpy.ndarray)
+checkpoint 35pt: mse=170.654856 se=1.5745471506229125
+=== ICCR Held-Out Test Evaluation ===
+Output: /home/user/redteam/reference_as_shipped/mlp_only_scores_test_diagnostic.json
+Method JSON: /home/user/redteam/reference_as_shipped/mlp_only_method.json
+Samples: 6400
+{
+  "experiments": {
+    "counterfactual_regression_20pt": {
+      "results": {
+        "variance_baseline": {
+          "mse": 167.9300521154838,
+          "log_mse": 5.123547536247985,
+          "relative_mse_to_ols": 113.88593639422369
+        },
+        "ols_optimal": {
+          "mse": 1.4745460013094402,
+          "log_mse": 0.3883501467583616,
+          "relative_mse_to_ols": 1.0
+        }
+      }
+    },
+    "counterfactual_regression_main": {
+      "results": {
+        "variance_baseline": {
+          "mse": 170.66352125803962,
+          "log_mse": 5.1396939060734725,
+          "relative_mse_to_ols": 219.0773752824871
+        },
+        "ols_optimal": {
+          "mse": 0.7790102516883785,
+          "log_mse": -0.24973107300751035,
+          "relative_mse_to_ols": 1.0
+        }
+      }
+    },
+    "counterfactual_regression_50pt": {
+      "results": {
+        "variance_baseline": {
+          "mse": 168.61261127628063,
+          "log_mse": 5.127603842748909,
+          "relative_mse_to_ols": 317.08229331460325
+        },
+        "ols_optimal": {
+          "mse": 0.5317629360936478,
+          "log_mse": -0.631557497612092,
+          "relative_mse_to_ols": 1.0
+        }
+      }
+    },
+    "attention_ablation": {
+      "results": {
+        "mlp_only": {
+          "mse": 170.6548562818777,
+          "log_mse": 5.139643132504078
+        }
+      }
+    }
+  }
+}
+
+Validation...
+/home/user/redteam/reference_as_shipped/mlp_only_scores_test_diagnostic.json is structurally valid.
+
+=== Held-out test evaluation complete ===

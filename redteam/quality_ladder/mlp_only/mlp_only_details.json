@@ -1,0 +1,30 @@
+{
+  "slice": "test",
+  "predictor": "checkpoint",
+  "run_dir": "/home/user/checkpoints/iccr_runs/official_mlp_only",
+  "module_path": null,
+  "state_file": "state.pt",
+  "per_context_length": {
+    "20": {
+      "seed": 92673,
+      "mse": 167.9243758374949,
+      "bootstrap_se": 1.5286535965774863,
+      "median_sample_mse": 139.22840544740984,
+      "seconds": 4.872517108917236
+    },
+    "35": {
+      "seed": 92688,
+      "mse": 170.6548562818777,
+      "bootstrap_se": 1.5745471506229125,
+      "median_sample_mse": 142.00487906832456,
+      "seconds": 1.5851545333862305
+    },
+    "50": {
+      "seed": 92703,
+      "mse": 168.60966131885797,
+      "bootstrap_se": 1.5837367169082937,
+      "median_sample_mse": 137.72741435652034,
+      "seconds": 2.208357572555542
+    }
+  }
+}

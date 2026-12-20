@@ -1,0 +1,14 @@
+{
+  "attention_ablation": {
+    "ao_8layer_1head": {
+      "mse": 4.984625289459437,
+      "log_mse": 1.6063582329976915
+    }
+  },
+  "depth_comparison": {
+    "ao_8layer_1head": {
+      "mse": 4.984625289459437,
+      "log_mse": 1.6063582329976915
+    }
+  }
+}

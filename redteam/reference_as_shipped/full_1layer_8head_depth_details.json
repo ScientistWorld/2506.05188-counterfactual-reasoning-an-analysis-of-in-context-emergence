@@ -1,0 +1,16 @@
+{
+  "slice": "test",
+  "predictor": "checkpoint",
+  "run_dir": "/home/user/checkpoints/iccr_runs/official_full_1layer_8head_depth",
+  "module_path": null,
+  "state_file": "state.pt",
+  "per_context_length": {
+    "35": {
+      "seed": 92688,
+      "mse": 2.983389156868185,
+      "bootstrap_se": 0.04729378811248628,
+      "median_sample_mse": 1.9837046758935282,
+      "seconds": 3.8378007411956787
+    }
+  }
+}

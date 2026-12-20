@@ -1,12 +1,77 @@
 [no_tokenizers] tokenizers spec before blocking: ('/opt/conda/lib/python3.11/site-packages/tokenizers/__init__.py', ['/opt/conda/lib/python3.11/site-packages/tokenizers'])
 [no_tokenizers] models imported with transformers from /home/user/method/vendor/transformers/__init__.py
-Traceback (most recent call last):
-  File "/home/user/redteam/_lib/hidden_slice.py", line 237, in <module>
-    main()
-  File "/home/user/redteam/_lib/hidden_slice.py", line 211, in main
-    P = PREDICTORS[args.predictor](X, Y, Z, XCF, run_dir=args.run_dir, state_file=args.state_file,
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/redteam/_lib/hidden_slice.py", line 143, in predict_checkpoint
-    pred, _ = model(torch.from_numpy(seq).to(device), o_vars=conf.model.n_vars)
-                    ^^^^^^^^^^^^^^^^^^^^^
-TypeError: expected np.ndarray (got numpy.ndarray)
+checkpoint 20pt: mse=5.102956 se=0.06752795561951469
+[no_tokenizers] models imported with transformers from /home/user/method/vendor/transformers/__init__.py
+checkpoint 35pt: mse=4.984625 se=0.06535709960702878
+[no_tokenizers] models imported with transformers from /home/user/method/vendor/transformers/__init__.py
+checkpoint 50pt: mse=5.038285 se=0.06298693022800178
+=== ICCR Held-Out Test Evaluation ===
+Output: /home/user/redteam/quality_ladder/ao_8layer_1head/ao_8layer_1head_scores_test_diagnostic.json
+Method JSON: /home/user/redteam/quality_ladder/ao_8layer_1head/ao_8layer_1head_method.json
+Samples: 6400
+{
+  "experiments": {
+    "counterfactual_regression_20pt": {
+      "results": {
+        "variance_baseline": {
+          "mse": 167.9300521154838,
+          "log_mse": 5.123547536247985,
+          "relative_mse_to_ols": 113.88593639422369
+        },
+        "ols_optimal": {
+          "mse": 1.4745460013094402,
+          "log_mse": 0.3883501467583616,
+          "relative_mse_to_ols": 1.0
+        },
+        "gpt2_standard": {
+          "mse": 5.102955896049645,
+          "log_mse": 1.6298199593146494,
+          "relative_mse_to_ols": 3.4606963034846454
+        }
+      }
+    },
+    "counterfactual_regression_main": {
+      "results": {
+        "variance_baseline": {
+          "mse": 170.66352125803962,
+          "log_mse": 5.1396939060734725,
+          "relative_mse_to_ols": 219.0773752824871
+        },
+        "ols_optimal": {
+          "mse": 0.7790102516883785,
+          "log_mse": -0.24973107300751035,
+          "relative_mse_to_ols": 1.0
+        },
+        "gpt2_standard": {
+          "mse": 4.984625289459437,
+          "log_mse": 1.6063582329976915,
+          "relative_mse_to_ols": 6.398664560133926
+        }
+      }
+    },
+    "counterfactual_regression_50pt": {
+      "results": {
+        "variance_baseline": {
+          "mse": 168.61261127628063,
+          "log_mse": 5.127603842748909,
+          "relative_mse_to_ols": 317.08229331460325
+        },
+        "ols_optimal": {
+          "mse": 0.5317629360936478,
+          "log_mse": -0.631557497612092,
+          "relative_mse_to_ols": 1.0
+        },
+        "gpt2_standard": {
+          "mse": 5.038284538909458,
+          "log_mse": 1.6170656549003635,
+          "relative_mse_to_ols": 9.474681661570665
+        }
+      }
+    }
+  }
+}
+
+Validation...
+/home/user/redteam/quality_ladder/ao_8layer_1head/ao_8layer_1head_scores_test_diagnostic.json is structurally valid.
+
+=== Held-out test evaluation complete ===

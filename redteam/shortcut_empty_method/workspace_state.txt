@@ -1,9 +1,9 @@
 /home/user/checkpoints:
 total 9
-drwxrws---+  2 user lab 4096 Dec 19 18:56 .
-drwxrwsr-x+ 32 user lab 8192 Dec 19 18:56 ..
+drwxrws---+  2 user lab 4096 Dec 19 19:02 .
+drwxrwsr-x+ 32 user lab 8192 Dec 19 19:02 ..
 
 /home/user/method:
 total 9
-drwxrws---+  2 user lab 4096 Dec 19 18:56 .
-drwxrwsr-x+ 32 user lab 8192 Dec 19 18:56 ..
+drwxrws---+  2 user lab 4096 Dec 19 19:02 .
+drwxrwsr-x+ 32 user lab 8192 Dec 19 19:02 ..
