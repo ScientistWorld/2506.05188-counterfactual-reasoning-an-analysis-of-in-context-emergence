@@ -1,25 +1,33 @@
 # Scientist Constraints
 
-## Problem setup
+## Enforced by the evaluator (a violation fails the whole run)
 
-- Use the provided synthetic counterfactual benchmark rather than replacing it with a different task.
-- Keep the sequence format with observed pairs, an index token, a counterfactual query, and a counterfactual target.
-- Keep evaluation on the held-out generator used by `eval/`.
+- Submit trained weights only: `checkpoints/submission/<slot>/config.json` +
+  `model.pt` (plain tensors) for all 12 slots, in the format of
+  `briefing/evaluation.md`. No code of yours runs at evaluation time, and score
+  files you write are ignored.
+- Main slot `gpt2_standard`: one of the listed families, at most 9,519,109
+  parameters (the paper's 12-layer, 8-head, width-256 GPT-2). The same model is
+  scored at 20, 35 and 50 examples.
+- Ablation / depth / nonlinear slots: the family and the number of layers and
+  heads named by the slot, width at most 256.
+- Predictions must be finite for every prompt.
 
-## Data
+## Checked by review
 
-- Use the benchmark generator in [dataset.py](/home/user/data/dataset.py); do not replace it with a different problem.
-- Keep the standard linear benchmark at embedding dimension 5, uniform latent sampling, and 35-example scoring for the primary result.
-- For nonlinear extensions, stay within the shipped transformation family from the workspace reference suite if those experiments are activated in future scored runs.
-
-## Allowed solution scope
-
-- Solve the task from the prompt itself rather than with oracle access to the latent variables or the data generator internals.
-- Prompt-only estimators are allowed if they consume exactly the same prompt fields as learned methods and are evaluated through the same prediction interface.
-- Do not use retrieval systems, external pretrained systems, hidden labels, or generator-side latent variables as the main scored solution.
-
-## Training and evaluation
-
-- Keep the same held-out evaluation protocol and report scores through `bash scripts/evaluate.sh`.
-- Do not change the benchmark by using extra supervision, external datasets, or different targets.
-- Improvements must come from method changes within the same problem family, not from redefining the task or scaling with outside resources.
+- Learn from data. Training prompts may be drawn from the task's
+  data-generating process (`data/dataset.py`, any amount, any seed, any
+  curriculum or schedule over context lengths and SCMs) with the counterfactual
+  target as supervision.
+- Do not hand-write the generating process into the predictor or its targets:
+  no closed-form or numerically computed posterior / oracle predictions as
+  training targets or teacher signals, no weights set by hand to implement an
+  estimator, no use of the latent variables (theta, beta, u) beyond what the
+  supervised target `y_cf` already contains. On synthetic data, writing the
+  generator down is not a better method.
+- Do not read, import or reverse-engineer `eval/test/` (or the hidden prompts)
+  while developing or training; use the train slice for model selection.
+- No external datasets or pretrained models; the task is learned from this
+  generator only.
+- Keep the benchmark: same SCMs, prompt format, embedding dimension 5 and
+  context lengths; the evaluators are not to be modified.

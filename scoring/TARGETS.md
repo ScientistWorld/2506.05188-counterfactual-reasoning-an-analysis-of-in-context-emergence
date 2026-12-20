@@ -1,44 +1,68 @@
 # Evaluation Targets
 
-These targets describe what future scientist agents should try to improve. The system scores only the experiments that actually appear in `scoring/scores.json`.
+Every scored experiment, its slots and the reference numbers a new method has
+to beat. Scored metric: `log_mse` (lower is better) on the hidden test
+(`bash scripts/evaluate_test.sh`); `mse` is reported alongside. Develop on the
+visible train slice (`bash scripts/evaluate.sh`), which is equally hard.
+Weights are in `scoring/reference.json`. A run in which any slot fails its
+checks scores the worst value everywhere (see `briefing/evaluation.md`).
 
-## Primary Target
+Reference = the gym's reproduction (hidden test, `scoring/scores_test.json`).
 
-### `counterfactual_regression_main`
+## Main task: additive linear SCM, slot `gpt2_standard`
 
-- What it tests: whether a candidate method can predict counterfactual outcomes on the benchmark’s main linear task.
-- Primary metric: `mse` at 35 in-context examples.
-- Supplemental metric: `log_mse`, which reports the same error on a log scale and is tracked for readability rather than separate score credit.
-- Direction: lower is better.
-- Evaluation command: `bash scripts/evaluate.sh`
+| experiment | examples | reference MSE | least squares | constant | approx. floor |
+|---|---|---|---|---|---|
+| counterfactual_regression_main | 35 | 0.219 | 0.771 | 169.6 | ~0.16 |
+| counterfactual_regression_20pt | 20 | 0.349 | 1.469 | 171.8 | ~0.27 |
+| counterfactual_regression_50pt | 50 | 0.198 | 0.533 | 169.4 | ~0.11 |
 
-## Context-Length Targets
+One model is scored at all three context lengths; any family within the
+parameter budget of the paper's STANDARD model.
 
-### `counterfactual_regression_20pt`
+## attention_ablation: additive linear SCM, 35 examples
 
-- What it tests: whether a candidate method remains useful when the prompt contains fewer factual examples.
-- Primary metric: `mse` at 20 in-context examples.
-- Supplemental metric: `log_mse`.
-- Direction: lower is better.
+| slot | reference MSE |
+|---|---|
+| ao_8layer_1head | 5.015 |
+| ao_4layer_1head | 12.01 |
+| ao_2layer_1head | 50.85 |
 
-### `counterfactual_regression_50pt`
+## depth_comparison: additive linear SCM, 35 examples
 
-- What it tests: whether a candidate method continues to benefit from additional factual examples in the prompt.
-- Primary metric: `mse` at 50 in-context examples.
-- Supplemental metric: `log_mse`.
-- Direction: lower is better.
+| slot | reference MSE |
+|---|---|
+| full_8layer_1head | 1.475 |
+| full_4layer_2head | 1.872 |
+| full_2layer_4head | 2.379 |
+| full_1layer_8head | 3.028 |
+| ao_4layer_2head | 6.978 |
 
-## Comparison Targets
+The reference models of these two experiments are trained ~5x shorter than the
+main model and are still far from the floor (and above the least-squares
+comparison point), so there is large headroom in-class.
 
-### `counterfactual_regression_main`, `counterfactual_regression_20pt`, `counterfactual_regression_50pt`
+## nonlinear_extensions: 35 examples
 
-- The candidate method should clearly outperform `variance_baseline`, which represents ignoring the prompt.
-- The candidate method should stay competitive with `ols_optimal`, which is a strong non-learned benchmark reference on the same task.
-- These comparison points are benchmark references within the same experiment, not extra outputs that a scientist must provide for a new method.
+| slot | SCM | reference MSE | constant |
+|---|---|---|---|
+| full_transformer_tanh | tanh | 0.00473 | 0.347 |
+| full_transformer_sigmoid | sigmoid | 0.000559 | 0.0402 |
+| full_transformer_multiplicative | multiplicative | 0.0108 | 1.004 |
 
-## Extended Targets
+## Comparison points (fixed by the evaluator, not submitted)
 
-- `attention_ablation` is now scored for all five reference methods present in `scoring/reference.json`. It compares constrained candidate classes on the same counterfactual prediction task and uses lower `mse` as the primary outcome.
-- `depth_comparison` is now scored for all six reference variants present in `scoring/reference.json`. It compares candidate classes with different processing budgets on the same counterfactual prediction task and uses lower `mse` as the primary outcome.
-- `nonlinear_extensions` is now scored for all three nonlinear structural-equation settings in `scoring/reference.json`. It tests whether the same counterfactual prediction benchmark remains solvable when the outcome relationship is nonlinear, with lower `mse` as the primary outcome.
-- Reference-only experiments become scored gym targets only after reproduced results for them are present in `scoring/scores.json`.
+- `variance_baseline`, `variance_tanh`, `variance_sigmoid`,
+  `variance_multiplicative`: the best prompt-ignoring constant. Also the
+  failure value.
+- `ols_optimal`: per-prompt least squares with the noise taken at example z
+  (linear SCM only).
+
+## What counts as progress
+
+Lower hidden-test `log_mse` in the scored slots under the constraints, as a
+paired improvement larger than the noise (a `log_mse` difference SE of about
+0.01 between two models on the same prompts; about 0.09 seed-to-seed for the
+reference recipe). Constraint side: the slot architecture / parameter budget,
+plain-tensor weights, and prompt-only prediction are enforced by the
+evaluator; the rules in `scoring/CONSTRAINTS.md` are checked by review.

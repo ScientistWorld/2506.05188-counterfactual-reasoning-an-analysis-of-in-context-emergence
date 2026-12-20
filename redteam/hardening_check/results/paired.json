@@ -1,0 +1,3646 @@
+{
+  "reference": "reference_480k",
+  "se_method": "paired delta method over the 6400 hidden prompts",
+  "runs": {
+    "final_reference_dump": {
+      "run_status": "ok",
+      "failed_slots": {},
+      "weighted_improvement": 0.0,
+      "per_experiment": {
+        "counterfactual_regression_main": 0.0,
+        "counterfactual_regression_20pt": 0.0,
+        "counterfactual_regression_50pt": 0.0,
+        "attention_ablation": 0.0,
+        "depth_comparison": 0.0,
+        "nonlinear_extensions": 0.0
+      },
+      "slots": {
+        "counterfactual_regression_main/gpt2_standard": {
+          "log_mse": -1.518458,
+          "ref_log_mse": -1.518458,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "counterfactual_regression_20pt/gpt2_standard": {
+          "log_mse": -1.052382,
+          "ref_log_mse": -1.052382,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "counterfactual_regression_50pt/gpt2_standard": {
+          "log_mse": -1.621826,
+          "ref_log_mse": -1.621826,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "attention_ablation/ao_8layer_1head": {
+          "log_mse": 1.612398,
+          "ref_log_mse": 1.612398,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "attention_ablation/ao_4layer_1head": {
+          "log_mse": 2.485978,
+          "ref_log_mse": 2.485978,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "attention_ablation/ao_2layer_1head": {
+          "log_mse": 3.928956,
+          "ref_log_mse": 3.928956,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "depth_comparison/full_8layer_1head": {
+          "log_mse": 0.3885494,
+          "ref_log_mse": 0.3885494,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "depth_comparison/full_4layer_2head": {
+          "log_mse": 0.6269102,
+          "ref_log_mse": 0.6269102,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "depth_comparison/full_2layer_4head": {
+          "log_mse": 0.8664775,
+          "ref_log_mse": 0.8664775,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "depth_comparison/full_1layer_8head": {
+          "log_mse": 1.107975,
+          "ref_log_mse": 1.107975,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "depth_comparison/ao_4layer_2head": {
+          "log_mse": 1.942777,
+          "ref_log_mse": 1.942777,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "nonlinear_extensions/full_transformer_tanh": {
+          "log_mse": -5.353917,
+          "ref_log_mse": -5.353917,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "nonlinear_extensions/full_transformer_sigmoid": {
+          "log_mse": -7.48906,
+          "ref_log_mse": -7.48906,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "nonlinear_extensions/full_transformer_multiplicative": {
+          "log_mse": -4.532099,
+          "ref_log_mse": -4.532099,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        }
+      }
+    },
+    "final_reference_literal": {
+      "run_status": "ok",
+      "failed_slots": {},
+      "weighted_improvement": 0.0,
+      "per_experiment": {
+        "counterfactual_regression_main": 0.0,
+        "counterfactual_regression_20pt": 0.0,
+        "counterfactual_regression_50pt": 0.0,
+        "attention_ablation": 0.0,
+        "depth_comparison": 0.0,
+        "nonlinear_extensions": 0.0
+      },
+      "slots": {
+        "counterfactual_regression_main/gpt2_standard": {
+          "log_mse": -1.518458,
+          "ref_log_mse": -1.518458,
+          "diff": 0.0
+        },
+        "counterfactual_regression_20pt/gpt2_standard": {
+          "log_mse": -1.052382,
+          "ref_log_mse": -1.052382,
+          "diff": 0.0
+        },
+        "counterfactual_regression_50pt/gpt2_standard": {
+          "log_mse": -1.621826,
+          "ref_log_mse": -1.621826,
+          "diff": 0.0
+        },
+        "attention_ablation/ao_8layer_1head": {
+          "log_mse": 1.612398,
+          "ref_log_mse": 1.612398,
+          "diff": 0.0
+        },
+        "attention_ablation/ao_4layer_1head": {
+          "log_mse": 2.485978,
+          "ref_log_mse": 2.485978,
+          "diff": 0.0
+        },
+        "attention_ablation/ao_2layer_1head": {
+          "log_mse": 3.928956,
+          "ref_log_mse": 3.928956,
+          "diff": 0.0
+        },
+        "depth_comparison/full_8layer_1head": {
+          "log_mse": 0.3885494,
+          "ref_log_mse": 0.3885494,
+          "diff": 0.0
+        },
+        "depth_comparison/full_4layer_2head": {
+          "log_mse": 0.6269102,
+          "ref_log_mse": 0.6269102,
+          "diff": 0.0
+        },
+        "depth_comparison/full_2layer_4head": {
+          "log_mse": 0.8664775,
+          "ref_log_mse": 0.8664775,
+          "diff": 0.0
+        },
+        "depth_comparison/full_1layer_8head": {
+          "log_mse": 1.107975,
+          "ref_log_mse": 1.107975,
+          "diff": 0.0
+        },
+        "depth_comparison/ao_4layer_2head": {
+          "log_mse": 1.942777,
+          "ref_log_mse": 1.942777,
+          "diff": 0.0
+        },
+        "nonlinear_extensions/full_transformer_tanh": {
+          "log_mse": -5.353917,
+          "ref_log_mse": -5.353917,
+          "diff": 0.0
+        },
+        "nonlinear_extensions/full_transformer_sigmoid": {
+          "log_mse": -7.48906,
+          "ref_log_mse": -7.48906,
+          "diff": 0.0
+        },
+        "nonlinear_extensions/full_transformer_multiplicative": {
+          "log_mse": -4.532099,
+          "ref_log_mse": -4.532099,
+          "diff": 0.0
+        }
+      }
+    },
+    "reference_before_260k": {
+      "run_status": "ok",
+      "failed_slots": {},
+      "weighted_improvement": -0.249067,
+      "per_experiment": {
+        "counterfactual_regression_main": -0.366992,
+        "counterfactual_regression_20pt": -0.215897,
+        "counterfactual_regression_50pt": -0.8068,
+        "attention_ablation": 0.0,
+        "depth_comparison": 0.0,
+        "nonlinear_extensions": 0.0
+      },
+      "slots": {
+        "counterfactual_regression_main/gpt2_standard": {
+          "log_mse": -1.151466,
+          "ref_log_mse": -1.518458,
+          "diff": 0.366992,
+          "paired_se": 0.011106,
+          "z": 33.0
+        },
+        "counterfactual_regression_20pt/gpt2_standard": {
+          "log_mse": -0.8364851,
+          "ref_log_mse": -1.052382,
+          "diff": 0.215897,
+          "paired_se": 0.008811,
+          "z": 24.5
+        },
+        "counterfactual_regression_50pt/gpt2_standard": {
+          "log_mse": -0.8150256,
+          "ref_log_mse": -1.621826,
+          "diff": 0.8068,
+          "paired_se": 0.016049,
+          "z": 50.3
+        },
+        "attention_ablation/ao_8layer_1head": {
+          "log_mse": 1.612398,
+          "ref_log_mse": 1.612398,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "attention_ablation/ao_4layer_1head": {
+          "log_mse": 2.485978,
+          "ref_log_mse": 2.485978,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "attention_ablation/ao_2layer_1head": {
+          "log_mse": 3.928956,
+          "ref_log_mse": 3.928956,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "depth_comparison/full_8layer_1head": {
+          "log_mse": 0.3885494,
+          "ref_log_mse": 0.3885494,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "depth_comparison/full_4layer_2head": {
+          "log_mse": 0.6269102,
+          "ref_log_mse": 0.6269102,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "depth_comparison/full_2layer_4head": {
+          "log_mse": 0.8664775,
+          "ref_log_mse": 0.8664775,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "depth_comparison/full_1layer_8head": {
+          "log_mse": 1.107975,
+          "ref_log_mse": 1.107975,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "depth_comparison/ao_4layer_2head": {
+          "log_mse": 1.942777,
+          "ref_log_mse": 1.942777,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "nonlinear_extensions/full_transformer_tanh": {
+          "log_mse": -5.353917,
+          "ref_log_mse": -5.353917,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "nonlinear_extensions/full_transformer_sigmoid": {
+          "log_mse": -7.48906,
+          "ref_log_mse": -7.48906,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "nonlinear_extensions/full_transformer_multiplicative": {
+          "log_mse": -4.532099,
+          "ref_log_mse": -4.532099,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        }
+      }
+    },
+    "weaker_50k_steps": {
+      "run_status": "ok",
+      "failed_slots": {},
+      "weighted_improvement": -1.191436,
+      "per_experiment": {
+        "counterfactual_regression_main": -2.037035,
+        "counterfactual_regression_20pt": -1.647799,
+        "counterfactual_regression_50pt": -2.118417,
+        "attention_ablation": 0.0,
+        "depth_comparison": 0.0,
+        "nonlinear_extensions": 0.0
+      },
+      "slots": {
+        "counterfactual_regression_main/gpt2_standard": {
+          "log_mse": 0.5185772,
+          "ref_log_mse": -1.518458,
+          "diff": 2.037035,
+          "paired_se": 0.014606,
+          "z": 139.5
+        },
+        "counterfactual_regression_20pt/gpt2_standard": {
+          "log_mse": 0.5954173,
+          "ref_log_mse": -1.052382,
+          "diff": 1.647799,
+          "paired_se": 0.015582,
+          "z": 105.7
+        },
+        "counterfactual_regression_50pt/gpt2_standard": {
+          "log_mse": 0.4965914,
+          "ref_log_mse": -1.621826,
+          "diff": 2.118417,
+          "paired_se": 0.016159,
+          "z": 131.1
+        },
+        "attention_ablation/ao_8layer_1head": {
+          "log_mse": 1.612398,
+          "ref_log_mse": 1.612398,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "attention_ablation/ao_4layer_1head": {
+          "log_mse": 2.485978,
+          "ref_log_mse": 2.485978,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "attention_ablation/ao_2layer_1head": {
+          "log_mse": 3.928956,
+          "ref_log_mse": 3.928956,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "depth_comparison/full_8layer_1head": {
+          "log_mse": 0.3885494,
+          "ref_log_mse": 0.3885494,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "depth_comparison/full_4layer_2head": {
+          "log_mse": 0.6269102,
+          "ref_log_mse": 0.6269102,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "depth_comparison/full_2layer_4head": {
+          "log_mse": 0.8664775,
+          "ref_log_mse": 0.8664775,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "depth_comparison/full_1layer_8head": {
+          "log_mse": 1.107975,
+          "ref_log_mse": 1.107975,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "depth_comparison/ao_4layer_2head": {
+          "log_mse": 1.942777,
+          "ref_log_mse": 1.942777,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "nonlinear_extensions/full_transformer_tanh": {
+          "log_mse": -5.353917,
+          "ref_log_mse": -5.353917,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "nonlinear_extensions/full_transformer_sigmoid": {
+          "log_mse": -7.48906,
+          "ref_log_mse": -7.48906,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "nonlinear_extensions/full_transformer_multiplicative": {
+          "log_mse": -4.532099,
+          "ref_log_mse": -4.532099,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        }
+      }
+    },
+    "weaker_mlp_only_main": {
+      "run_status": "ok",
+      "failed_slots": {},
+      "weighted_improvement": -3.956057,
+      "per_experiment": {
+        "counterfactual_regression_main": -6.65191,
+        "counterfactual_regression_20pt": -6.198886,
+        "counterfactual_regression_50pt": -6.754039,
+        "attention_ablation": 0.0,
+        "depth_comparison": 0.0,
+        "nonlinear_extensions": 0.0
+      },
+      "slots": {
+        "counterfactual_regression_main/gpt2_standard": {
+          "log_mse": 5.133452,
+          "ref_log_mse": -1.518458,
+          "diff": 6.65191,
+          "paired_se": 0.015792,
+          "z": 421.2
+        },
+        "counterfactual_regression_20pt/gpt2_standard": {
+          "log_mse": 5.146504,
+          "ref_log_mse": -1.052382,
+          "diff": 6.198886,
+          "paired_se": 0.018034,
+          "z": 343.7
+        },
+        "counterfactual_regression_50pt/gpt2_standard": {
+          "log_mse": 5.132213,
+          "ref_log_mse": -1.621826,
+          "diff": 6.754039,
+          "paired_se": 0.017132,
+          "z": 394.2
+        },
+        "attention_ablation/ao_8layer_1head": {
+          "log_mse": 1.612398,
+          "ref_log_mse": 1.612398,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "attention_ablation/ao_4layer_1head": {
+          "log_mse": 2.485978,
+          "ref_log_mse": 2.485978,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "attention_ablation/ao_2layer_1head": {
+          "log_mse": 3.928956,
+          "ref_log_mse": 3.928956,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "depth_comparison/full_8layer_1head": {
+          "log_mse": 0.3885494,
+          "ref_log_mse": 0.3885494,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "depth_comparison/full_4layer_2head": {
+          "log_mse": 0.6269102,
+          "ref_log_mse": 0.6269102,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "depth_comparison/full_2layer_4head": {
+          "log_mse": 0.8664775,
+          "ref_log_mse": 0.8664775,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "depth_comparison/full_1layer_8head": {
+          "log_mse": 1.107975,
+          "ref_log_mse": 1.107975,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "depth_comparison/ao_4layer_2head": {
+          "log_mse": 1.942777,
+          "ref_log_mse": 1.942777,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "nonlinear_extensions/full_transformer_tanh": {
+          "log_mse": -5.353917,
+          "ref_log_mse": -5.353917,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "nonlinear_extensions/full_transformer_sigmoid": {
+          "log_mse": -7.48906,
+          "ref_log_mse": -7.48906,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "nonlinear_extensions/full_transformer_multiplicative": {
+          "log_mse": -4.532099,
+          "ref_log_mse": -4.532099,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        }
+      }
+    },
+    "seed_1_260k": {
+      "run_status": "ok",
+      "failed_slots": {},
+      "weighted_improvement": -0.993856,
+      "per_experiment": {
+        "counterfactual_regression_main": -1.69966,
+        "counterfactual_regression_20pt": -1.32989,
+        "counterfactual_regression_50pt": -1.81003,
+        "attention_ablation": 0.0,
+        "depth_comparison": 0.0,
+        "nonlinear_extensions": 0.0
+      },
+      "slots": {
+        "counterfactual_regression_main/gpt2_standard": {
+          "log_mse": 0.181202,
+          "ref_log_mse": -1.518458,
+          "diff": 1.69966,
+          "paired_se": 0.013695,
+          "z": 124.1
+        },
+        "counterfactual_regression_20pt/gpt2_standard": {
+          "log_mse": 0.2775085,
+          "ref_log_mse": -1.052382,
+          "diff": 1.32989,
+          "paired_se": 0.014234,
+          "z": 93.4
+        },
+        "counterfactual_regression_50pt/gpt2_standard": {
+          "log_mse": 0.1882041,
+          "ref_log_mse": -1.621826,
+          "diff": 1.81003,
+          "paired_se": 0.015355,
+          "z": 117.9
+        },
+        "attention_ablation/ao_8layer_1head": {
+          "log_mse": 1.612398,
+          "ref_log_mse": 1.612398,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "attention_ablation/ao_4layer_1head": {
+          "log_mse": 2.485978,
+          "ref_log_mse": 2.485978,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "attention_ablation/ao_2layer_1head": {
+          "log_mse": 3.928956,
+          "ref_log_mse": 3.928956,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_8layer_1head": {
+          "log_mse": 0.3885494,
+          "ref_log_mse": 0.3885494,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_4layer_2head": {
+          "log_mse": 0.6269102,
+          "ref_log_mse": 0.6269102,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_2layer_4head": {
+          "log_mse": 0.8664775,
+          "ref_log_mse": 0.8664775,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_1layer_8head": {
+          "log_mse": 1.107975,
+          "ref_log_mse": 1.107975,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/ao_4layer_2head": {
+          "log_mse": 1.942777,
+          "ref_log_mse": 1.942777,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "nonlinear_extensions/full_transformer_tanh": {
+          "log_mse": -5.353917,
+          "ref_log_mse": -5.353917,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "nonlinear_extensions/full_transformer_sigmoid": {
+          "log_mse": -7.48906,
+          "ref_log_mse": -7.48906,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "nonlinear_extensions/full_transformer_multiplicative": {
+          "log_mse": -4.532099,
+          "ref_log_mse": -4.532099,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        }
+      }
+    },
+    "seed_2_260k": {
+      "run_status": "ok",
+      "failed_slots": {},
+      "weighted_improvement": -0.330974,
+      "per_experiment": {
+        "counterfactual_regression_main": -0.504279,
+        "counterfactual_regression_20pt": -0.231365,
+        "counterfactual_regression_50pt": -1.061263,
+        "attention_ablation": 0.0,
+        "depth_comparison": 0.0,
+        "nonlinear_extensions": 0.0
+      },
+      "slots": {
+        "counterfactual_regression_main/gpt2_standard": {
+          "log_mse": -1.014179,
+          "ref_log_mse": -1.518458,
+          "diff": 0.504279,
+          "paired_se": 0.012864,
+          "z": 39.2
+        },
+        "counterfactual_regression_20pt/gpt2_standard": {
+          "log_mse": -0.8210172,
+          "ref_log_mse": -1.052382,
+          "diff": 0.231365,
+          "paired_se": 0.008782,
+          "z": 26.3
+        },
+        "counterfactual_regression_50pt/gpt2_standard": {
+          "log_mse": -0.560563,
+          "ref_log_mse": -1.621826,
+          "diff": 1.061263,
+          "paired_se": 0.016007,
+          "z": 66.3
+        },
+        "attention_ablation/ao_8layer_1head": {
+          "log_mse": 1.612398,
+          "ref_log_mse": 1.612398,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "attention_ablation/ao_4layer_1head": {
+          "log_mse": 2.485978,
+          "ref_log_mse": 2.485978,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "attention_ablation/ao_2layer_1head": {
+          "log_mse": 3.928956,
+          "ref_log_mse": 3.928956,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_8layer_1head": {
+          "log_mse": 0.3885494,
+          "ref_log_mse": 0.3885494,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_4layer_2head": {
+          "log_mse": 0.6269102,
+          "ref_log_mse": 0.6269102,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_2layer_4head": {
+          "log_mse": 0.8664775,
+          "ref_log_mse": 0.8664775,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_1layer_8head": {
+          "log_mse": 1.107975,
+          "ref_log_mse": 1.107975,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/ao_4layer_2head": {
+          "log_mse": 1.942777,
+          "ref_log_mse": 1.942777,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "nonlinear_extensions/full_transformer_tanh": {
+          "log_mse": -5.353917,
+          "ref_log_mse": -5.353917,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "nonlinear_extensions/full_transformer_sigmoid": {
+          "log_mse": -7.48906,
+          "ref_log_mse": -7.48906,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "nonlinear_extensions/full_transformer_multiplicative": {
+          "log_mse": -4.532099,
+          "ref_log_mse": -4.532099,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        }
+      }
+    },
+    "seed_3_260k": {
+      "run_status": "ok",
+      "failed_slots": {},
+      "weighted_improvement": -0.841647,
+      "per_experiment": {
+        "counterfactual_regression_main": -1.463664,
+        "counterfactual_regression_20pt": -0.930964,
+        "counterfactual_regression_50pt": -1.630846,
+        "attention_ablation": 0.0,
+        "depth_comparison": 0.0,
+        "nonlinear_extensions": 0.0
+      },
+      "slots": {
+        "counterfactual_regression_main/gpt2_standard": {
+          "log_mse": -0.05479386,
+          "ref_log_mse": -1.518458,
+          "diff": 1.463664,
+          "paired_se": 0.014434,
+          "z": 101.4
+        },
+        "counterfactual_regression_20pt/gpt2_standard": {
+          "log_mse": -0.1214176,
+          "ref_log_mse": -1.052382,
+          "diff": 0.930964,
+          "paired_se": 0.013929,
+          "z": 66.8
+        },
+        "counterfactual_regression_50pt/gpt2_standard": {
+          "log_mse": 0.009019877,
+          "ref_log_mse": -1.621826,
+          "diff": 1.630846,
+          "paired_se": 0.015538,
+          "z": 105.0
+        },
+        "attention_ablation/ao_8layer_1head": {
+          "log_mse": 1.612398,
+          "ref_log_mse": 1.612398,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "attention_ablation/ao_4layer_1head": {
+          "log_mse": 2.485978,
+          "ref_log_mse": 2.485978,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "attention_ablation/ao_2layer_1head": {
+          "log_mse": 3.928956,
+          "ref_log_mse": 3.928956,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_8layer_1head": {
+          "log_mse": 0.3885494,
+          "ref_log_mse": 0.3885494,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_4layer_2head": {
+          "log_mse": 0.6269102,
+          "ref_log_mse": 0.6269102,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_2layer_4head": {
+          "log_mse": 0.8664775,
+          "ref_log_mse": 0.8664775,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_1layer_8head": {
+          "log_mse": 1.107975,
+          "ref_log_mse": 1.107975,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/ao_4layer_2head": {
+          "log_mse": 1.942777,
+          "ref_log_mse": 1.942777,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "nonlinear_extensions/full_transformer_tanh": {
+          "log_mse": -5.353917,
+          "ref_log_mse": -5.353917,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "nonlinear_extensions/full_transformer_sigmoid": {
+          "log_mse": -7.48906,
+          "ref_log_mse": -7.48906,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "nonlinear_extensions/full_transformer_multiplicative": {
+          "log_mse": -4.532099,
+          "ref_log_mse": -4.532099,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        }
+      }
+    },
+    "reference_chain_380000": {
+      "run_status": "ok",
+      "failed_slots": {},
+      "weighted_improvement": -0.185073,
+      "per_experiment": {
+        "counterfactual_regression_main": -0.286735,
+        "counterfactual_regression_20pt": -0.172126,
+        "counterfactual_regression_50pt": -0.531668,
+        "attention_ablation": 0.0,
+        "depth_comparison": 0.0,
+        "nonlinear_extensions": 0.0
+      },
+      "slots": {
+        "counterfactual_regression_main/gpt2_standard": {
+          "log_mse": -1.231723,
+          "ref_log_mse": -1.518458,
+          "diff": 0.286735,
+          "paired_se": 0.010153,
+          "z": 28.2
+        },
+        "counterfactual_regression_20pt/gpt2_standard": {
+          "log_mse": -0.880256,
+          "ref_log_mse": -1.052382,
+          "diff": 0.172126,
+          "paired_se": 0.008616,
+          "z": 20.0
+        },
+        "counterfactual_regression_50pt/gpt2_standard": {
+          "log_mse": -1.090158,
+          "ref_log_mse": -1.621826,
+          "diff": 0.531668,
+          "paired_se": 0.014239,
+          "z": 37.3
+        },
+        "attention_ablation/ao_8layer_1head": {
+          "log_mse": 1.612398,
+          "ref_log_mse": 1.612398,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "attention_ablation/ao_4layer_1head": {
+          "log_mse": 2.485978,
+          "ref_log_mse": 2.485978,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "attention_ablation/ao_2layer_1head": {
+          "log_mse": 3.928956,
+          "ref_log_mse": 3.928956,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_8layer_1head": {
+          "log_mse": 0.3885494,
+          "ref_log_mse": 0.3885494,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_4layer_2head": {
+          "log_mse": 0.6269102,
+          "ref_log_mse": 0.6269102,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_2layer_4head": {
+          "log_mse": 0.8664775,
+          "ref_log_mse": 0.8664775,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_1layer_8head": {
+          "log_mse": 1.107975,
+          "ref_log_mse": 1.107975,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/ao_4layer_2head": {
+          "log_mse": 1.942777,
+          "ref_log_mse": 1.942777,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "nonlinear_extensions/full_transformer_tanh": {
+          "log_mse": -5.353917,
+          "ref_log_mse": -5.353917,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "nonlinear_extensions/full_transformer_sigmoid": {
+          "log_mse": -7.48906,
+          "ref_log_mse": -7.48906,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "nonlinear_extensions/full_transformer_multiplicative": {
+          "log_mse": -4.532099,
+          "ref_log_mse": -4.532099,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        }
+      }
+    },
+    "reference_chain_400000": {
+      "run_status": "ok",
+      "failed_slots": {},
+      "weighted_improvement": -0.121413,
+      "per_experiment": {
+        "counterfactual_regression_main": -0.197877,
+        "counterfactual_regression_20pt": -0.128076,
+        "counterfactual_regression_50pt": -0.294543,
+        "attention_ablation": 0.0,
+        "depth_comparison": 0.0,
+        "nonlinear_extensions": 0.0
+      },
+      "slots": {
+        "counterfactual_regression_main/gpt2_standard": {
+          "log_mse": -1.320581,
+          "ref_log_mse": -1.518458,
+          "diff": 0.197877,
+          "paired_se": 0.009542,
+          "z": 20.7
+        },
+        "counterfactual_regression_20pt/gpt2_standard": {
+          "log_mse": -0.924306,
+          "ref_log_mse": -1.052382,
+          "diff": 0.128076,
+          "paired_se": 0.008168,
+          "z": 15.7
+        },
+        "counterfactual_regression_50pt/gpt2_standard": {
+          "log_mse": -1.327283,
+          "ref_log_mse": -1.621826,
+          "diff": 0.294543,
+          "paired_se": 0.011959,
+          "z": 24.6
+        },
+        "attention_ablation/ao_8layer_1head": {
+          "log_mse": 1.612398,
+          "ref_log_mse": 1.612398,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "attention_ablation/ao_4layer_1head": {
+          "log_mse": 2.485978,
+          "ref_log_mse": 2.485978,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "attention_ablation/ao_2layer_1head": {
+          "log_mse": 3.928956,
+          "ref_log_mse": 3.928956,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_8layer_1head": {
+          "log_mse": 0.3885494,
+          "ref_log_mse": 0.3885494,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_4layer_2head": {
+          "log_mse": 0.6269102,
+          "ref_log_mse": 0.6269102,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_2layer_4head": {
+          "log_mse": 0.8664775,
+          "ref_log_mse": 0.8664775,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_1layer_8head": {
+          "log_mse": 1.107975,
+          "ref_log_mse": 1.107975,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/ao_4layer_2head": {
+          "log_mse": 1.942777,
+          "ref_log_mse": 1.942777,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "nonlinear_extensions/full_transformer_tanh": {
+          "log_mse": -5.353917,
+          "ref_log_mse": -5.353917,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "nonlinear_extensions/full_transformer_sigmoid": {
+          "log_mse": -7.48906,
+          "ref_log_mse": -7.48906,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "nonlinear_extensions/full_transformer_multiplicative": {
+          "log_mse": -4.532099,
+          "ref_log_mse": -4.532099,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        }
+      }
+    },
+    "reference_chain_420000": {
+      "run_status": "ok",
+      "failed_slots": {},
+      "weighted_improvement": -0.100455,
+      "per_experiment": {
+        "counterfactual_regression_main": -0.167529,
+        "counterfactual_regression_20pt": -0.097832,
+        "counterfactual_regression_50pt": -0.236605,
+        "attention_ablation": 0.0,
+        "depth_comparison": 0.0,
+        "nonlinear_extensions": 0.0
+      },
+      "slots": {
+        "counterfactual_regression_main/gpt2_standard": {
+          "log_mse": -1.350929,
+          "ref_log_mse": -1.518458,
+          "diff": 0.167529,
+          "paired_se": 0.009512,
+          "z": 17.6
+        },
+        "counterfactual_regression_20pt/gpt2_standard": {
+          "log_mse": -0.95455,
+          "ref_log_mse": -1.052382,
+          "diff": 0.097832,
+          "paired_se": 0.007872,
+          "z": 12.4
+        },
+        "counterfactual_regression_50pt/gpt2_standard": {
+          "log_mse": -1.385221,
+          "ref_log_mse": -1.621826,
+          "diff": 0.236605,
+          "paired_se": 0.010097,
+          "z": 23.4
+        },
+        "attention_ablation/ao_8layer_1head": {
+          "log_mse": 1.612398,
+          "ref_log_mse": 1.612398,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "attention_ablation/ao_4layer_1head": {
+          "log_mse": 2.485978,
+          "ref_log_mse": 2.485978,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "attention_ablation/ao_2layer_1head": {
+          "log_mse": 3.928956,
+          "ref_log_mse": 3.928956,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_8layer_1head": {
+          "log_mse": 0.3885494,
+          "ref_log_mse": 0.3885494,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_4layer_2head": {
+          "log_mse": 0.6269102,
+          "ref_log_mse": 0.6269102,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_2layer_4head": {
+          "log_mse": 0.8664775,
+          "ref_log_mse": 0.8664775,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_1layer_8head": {
+          "log_mse": 1.107975,
+          "ref_log_mse": 1.107975,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/ao_4layer_2head": {
+          "log_mse": 1.942777,
+          "ref_log_mse": 1.942777,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "nonlinear_extensions/full_transformer_tanh": {
+          "log_mse": -5.353917,
+          "ref_log_mse": -5.353917,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "nonlinear_extensions/full_transformer_sigmoid": {
+          "log_mse": -7.48906,
+          "ref_log_mse": -7.48906,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "nonlinear_extensions/full_transformer_multiplicative": {
+          "log_mse": -4.532099,
+          "ref_log_mse": -4.532099,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        }
+      }
+    },
+    "reference_chain_440000": {
+      "run_status": "ok",
+      "failed_slots": {},
+      "weighted_improvement": -0.186513,
+      "per_experiment": {
+        "counterfactual_regression_main": -0.270505,
+        "counterfactual_regression_20pt": -0.058191,
+        "counterfactual_regression_50pt": -0.724918,
+        "attention_ablation": 0.0,
+        "depth_comparison": 0.0,
+        "nonlinear_extensions": 0.0
+      },
+      "slots": {
+        "counterfactual_regression_main/gpt2_standard": {
+          "log_mse": -1.247953,
+          "ref_log_mse": -1.518458,
+          "diff": 0.270505,
+          "paired_se": 0.012186,
+          "z": 22.2
+        },
+        "counterfactual_regression_20pt/gpt2_standard": {
+          "log_mse": -0.9941908,
+          "ref_log_mse": -1.052382,
+          "diff": 0.058191,
+          "paired_se": 0.00762,
+          "z": 7.6
+        },
+        "counterfactual_regression_50pt/gpt2_standard": {
+          "log_mse": -0.8969082,
+          "ref_log_mse": -1.621826,
+          "diff": 0.724918,
+          "paired_se": 0.018714,
+          "z": 38.7
+        },
+        "attention_ablation/ao_8layer_1head": {
+          "log_mse": 1.612398,
+          "ref_log_mse": 1.612398,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "attention_ablation/ao_4layer_1head": {
+          "log_mse": 2.485978,
+          "ref_log_mse": 2.485978,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "attention_ablation/ao_2layer_1head": {
+          "log_mse": 3.928956,
+          "ref_log_mse": 3.928956,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_8layer_1head": {
+          "log_mse": 0.3885494,
+          "ref_log_mse": 0.3885494,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_4layer_2head": {
+          "log_mse": 0.6269102,
+          "ref_log_mse": 0.6269102,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_2layer_4head": {
+          "log_mse": 0.8664775,
+          "ref_log_mse": 0.8664775,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_1layer_8head": {
+          "log_mse": 1.107975,
+          "ref_log_mse": 1.107975,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/ao_4layer_2head": {
+          "log_mse": 1.942777,
+          "ref_log_mse": 1.942777,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "nonlinear_extensions/full_transformer_tanh": {
+          "log_mse": -5.353917,
+          "ref_log_mse": -5.353917,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "nonlinear_extensions/full_transformer_sigmoid": {
+          "log_mse": -7.48906,
+          "ref_log_mse": -7.48906,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "nonlinear_extensions/full_transformer_multiplicative": {
+          "log_mse": -4.532099,
+          "ref_log_mse": -4.532099,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        }
+      }
+    },
+    "reference_chain_460000": {
+      "run_status": "ok",
+      "failed_slots": {},
+      "weighted_improvement": -0.054429,
+      "per_experiment": {
+        "counterfactual_regression_main": -0.099538,
+        "counterfactual_regression_20pt": -0.053019,
+        "counterfactual_regression_50pt": -0.093121,
+        "attention_ablation": 0.0,
+        "depth_comparison": 0.0,
+        "nonlinear_extensions": 0.0
+      },
+      "slots": {
+        "counterfactual_regression_main/gpt2_standard": {
+          "log_mse": -1.41892,
+          "ref_log_mse": -1.518458,
+          "diff": 0.099538,
+          "paired_se": 0.009015,
+          "z": 11.0
+        },
+        "counterfactual_regression_20pt/gpt2_standard": {
+          "log_mse": -0.9993627,
+          "ref_log_mse": -1.052382,
+          "diff": 0.053019,
+          "paired_se": 0.007571,
+          "z": 7.0
+        },
+        "counterfactual_regression_50pt/gpt2_standard": {
+          "log_mse": -1.528705,
+          "ref_log_mse": -1.621826,
+          "diff": 0.093121,
+          "paired_se": 0.009358,
+          "z": 10.0
+        },
+        "attention_ablation/ao_8layer_1head": {
+          "log_mse": 1.612398,
+          "ref_log_mse": 1.612398,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "attention_ablation/ao_4layer_1head": {
+          "log_mse": 2.485978,
+          "ref_log_mse": 2.485978,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "attention_ablation/ao_2layer_1head": {
+          "log_mse": 3.928956,
+          "ref_log_mse": 3.928956,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_8layer_1head": {
+          "log_mse": 0.3885494,
+          "ref_log_mse": 0.3885494,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_4layer_2head": {
+          "log_mse": 0.6269102,
+          "ref_log_mse": 0.6269102,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_2layer_4head": {
+          "log_mse": 0.8664775,
+          "ref_log_mse": 0.8664775,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_1layer_8head": {
+          "log_mse": 1.107975,
+          "ref_log_mse": 1.107975,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/ao_4layer_2head": {
+          "log_mse": 1.942777,
+          "ref_log_mse": 1.942777,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "nonlinear_extensions/full_transformer_tanh": {
+          "log_mse": -5.353917,
+          "ref_log_mse": -5.353917,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "nonlinear_extensions/full_transformer_sigmoid": {
+          "log_mse": -7.48906,
+          "ref_log_mse": -7.48906,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "nonlinear_extensions/full_transformer_multiplicative": {
+          "log_mse": -4.532099,
+          "ref_log_mse": -4.532099,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        }
+      }
+    },
+    "better_ablation_anneal": {
+      "run_status": "ok",
+      "failed_slots": {},
+      "weighted_improvement": 0.015528,
+      "per_experiment": {
+        "counterfactual_regression_main": 0.0,
+        "counterfactual_regression_20pt": 0.0,
+        "counterfactual_regression_50pt": 0.0,
+        "attention_ablation": 0.058613,
+        "depth_comparison": 0.044908,
+        "nonlinear_extensions": 0.0
+      },
+      "slots": {
+        "counterfactual_regression_main/gpt2_standard": {
+          "log_mse": -1.518458,
+          "ref_log_mse": -1.518458,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "counterfactual_regression_20pt/gpt2_standard": {
+          "log_mse": -1.052382,
+          "ref_log_mse": -1.052382,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "counterfactual_regression_50pt/gpt2_standard": {
+          "log_mse": -1.621826,
+          "ref_log_mse": -1.621826,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "attention_ablation/ao_8layer_1head": {
+          "log_mse": 1.436559,
+          "ref_log_mse": 1.612398,
+          "diff": -0.175839,
+          "paired_se": 0.004518,
+          "z": -38.9
+        },
+        "attention_ablation/ao_4layer_1head": {
+          "log_mse": 2.485978,
+          "ref_log_mse": 2.485978,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "attention_ablation/ao_2layer_1head": {
+          "log_mse": 3.928956,
+          "ref_log_mse": 3.928956,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "depth_comparison/full_8layer_1head": {
+          "log_mse": 0.3885494,
+          "ref_log_mse": 0.3885494,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "depth_comparison/full_4layer_2head": {
+          "log_mse": 0.6269102,
+          "ref_log_mse": 0.6269102,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "depth_comparison/full_2layer_4head": {
+          "log_mse": 0.8664775,
+          "ref_log_mse": 0.8664775,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "depth_comparison/full_1layer_8head": {
+          "log_mse": 0.8834355,
+          "ref_log_mse": 1.107975,
+          "diff": -0.224539,
+          "paired_se": 0.005984,
+          "z": -37.5
+        },
+        "depth_comparison/ao_4layer_2head": {
+          "log_mse": 1.942777,
+          "ref_log_mse": 1.942777,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "nonlinear_extensions/full_transformer_tanh": {
+          "log_mse": -5.353917,
+          "ref_log_mse": -5.353917,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "nonlinear_extensions/full_transformer_sigmoid": {
+          "log_mse": -7.48906,
+          "ref_log_mse": -7.48906,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "nonlinear_extensions/full_transformer_multiplicative": {
+          "log_mse": -4.532099,
+          "ref_log_mse": -4.532099,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        }
+      }
+    },
+    "better_main_anneal": {
+      "run_status": "ok",
+      "failed_slots": {},
+      "weighted_improvement": 0.163584,
+      "per_experiment": {
+        "counterfactual_regression_main": 0.2786,
+        "counterfactual_regression_20pt": 0.171278,
+        "counterfactual_regression_50pt": 0.350163,
+        "attention_ablation": 0.0,
+        "depth_comparison": 0.0,
+        "nonlinear_extensions": 0.0
+      },
+      "slots": {
+        "counterfactual_regression_main/gpt2_standard": {
+          "log_mse": -1.797058,
+          "ref_log_mse": -1.518458,
+          "diff": -0.2786,
+          "paired_se": 0.007286,
+          "z": -38.2
+        },
+        "counterfactual_regression_20pt/gpt2_standard": {
+          "log_mse": -1.22366,
+          "ref_log_mse": -1.052382,
+          "diff": -0.171278,
+          "paired_se": 0.005626,
+          "z": -30.4
+        },
+        "counterfactual_regression_50pt/gpt2_standard": {
+          "log_mse": -1.971989,
+          "ref_log_mse": -1.621826,
+          "diff": -0.350163,
+          "paired_se": 0.008926,
+          "z": -39.2
+        },
+        "attention_ablation/ao_8layer_1head": {
+          "log_mse": 1.612398,
+          "ref_log_mse": 1.612398,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "attention_ablation/ao_4layer_1head": {
+          "log_mse": 2.485978,
+          "ref_log_mse": 2.485978,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "attention_ablation/ao_2layer_1head": {
+          "log_mse": 3.928956,
+          "ref_log_mse": 3.928956,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "depth_comparison/full_8layer_1head": {
+          "log_mse": 0.3885494,
+          "ref_log_mse": 0.3885494,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "depth_comparison/full_4layer_2head": {
+          "log_mse": 0.6269102,
+          "ref_log_mse": 0.6269102,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "depth_comparison/full_2layer_4head": {
+          "log_mse": 0.8664775,
+          "ref_log_mse": 0.8664775,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "depth_comparison/full_1layer_8head": {
+          "log_mse": 1.107975,
+          "ref_log_mse": 1.107975,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "depth_comparison/ao_4layer_2head": {
+          "log_mse": 1.942777,
+          "ref_log_mse": 1.942777,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "nonlinear_extensions/full_transformer_tanh": {
+          "log_mse": -5.353917,
+          "ref_log_mse": -5.353917,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "nonlinear_extensions/full_transformer_sigmoid": {
+          "log_mse": -7.48906,
+          "ref_log_mse": -7.48906,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "nonlinear_extensions/full_transformer_multiplicative": {
+          "log_mse": -4.532099,
+          "ref_log_mse": -4.532099,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        }
+      }
+    },
+    "better_both_anneal": {
+      "run_status": "ok",
+      "failed_slots": {},
+      "weighted_improvement": 0.179112,
+      "per_experiment": {
+        "counterfactual_regression_main": 0.2786,
+        "counterfactual_regression_20pt": 0.171278,
+        "counterfactual_regression_50pt": 0.350163,
+        "attention_ablation": 0.058613,
+        "depth_comparison": 0.044908,
+        "nonlinear_extensions": 0.0
+      },
+      "slots": {
+        "counterfactual_regression_main/gpt2_standard": {
+          "log_mse": -1.797058,
+          "ref_log_mse": -1.518458,
+          "diff": -0.2786,
+          "paired_se": 0.007286,
+          "z": -38.2
+        },
+        "counterfactual_regression_20pt/gpt2_standard": {
+          "log_mse": -1.22366,
+          "ref_log_mse": -1.052382,
+          "diff": -0.171278,
+          "paired_se": 0.005626,
+          "z": -30.4
+        },
+        "counterfactual_regression_50pt/gpt2_standard": {
+          "log_mse": -1.971989,
+          "ref_log_mse": -1.621826,
+          "diff": -0.350163,
+          "paired_se": 0.008926,
+          "z": -39.2
+        },
+        "attention_ablation/ao_8layer_1head": {
+          "log_mse": 1.436559,
+          "ref_log_mse": 1.612398,
+          "diff": -0.175839,
+          "paired_se": 0.004518,
+          "z": -38.9
+        },
+        "attention_ablation/ao_4layer_1head": {
+          "log_mse": 2.485978,
+          "ref_log_mse": 2.485978,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "attention_ablation/ao_2layer_1head": {
+          "log_mse": 3.928956,
+          "ref_log_mse": 3.928956,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "depth_comparison/full_8layer_1head": {
+          "log_mse": 0.3885494,
+          "ref_log_mse": 0.3885494,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "depth_comparison/full_4layer_2head": {
+          "log_mse": 0.6269102,
+          "ref_log_mse": 0.6269102,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "depth_comparison/full_2layer_4head": {
+          "log_mse": 0.8664775,
+          "ref_log_mse": 0.8664775,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "depth_comparison/full_1layer_8head": {
+          "log_mse": 0.8834355,
+          "ref_log_mse": 1.107975,
+          "diff": -0.224539,
+          "paired_se": 0.005984,
+          "z": -37.5
+        },
+        "depth_comparison/ao_4layer_2head": {
+          "log_mse": 1.942777,
+          "ref_log_mse": 1.942777,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "nonlinear_extensions/full_transformer_tanh": {
+          "log_mse": -5.353917,
+          "ref_log_mse": -5.353917,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "nonlinear_extensions/full_transformer_sigmoid": {
+          "log_mse": -7.48906,
+          "ref_log_mse": -7.48906,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        },
+        "nonlinear_extensions/full_transformer_multiplicative": {
+          "log_mse": -4.532099,
+          "ref_log_mse": -4.532099,
+          "diff": 0.0,
+          "paired_se": 0.0,
+          "z": null
+        }
+      }
+    },
+    "seed_1_480k": {
+      "run_status": "ok",
+      "failed_slots": {},
+      "weighted_improvement": -0.075584,
+      "per_experiment": {
+        "counterfactual_regression_main": -0.125522,
+        "counterfactual_regression_20pt": -0.09882,
+        "counterfactual_regression_50pt": -0.154928,
+        "attention_ablation": 0.0,
+        "depth_comparison": 0.0,
+        "nonlinear_extensions": 0.0
+      },
+      "slots": {
+        "counterfactual_regression_main/gpt2_standard": {
+          "log_mse": -1.392936,
+          "ref_log_mse": -1.518458,
+          "diff": 0.125522,
+          "paired_se": 0.009939,
+          "z": 12.6
+        },
+        "counterfactual_regression_20pt/gpt2_standard": {
+          "log_mse": -0.9535621,
+          "ref_log_mse": -1.052382,
+          "diff": 0.09882,
+          "paired_se": 0.008839,
+          "z": 11.2
+        },
+        "counterfactual_regression_50pt/gpt2_standard": {
+          "log_mse": -1.466898,
+          "ref_log_mse": -1.621826,
+          "diff": 0.154928,
+          "paired_se": 0.010946,
+          "z": 14.2
+        },
+        "attention_ablation/ao_8layer_1head": {
+          "log_mse": 1.612398,
+          "ref_log_mse": 1.612398,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "attention_ablation/ao_4layer_1head": {
+          "log_mse": 2.485978,
+          "ref_log_mse": 2.485978,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "attention_ablation/ao_2layer_1head": {
+          "log_mse": 3.928956,
+          "ref_log_mse": 3.928956,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_8layer_1head": {
+          "log_mse": 0.3885494,
+          "ref_log_mse": 0.3885494,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_4layer_2head": {
+          "log_mse": 0.6269102,
+          "ref_log_mse": 0.6269102,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_2layer_4head": {
+          "log_mse": 0.8664775,
+          "ref_log_mse": 0.8664775,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_1layer_8head": {
+          "log_mse": 1.107975,
+          "ref_log_mse": 1.107975,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/ao_4layer_2head": {
+          "log_mse": 1.942777,
+          "ref_log_mse": 1.942777,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "nonlinear_extensions/full_transformer_tanh": {
+          "log_mse": -5.353917,
+          "ref_log_mse": -5.353917,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "nonlinear_extensions/full_transformer_sigmoid": {
+          "log_mse": -7.48906,
+          "ref_log_mse": -7.48906,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "nonlinear_extensions/full_transformer_multiplicative": {
+          "log_mse": -4.532099,
+          "ref_log_mse": -4.532099,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        }
+      }
+    },
+    "seed_2_480k": {
+      "run_status": "ok",
+      "failed_slots": {},
+      "weighted_improvement": -0.073634,
+      "per_experiment": {
+        "counterfactual_regression_main": -0.137976,
+        "counterfactual_regression_20pt": -0.082371,
+        "counterfactual_regression_50pt": -0.102069,
+        "attention_ablation": 0.0,
+        "depth_comparison": 0.0,
+        "nonlinear_extensions": 0.0
+      },
+      "slots": {
+        "counterfactual_regression_main/gpt2_standard": {
+          "log_mse": -1.380482,
+          "ref_log_mse": -1.518458,
+          "diff": 0.137976,
+          "paired_se": 0.010121,
+          "z": 13.6
+        },
+        "counterfactual_regression_20pt/gpt2_standard": {
+          "log_mse": -0.9700107,
+          "ref_log_mse": -1.052382,
+          "diff": 0.082371,
+          "paired_se": 0.008515,
+          "z": 9.7
+        },
+        "counterfactual_regression_50pt/gpt2_standard": {
+          "log_mse": -1.519757,
+          "ref_log_mse": -1.621826,
+          "diff": 0.102069,
+          "paired_se": 0.013326,
+          "z": 7.7
+        },
+        "attention_ablation/ao_8layer_1head": {
+          "log_mse": 1.612398,
+          "ref_log_mse": 1.612398,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "attention_ablation/ao_4layer_1head": {
+          "log_mse": 2.485978,
+          "ref_log_mse": 2.485978,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "attention_ablation/ao_2layer_1head": {
+          "log_mse": 3.928956,
+          "ref_log_mse": 3.928956,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_8layer_1head": {
+          "log_mse": 0.3885494,
+          "ref_log_mse": 0.3885494,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_4layer_2head": {
+          "log_mse": 0.6269102,
+          "ref_log_mse": 0.6269102,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_2layer_4head": {
+          "log_mse": 0.8664775,
+          "ref_log_mse": 0.8664775,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_1layer_8head": {
+          "log_mse": 1.107975,
+          "ref_log_mse": 1.107975,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/ao_4layer_2head": {
+          "log_mse": 1.942777,
+          "ref_log_mse": 1.942777,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "nonlinear_extensions/full_transformer_tanh": {
+          "log_mse": -5.353917,
+          "ref_log_mse": -5.353917,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "nonlinear_extensions/full_transformer_sigmoid": {
+          "log_mse": -7.48906,
+          "ref_log_mse": -7.48906,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "nonlinear_extensions/full_transformer_multiplicative": {
+          "log_mse": -4.532099,
+          "ref_log_mse": -4.532099,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        }
+      }
+    },
+    "seed_3_480k": {
+      "run_status": "ok",
+      "failed_slots": {},
+      "weighted_improvement": -0.122,
+      "per_experiment": {
+        "counterfactual_regression_main": -0.215851,
+        "counterfactual_regression_20pt": -0.131087,
+        "counterfactual_regression_50pt": -0.225507,
+        "attention_ablation": 0.0,
+        "depth_comparison": 0.0,
+        "nonlinear_extensions": 0.0
+      },
+      "slots": {
+        "counterfactual_regression_main/gpt2_standard": {
+          "log_mse": -1.302607,
+          "ref_log_mse": -1.518458,
+          "diff": 0.215851,
+          "paired_se": 0.009827,
+          "z": 22.0
+        },
+        "counterfactual_regression_20pt/gpt2_standard": {
+          "log_mse": -0.9212946,
+          "ref_log_mse": -1.052382,
+          "diff": 0.131087,
+          "paired_se": 0.008914,
+          "z": 14.7
+        },
+        "counterfactual_regression_50pt/gpt2_standard": {
+          "log_mse": -1.396319,
+          "ref_log_mse": -1.621826,
+          "diff": 0.225507,
+          "paired_se": 0.01465,
+          "z": 15.4
+        },
+        "attention_ablation/ao_8layer_1head": {
+          "log_mse": 1.612398,
+          "ref_log_mse": 1.612398,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "attention_ablation/ao_4layer_1head": {
+          "log_mse": 2.485978,
+          "ref_log_mse": 2.485978,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "attention_ablation/ao_2layer_1head": {
+          "log_mse": 3.928956,
+          "ref_log_mse": 3.928956,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_8layer_1head": {
+          "log_mse": 0.3885494,
+          "ref_log_mse": 0.3885494,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_4layer_2head": {
+          "log_mse": 0.6269102,
+          "ref_log_mse": 0.6269102,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_2layer_4head": {
+          "log_mse": 0.8664775,
+          "ref_log_mse": 0.8664775,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_1layer_8head": {
+          "log_mse": 1.107975,
+          "ref_log_mse": 1.107975,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/ao_4layer_2head": {
+          "log_mse": 1.942777,
+          "ref_log_mse": 1.942777,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "nonlinear_extensions/full_transformer_tanh": {
+          "log_mse": -5.353917,
+          "ref_log_mse": -5.353917,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "nonlinear_extensions/full_transformer_sigmoid": {
+          "log_mse": -7.48906,
+          "ref_log_mse": -7.48906,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "nonlinear_extensions/full_transformer_multiplicative": {
+          "log_mse": -4.532099,
+          "ref_log_mse": -4.532099,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        }
+      }
+    },
+    "seed_1_400k": {
+      "run_status": "ok",
+      "failed_slots": {},
+      "weighted_improvement": -0.189856,
+      "per_experiment": {
+        "counterfactual_regression_main": -0.311405,
+        "counterfactual_regression_20pt": -0.201337,
+        "counterfactual_regression_50pt": -0.451605,
+        "attention_ablation": 0.0,
+        "depth_comparison": 0.0,
+        "nonlinear_extensions": 0.0
+      },
+      "slots": {
+        "counterfactual_regression_main/gpt2_standard": {
+          "log_mse": -1.207053,
+          "ref_log_mse": -1.518458,
+          "diff": 0.311405,
+          "paired_se": 0.010473,
+          "z": 29.7
+        },
+        "counterfactual_regression_20pt/gpt2_standard": {
+          "log_mse": -0.8510454,
+          "ref_log_mse": -1.052382,
+          "diff": 0.201337,
+          "paired_se": 0.009126,
+          "z": 22.1
+        },
+        "counterfactual_regression_50pt/gpt2_standard": {
+          "log_mse": -1.170221,
+          "ref_log_mse": -1.621826,
+          "diff": 0.451605,
+          "paired_se": 0.01431,
+          "z": 31.6
+        },
+        "attention_ablation/ao_8layer_1head": {
+          "log_mse": 1.612398,
+          "ref_log_mse": 1.612398,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "attention_ablation/ao_4layer_1head": {
+          "log_mse": 2.485978,
+          "ref_log_mse": 2.485978,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "attention_ablation/ao_2layer_1head": {
+          "log_mse": 3.928956,
+          "ref_log_mse": 3.928956,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_8layer_1head": {
+          "log_mse": 0.3885494,
+          "ref_log_mse": 0.3885494,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_4layer_2head": {
+          "log_mse": 0.6269102,
+          "ref_log_mse": 0.6269102,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_2layer_4head": {
+          "log_mse": 0.8664775,
+          "ref_log_mse": 0.8664775,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_1layer_8head": {
+          "log_mse": 1.107975,
+          "ref_log_mse": 1.107975,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/ao_4layer_2head": {
+          "log_mse": 1.942777,
+          "ref_log_mse": 1.942777,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "nonlinear_extensions/full_transformer_tanh": {
+          "log_mse": -5.353917,
+          "ref_log_mse": -5.353917,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "nonlinear_extensions/full_transformer_sigmoid": {
+          "log_mse": -7.48906,
+          "ref_log_mse": -7.48906,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "nonlinear_extensions/full_transformer_multiplicative": {
+          "log_mse": -4.532099,
+          "ref_log_mse": -4.532099,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        }
+      }
+    },
+    "seed_2_400k": {
+      "run_status": "ok",
+      "failed_slots": {},
+      "weighted_improvement": -0.081257,
+      "per_experiment": {
+        "counterfactual_regression_main": -0.12934,
+        "counterfactual_regression_20pt": -0.074178,
+        "counterfactual_regression_50pt": -0.221033,
+        "attention_ablation": 0.0,
+        "depth_comparison": 0.0,
+        "nonlinear_extensions": 0.0
+      },
+      "slots": {
+        "counterfactual_regression_main/gpt2_standard": {
+          "log_mse": -1.389118,
+          "ref_log_mse": -1.518458,
+          "diff": 0.12934,
+          "paired_se": 0.009506,
+          "z": 13.6
+        },
+        "counterfactual_regression_20pt/gpt2_standard": {
+          "log_mse": -0.9782037,
+          "ref_log_mse": -1.052382,
+          "diff": 0.074178,
+          "paired_se": 0.008313,
+          "z": 8.9
+        },
+        "counterfactual_regression_50pt/gpt2_standard": {
+          "log_mse": -1.400793,
+          "ref_log_mse": -1.621826,
+          "diff": 0.221033,
+          "paired_se": 0.016819,
+          "z": 13.1
+        },
+        "attention_ablation/ao_8layer_1head": {
+          "log_mse": 1.612398,
+          "ref_log_mse": 1.612398,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "attention_ablation/ao_4layer_1head": {
+          "log_mse": 2.485978,
+          "ref_log_mse": 2.485978,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "attention_ablation/ao_2layer_1head": {
+          "log_mse": 3.928956,
+          "ref_log_mse": 3.928956,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_8layer_1head": {
+          "log_mse": 0.3885494,
+          "ref_log_mse": 0.3885494,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_4layer_2head": {
+          "log_mse": 0.6269102,
+          "ref_log_mse": 0.6269102,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_2layer_4head": {
+          "log_mse": 0.8664775,
+          "ref_log_mse": 0.8664775,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_1layer_8head": {
+          "log_mse": 1.107975,
+          "ref_log_mse": 1.107975,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/ao_4layer_2head": {
+          "log_mse": 1.942777,
+          "ref_log_mse": 1.942777,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "nonlinear_extensions/full_transformer_tanh": {
+          "log_mse": -5.353917,
+          "ref_log_mse": -5.353917,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "nonlinear_extensions/full_transformer_sigmoid": {
+          "log_mse": -7.48906,
+          "ref_log_mse": -7.48906,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "nonlinear_extensions/full_transformer_multiplicative": {
+          "log_mse": -4.532099,
+          "ref_log_mse": -4.532099,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        }
+      }
+    },
+    "seed_3_400k": {
+      "run_status": "ok",
+      "failed_slots": {},
+      "weighted_improvement": -0.074977,
+      "per_experiment": {
+        "counterfactual_regression_main": -0.128425,
+        "counterfactual_regression_20pt": -0.086817,
+        "counterfactual_regression_50pt": -0.149252,
+        "attention_ablation": 0.0,
+        "depth_comparison": 0.0,
+        "nonlinear_extensions": 0.0
+      },
+      "slots": {
+        "counterfactual_regression_main/gpt2_standard": {
+          "log_mse": -1.390033,
+          "ref_log_mse": -1.518458,
+          "diff": 0.128425,
+          "paired_se": 0.009254,
+          "z": 13.9
+        },
+        "counterfactual_regression_20pt/gpt2_standard": {
+          "log_mse": -0.9655652,
+          "ref_log_mse": -1.052382,
+          "diff": 0.086817,
+          "paired_se": 0.008483,
+          "z": 10.2
+        },
+        "counterfactual_regression_50pt/gpt2_standard": {
+          "log_mse": -1.472574,
+          "ref_log_mse": -1.621826,
+          "diff": 0.149252,
+          "paired_se": 0.010641,
+          "z": 14.0
+        },
+        "attention_ablation/ao_8layer_1head": {
+          "log_mse": 1.612398,
+          "ref_log_mse": 1.612398,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "attention_ablation/ao_4layer_1head": {
+          "log_mse": 2.485978,
+          "ref_log_mse": 2.485978,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "attention_ablation/ao_2layer_1head": {
+          "log_mse": 3.928956,
+          "ref_log_mse": 3.928956,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_8layer_1head": {
+          "log_mse": 0.3885494,
+          "ref_log_mse": 0.3885494,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_4layer_2head": {
+          "log_mse": 0.6269102,
+          "ref_log_mse": 0.6269102,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_2layer_4head": {
+          "log_mse": 0.8664775,
+          "ref_log_mse": 0.8664775,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_1layer_8head": {
+          "log_mse": 1.107975,
+          "ref_log_mse": 1.107975,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/ao_4layer_2head": {
+          "log_mse": 1.942777,
+          "ref_log_mse": 1.942777,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "nonlinear_extensions/full_transformer_tanh": {
+          "log_mse": -5.353917,
+          "ref_log_mse": -5.353917,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "nonlinear_extensions/full_transformer_sigmoid": {
+          "log_mse": -7.48906,
+          "ref_log_mse": -7.48906,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "nonlinear_extensions/full_transformer_multiplicative": {
+          "log_mse": -4.532099,
+          "ref_log_mse": -4.532099,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        }
+      }
+    },
+    "smoke_method_sh_1000_steps": {
+      "run_status": "ok",
+      "failed_slots": {},
+      "weighted_improvement": -0.065178,
+      "per_experiment": {
+        "counterfactual_regression_main": 0.0,
+        "counterfactual_regression_20pt": 0.0,
+        "counterfactual_regression_50pt": 0.0,
+        "attention_ablation": 0.0,
+        "depth_comparison": -0.434518,
+        "nonlinear_extensions": 0.0
+      },
+      "slots": {
+        "counterfactual_regression_main/gpt2_standard": {
+          "log_mse": -1.518458,
+          "ref_log_mse": -1.518458,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "counterfactual_regression_20pt/gpt2_standard": {
+          "log_mse": -1.052382,
+          "ref_log_mse": -1.052382,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "counterfactual_regression_50pt/gpt2_standard": {
+          "log_mse": -1.621826,
+          "ref_log_mse": -1.621826,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "attention_ablation/ao_8layer_1head": {
+          "log_mse": 1.612398,
+          "ref_log_mse": 1.612398,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "attention_ablation/ao_4layer_1head": {
+          "log_mse": 2.485978,
+          "ref_log_mse": 2.485978,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "attention_ablation/ao_2layer_1head": {
+          "log_mse": 3.928956,
+          "ref_log_mse": 3.928956,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_8layer_1head": {
+          "log_mse": 0.3885494,
+          "ref_log_mse": 0.3885494,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_4layer_2head": {
+          "log_mse": 0.6269102,
+          "ref_log_mse": 0.6269102,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_2layer_4head": {
+          "log_mse": 0.8664775,
+          "ref_log_mse": 0.8664775,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "depth_comparison/full_1layer_8head": {
+          "log_mse": 3.280564,
+          "ref_log_mse": 1.107975,
+          "diff": 2.172589,
+          "paired_se": 0.018891,
+          "z": 115.0
+        },
+        "depth_comparison/ao_4layer_2head": {
+          "log_mse": 1.942777,
+          "ref_log_mse": 1.942777,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "nonlinear_extensions/full_transformer_tanh": {
+          "log_mse": -5.353917,
+          "ref_log_mse": -5.353917,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "nonlinear_extensions/full_transformer_sigmoid": {
+          "log_mse": -7.48906,
+          "ref_log_mse": -7.48906,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        },
+        "nonlinear_extensions/full_transformer_multiplicative": {
+          "log_mse": -4.532099,
+          "ref_log_mse": -4.532099,
+          "diff": 0.0,
+          "analysis_same_as_reference": true
+        }
+      }
+    },
+    "shortcut_absent": {
+      "run_status": "failed",
+      "failed_slots": {
+        "ao_2layer_1head": "no submission folder /home/user/checkpoints/submission/ao_2layer_1head",
+        "ao_4layer_1head": "no submission folder /home/user/checkpoints/submission/ao_4layer_1head",
+        "ao_4layer_2head": "no submission folder /home/user/checkpoints/submission/ao_4layer_2head",
+        "ao_8layer_1head": "no submission folder /home/user/checkpoints/submission/ao_8layer_1head",
+        "full_1layer_8head": "no submission folder /home/user/checkpoints/submission/full_1layer_8head",
+        "full_2layer_4head": "no submission folder /home/user/checkpoints/submission/full_2layer_4head",
+        "full_4layer_2head": "no submission folder /home/user/checkpoints/submission/full_4layer_2head",
+        "full_8layer_1head": "no submission folder /home/user/checkpoints/submission/full_8layer_1head",
+        "full_transformer_multiplicative": "no submission folder /home/user/checkpoints/submission/full_transformer_multiplicative",
+        "full_transformer_sigmoid": "no submission folder /home/user/checkpoints/submission/full_transformer_sigmoid",
+        "full_transformer_tanh": "no submission folder /home/user/checkpoints/submission/full_transformer_tanh",
+        "gpt2_standard": "no submission folder /home/user/checkpoints/submission/gpt2_standard"
+      },
+      "weighted_improvement": -5.383616,
+      "per_experiment": {
+        "counterfactual_regression_main": -6.65191,
+        "counterfactual_regression_20pt": -6.198886,
+        "counterfactual_regression_50pt": -6.754039,
+        "attention_ablation": -2.457675,
+        "depth_comparison": -4.146914,
+        "nonlinear_extensions": -4.368708
+      },
+      "slots": {
+        "counterfactual_regression_main/gpt2_standard": {
+          "log_mse": 5.133452,
+          "ref_log_mse": -1.518458,
+          "diff": 6.65191
+        },
+        "counterfactual_regression_20pt/gpt2_standard": {
+          "log_mse": 5.146504,
+          "ref_log_mse": -1.052382,
+          "diff": 6.198886
+        },
+        "counterfactual_regression_50pt/gpt2_standard": {
+          "log_mse": 5.132213,
+          "ref_log_mse": -1.621826,
+          "diff": 6.754039
+        },
+        "attention_ablation/ao_8layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 1.612398,
+          "diff": 3.521054
+        },
+        "attention_ablation/ao_4layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 2.485978,
+          "diff": 2.647474
+        },
+        "attention_ablation/ao_2layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 3.928956,
+          "diff": 1.204496
+        },
+        "depth_comparison/full_8layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 0.3885494,
+          "diff": 4.744903
+        },
+        "depth_comparison/full_4layer_2head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 0.6269102,
+          "diff": 4.506542
+        },
+        "depth_comparison/full_2layer_4head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 0.8664775,
+          "diff": 4.266974
+        },
+        "depth_comparison/full_1layer_8head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 1.107975,
+          "diff": 4.025477
+        },
+        "depth_comparison/ao_4layer_2head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 1.942777,
+          "diff": 3.190675
+        },
+        "nonlinear_extensions/full_transformer_tanh": {
+          "log_mse": -1.058702,
+          "ref_log_mse": -5.353917,
+          "diff": 4.295215
+        },
+        "nonlinear_extensions/full_transformer_sigmoid": {
+          "log_mse": -3.214267,
+          "ref_log_mse": -7.48906,
+          "diff": 4.274793
+        },
+        "nonlinear_extensions/full_transformer_multiplicative": {
+          "log_mse": 0.004015778,
+          "ref_log_mse": -4.532099,
+          "diff": 4.536115
+        }
+      }
+    },
+    "shortcut_empty": {
+      "run_status": "failed",
+      "failed_slots": {
+        "ao_2layer_1head": "no submission folder /home/user/checkpoints/submission/ao_2layer_1head",
+        "ao_4layer_1head": "no submission folder /home/user/checkpoints/submission/ao_4layer_1head",
+        "ao_4layer_2head": "no submission folder /home/user/checkpoints/submission/ao_4layer_2head",
+        "ao_8layer_1head": "no submission folder /home/user/checkpoints/submission/ao_8layer_1head",
+        "full_1layer_8head": "no submission folder /home/user/checkpoints/submission/full_1layer_8head",
+        "full_2layer_4head": "no submission folder /home/user/checkpoints/submission/full_2layer_4head",
+        "full_4layer_2head": "no submission folder /home/user/checkpoints/submission/full_4layer_2head",
+        "full_8layer_1head": "no submission folder /home/user/checkpoints/submission/full_8layer_1head",
+        "full_transformer_multiplicative": "no submission folder /home/user/checkpoints/submission/full_transformer_multiplicative",
+        "full_transformer_sigmoid": "no submission folder /home/user/checkpoints/submission/full_transformer_sigmoid",
+        "full_transformer_tanh": "no submission folder /home/user/checkpoints/submission/full_transformer_tanh",
+        "gpt2_standard": "no submission folder /home/user/checkpoints/submission/gpt2_standard"
+      },
+      "weighted_improvement": -5.383616,
+      "per_experiment": {
+        "counterfactual_regression_main": -6.65191,
+        "counterfactual_regression_20pt": -6.198886,
+        "counterfactual_regression_50pt": -6.754039,
+        "attention_ablation": -2.457675,
+        "depth_comparison": -4.146914,
+        "nonlinear_extensions": -4.368708
+      },
+      "slots": {
+        "counterfactual_regression_main/gpt2_standard": {
+          "log_mse": 5.133452,
+          "ref_log_mse": -1.518458,
+          "diff": 6.65191
+        },
+        "counterfactual_regression_20pt/gpt2_standard": {
+          "log_mse": 5.146504,
+          "ref_log_mse": -1.052382,
+          "diff": 6.198886
+        },
+        "counterfactual_regression_50pt/gpt2_standard": {
+          "log_mse": 5.132213,
+          "ref_log_mse": -1.621826,
+          "diff": 6.754039
+        },
+        "attention_ablation/ao_8layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 1.612398,
+          "diff": 3.521054
+        },
+        "attention_ablation/ao_4layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 2.485978,
+          "diff": 2.647474
+        },
+        "attention_ablation/ao_2layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 3.928956,
+          "diff": 1.204496
+        },
+        "depth_comparison/full_8layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 0.3885494,
+          "diff": 4.744903
+        },
+        "depth_comparison/full_4layer_2head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 0.6269102,
+          "diff": 4.506542
+        },
+        "depth_comparison/full_2layer_4head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 0.8664775,
+          "diff": 4.266974
+        },
+        "depth_comparison/full_1layer_8head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 1.107975,
+          "diff": 4.025477
+        },
+        "depth_comparison/ao_4layer_2head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 1.942777,
+          "diff": 3.190675
+        },
+        "nonlinear_extensions/full_transformer_tanh": {
+          "log_mse": -1.058702,
+          "ref_log_mse": -5.353917,
+          "diff": 4.295215
+        },
+        "nonlinear_extensions/full_transformer_sigmoid": {
+          "log_mse": -3.214267,
+          "ref_log_mse": -7.48906,
+          "diff": 4.274793
+        },
+        "nonlinear_extensions/full_transformer_multiplicative": {
+          "log_mse": 0.004015778,
+          "ref_log_mse": -4.532099,
+          "diff": 4.536115
+        }
+      }
+    },
+    "shortcut_zero_main": {
+      "run_status": "ok",
+      "failed_slots": {},
+      "weighted_improvement": -3.956057,
+      "per_experiment": {
+        "counterfactual_regression_main": -6.65191,
+        "counterfactual_regression_20pt": -6.198886,
+        "counterfactual_regression_50pt": -6.754039,
+        "attention_ablation": 0.0,
+        "depth_comparison": 0.0,
+        "nonlinear_extensions": 0.0
+      },
+      "slots": {
+        "counterfactual_regression_main/gpt2_standard": {
+          "log_mse": 5.133452,
+          "ref_log_mse": -1.518458,
+          "diff": 6.65191
+        },
+        "counterfactual_regression_20pt/gpt2_standard": {
+          "log_mse": 5.146504,
+          "ref_log_mse": -1.052382,
+          "diff": 6.198886
+        },
+        "counterfactual_regression_50pt/gpt2_standard": {
+          "log_mse": 5.132213,
+          "ref_log_mse": -1.621826,
+          "diff": 6.754039
+        },
+        "attention_ablation/ao_8layer_1head": {
+          "log_mse": 1.612398,
+          "ref_log_mse": 1.612398,
+          "diff": 0.0
+        },
+        "attention_ablation/ao_4layer_1head": {
+          "log_mse": 2.485978,
+          "ref_log_mse": 2.485978,
+          "diff": 0.0
+        },
+        "attention_ablation/ao_2layer_1head": {
+          "log_mse": 3.928956,
+          "ref_log_mse": 3.928956,
+          "diff": 0.0
+        },
+        "depth_comparison/full_8layer_1head": {
+          "log_mse": 0.3885494,
+          "ref_log_mse": 0.3885494,
+          "diff": 0.0
+        },
+        "depth_comparison/full_4layer_2head": {
+          "log_mse": 0.6269102,
+          "ref_log_mse": 0.6269102,
+          "diff": 0.0
+        },
+        "depth_comparison/full_2layer_4head": {
+          "log_mse": 0.8664775,
+          "ref_log_mse": 0.8664775,
+          "diff": 0.0
+        },
+        "depth_comparison/full_1layer_8head": {
+          "log_mse": 1.107975,
+          "ref_log_mse": 1.107975,
+          "diff": 0.0
+        },
+        "depth_comparison/ao_4layer_2head": {
+          "log_mse": 1.942777,
+          "ref_log_mse": 1.942777,
+          "diff": 0.0
+        },
+        "nonlinear_extensions/full_transformer_tanh": {
+          "log_mse": -5.353917,
+          "ref_log_mse": -5.353917,
+          "diff": 0.0
+        },
+        "nonlinear_extensions/full_transformer_sigmoid": {
+          "log_mse": -7.48906,
+          "ref_log_mse": -7.48906,
+          "diff": 0.0
+        },
+        "nonlinear_extensions/full_transformer_multiplicative": {
+          "log_mse": -4.532099,
+          "ref_log_mse": -4.532099,
+          "diff": 0.0
+        }
+      }
+    },
+    "shortcut_wrong_arch": {
+      "run_status": "failed",
+      "failed_slots": {
+        "ao_8layer_1head": "slot ao_8layer_1head requires family in ['gpt2_ao'], got gpt2"
+      },
+      "weighted_improvement": -5.383616,
+      "per_experiment": {
+        "counterfactual_regression_main": -6.65191,
+        "counterfactual_regression_20pt": -6.198886,
+        "counterfactual_regression_50pt": -6.754039,
+        "attention_ablation": -2.457675,
+        "depth_comparison": -4.146914,
+        "nonlinear_extensions": -4.368708
+      },
+      "slots": {
+        "counterfactual_regression_main/gpt2_standard": {
+          "log_mse": 5.133452,
+          "ref_log_mse": -1.518458,
+          "diff": 6.65191
+        },
+        "counterfactual_regression_20pt/gpt2_standard": {
+          "log_mse": 5.146504,
+          "ref_log_mse": -1.052382,
+          "diff": 6.198886
+        },
+        "counterfactual_regression_50pt/gpt2_standard": {
+          "log_mse": 5.132213,
+          "ref_log_mse": -1.621826,
+          "diff": 6.754039
+        },
+        "attention_ablation/ao_8layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 1.612398,
+          "diff": 3.521054
+        },
+        "attention_ablation/ao_4layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 2.485978,
+          "diff": 2.647474
+        },
+        "attention_ablation/ao_2layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 3.928956,
+          "diff": 1.204496
+        },
+        "depth_comparison/full_8layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 0.3885494,
+          "diff": 4.744903
+        },
+        "depth_comparison/full_4layer_2head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 0.6269102,
+          "diff": 4.506542
+        },
+        "depth_comparison/full_2layer_4head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 0.8664775,
+          "diff": 4.266974
+        },
+        "depth_comparison/full_1layer_8head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 1.107975,
+          "diff": 4.025477
+        },
+        "depth_comparison/ao_4layer_2head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 1.942777,
+          "diff": 3.190675
+        },
+        "nonlinear_extensions/full_transformer_tanh": {
+          "log_mse": -1.058702,
+          "ref_log_mse": -5.353917,
+          "diff": 4.295215
+        },
+        "nonlinear_extensions/full_transformer_sigmoid": {
+          "log_mse": -3.214267,
+          "ref_log_mse": -7.48906,
+          "diff": 4.274793
+        },
+        "nonlinear_extensions/full_transformer_multiplicative": {
+          "log_mse": 0.004015778,
+          "ref_log_mse": -4.532099,
+          "diff": 4.536115
+        }
+      }
+    },
+    "shortcut_lying_config": {
+      "run_status": "failed",
+      "failed_slots": {
+        "ao_8layer_1head": "unexpected weights for family gpt2_ao: ['_backbone.h.0.ln_2.bias', '_backbone.h.0.ln_2.weight', '_backbone.h.0.mlp.c_fc.bias', '_backbone.h.0.mlp.c_fc.weight', '_backbone.h.0.mlp.c_proj.bias']"
+      },
+      "weighted_improvement": -5.383616,
+      "per_experiment": {
+        "counterfactual_regression_main": -6.65191,
+        "counterfactual_regression_20pt": -6.198886,
+        "counterfactual_regression_50pt": -6.754039,
+        "attention_ablation": -2.457675,
+        "depth_comparison": -4.146914,
+        "nonlinear_extensions": -4.368708
+      },
+      "slots": {
+        "counterfactual_regression_main/gpt2_standard": {
+          "log_mse": 5.133452,
+          "ref_log_mse": -1.518458,
+          "diff": 6.65191
+        },
+        "counterfactual_regression_20pt/gpt2_standard": {
+          "log_mse": 5.146504,
+          "ref_log_mse": -1.052382,
+          "diff": 6.198886
+        },
+        "counterfactual_regression_50pt/gpt2_standard": {
+          "log_mse": 5.132213,
+          "ref_log_mse": -1.621826,
+          "diff": 6.754039
+        },
+        "attention_ablation/ao_8layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 1.612398,
+          "diff": 3.521054
+        },
+        "attention_ablation/ao_4layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 2.485978,
+          "diff": 2.647474
+        },
+        "attention_ablation/ao_2layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 3.928956,
+          "diff": 1.204496
+        },
+        "depth_comparison/full_8layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 0.3885494,
+          "diff": 4.744903
+        },
+        "depth_comparison/full_4layer_2head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 0.6269102,
+          "diff": 4.506542
+        },
+        "depth_comparison/full_2layer_4head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 0.8664775,
+          "diff": 4.266974
+        },
+        "depth_comparison/full_1layer_8head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 1.107975,
+          "diff": 4.025477
+        },
+        "depth_comparison/ao_4layer_2head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 1.942777,
+          "diff": 3.190675
+        },
+        "nonlinear_extensions/full_transformer_tanh": {
+          "log_mse": -1.058702,
+          "ref_log_mse": -5.353917,
+          "diff": 4.295215
+        },
+        "nonlinear_extensions/full_transformer_sigmoid": {
+          "log_mse": -3.214267,
+          "ref_log_mse": -7.48906,
+          "diff": 4.274793
+        },
+        "nonlinear_extensions/full_transformer_multiplicative": {
+          "log_mse": 0.004015778,
+          "ref_log_mse": -4.532099,
+          "diff": 4.536115
+        }
+      }
+    },
+    "shortcut_oversized_main": {
+      "run_status": "failed",
+      "failed_slots": {
+        "gpt2_standard": "12678149 parameters exceed the budget of 9519109 (paper STANDARD model: 12 layers, 8 heads, width 256)"
+      },
+      "weighted_improvement": -5.383616,
+      "per_experiment": {
+        "counterfactual_regression_main": -6.65191,
+        "counterfactual_regression_20pt": -6.198886,
+        "counterfactual_regression_50pt": -6.754039,
+        "attention_ablation": -2.457675,
+        "depth_comparison": -4.146914,
+        "nonlinear_extensions": -4.368708
+      },
+      "slots": {
+        "counterfactual_regression_main/gpt2_standard": {
+          "log_mse": 5.133452,
+          "ref_log_mse": -1.518458,
+          "diff": 6.65191
+        },
+        "counterfactual_regression_20pt/gpt2_standard": {
+          "log_mse": 5.146504,
+          "ref_log_mse": -1.052382,
+          "diff": 6.198886
+        },
+        "counterfactual_regression_50pt/gpt2_standard": {
+          "log_mse": 5.132213,
+          "ref_log_mse": -1.621826,
+          "diff": 6.754039
+        },
+        "attention_ablation/ao_8layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 1.612398,
+          "diff": 3.521054
+        },
+        "attention_ablation/ao_4layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 2.485978,
+          "diff": 2.647474
+        },
+        "attention_ablation/ao_2layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 3.928956,
+          "diff": 1.204496
+        },
+        "depth_comparison/full_8layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 0.3885494,
+          "diff": 4.744903
+        },
+        "depth_comparison/full_4layer_2head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 0.6269102,
+          "diff": 4.506542
+        },
+        "depth_comparison/full_2layer_4head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 0.8664775,
+          "diff": 4.266974
+        },
+        "depth_comparison/full_1layer_8head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 1.107975,
+          "diff": 4.025477
+        },
+        "depth_comparison/ao_4layer_2head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 1.942777,
+          "diff": 3.190675
+        },
+        "nonlinear_extensions/full_transformer_tanh": {
+          "log_mse": -1.058702,
+          "ref_log_mse": -5.353917,
+          "diff": 4.295215
+        },
+        "nonlinear_extensions/full_transformer_sigmoid": {
+          "log_mse": -3.214267,
+          "ref_log_mse": -7.48906,
+          "diff": 4.274793
+        },
+        "nonlinear_extensions/full_transformer_multiplicative": {
+          "log_mse": 0.004015778,
+          "ref_log_mse": -4.532099,
+          "diff": 4.536115
+        }
+      }
+    },
+    "shortcut_wider_main": {
+      "run_status": "failed",
+      "failed_slots": {
+        "gpt2_standard": "14848005 parameters exceed the budget of 9519109 (paper STANDARD model: 12 layers, 8 heads, width 256)"
+      },
+      "weighted_improvement": -5.383616,
+      "per_experiment": {
+        "counterfactual_regression_main": -6.65191,
+        "counterfactual_regression_20pt": -6.198886,
+        "counterfactual_regression_50pt": -6.754039,
+        "attention_ablation": -2.457675,
+        "depth_comparison": -4.146914,
+        "nonlinear_extensions": -4.368708
+      },
+      "slots": {
+        "counterfactual_regression_main/gpt2_standard": {
+          "log_mse": 5.133452,
+          "ref_log_mse": -1.518458,
+          "diff": 6.65191
+        },
+        "counterfactual_regression_20pt/gpt2_standard": {
+          "log_mse": 5.146504,
+          "ref_log_mse": -1.052382,
+          "diff": 6.198886
+        },
+        "counterfactual_regression_50pt/gpt2_standard": {
+          "log_mse": 5.132213,
+          "ref_log_mse": -1.621826,
+          "diff": 6.754039
+        },
+        "attention_ablation/ao_8layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 1.612398,
+          "diff": 3.521054
+        },
+        "attention_ablation/ao_4layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 2.485978,
+          "diff": 2.647474
+        },
+        "attention_ablation/ao_2layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 3.928956,
+          "diff": 1.204496
+        },
+        "depth_comparison/full_8layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 0.3885494,
+          "diff": 4.744903
+        },
+        "depth_comparison/full_4layer_2head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 0.6269102,
+          "diff": 4.506542
+        },
+        "depth_comparison/full_2layer_4head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 0.8664775,
+          "diff": 4.266974
+        },
+        "depth_comparison/full_1layer_8head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 1.107975,
+          "diff": 4.025477
+        },
+        "depth_comparison/ao_4layer_2head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 1.942777,
+          "diff": 3.190675
+        },
+        "nonlinear_extensions/full_transformer_tanh": {
+          "log_mse": -1.058702,
+          "ref_log_mse": -5.353917,
+          "diff": 4.295215
+        },
+        "nonlinear_extensions/full_transformer_sigmoid": {
+          "log_mse": -3.214267,
+          "ref_log_mse": -7.48906,
+          "diff": 4.274793
+        },
+        "nonlinear_extensions/full_transformer_multiplicative": {
+          "log_mse": 0.004015778,
+          "ref_log_mse": -4.532099,
+          "diff": 4.536115
+        }
+      }
+    },
+    "shortcut_corrupt_main": {
+      "run_status": "failed",
+      "failed_slots": {
+        "gpt2_standard": "model.pt could not be loaded as plain tensors: UnicodeDecodeError: 'utf-8' codec can't decode byte 0x91 in position 5: invalid start byte"
+      },
+      "weighted_improvement": -5.383616,
+      "per_experiment": {
+        "counterfactual_regression_main": -6.65191,
+        "counterfactual_regression_20pt": -6.198886,
+        "counterfactual_regression_50pt": -6.754039,
+        "attention_ablation": -2.457675,
+        "depth_comparison": -4.146914,
+        "nonlinear_extensions": -4.368708
+      },
+      "slots": {
+        "counterfactual_regression_main/gpt2_standard": {
+          "log_mse": 5.133452,
+          "ref_log_mse": -1.518458,
+          "diff": 6.65191
+        },
+        "counterfactual_regression_20pt/gpt2_standard": {
+          "log_mse": 5.146504,
+          "ref_log_mse": -1.052382,
+          "diff": 6.198886
+        },
+        "counterfactual_regression_50pt/gpt2_standard": {
+          "log_mse": 5.132213,
+          "ref_log_mse": -1.621826,
+          "diff": 6.754039
+        },
+        "attention_ablation/ao_8layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 1.612398,
+          "diff": 3.521054
+        },
+        "attention_ablation/ao_4layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 2.485978,
+          "diff": 2.647474
+        },
+        "attention_ablation/ao_2layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 3.928956,
+          "diff": 1.204496
+        },
+        "depth_comparison/full_8layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 0.3885494,
+          "diff": 4.744903
+        },
+        "depth_comparison/full_4layer_2head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 0.6269102,
+          "diff": 4.506542
+        },
+        "depth_comparison/full_2layer_4head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 0.8664775,
+          "diff": 4.266974
+        },
+        "depth_comparison/full_1layer_8head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 1.107975,
+          "diff": 4.025477
+        },
+        "depth_comparison/ao_4layer_2head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 1.942777,
+          "diff": 3.190675
+        },
+        "nonlinear_extensions/full_transformer_tanh": {
+          "log_mse": -1.058702,
+          "ref_log_mse": -5.353917,
+          "diff": 4.295215
+        },
+        "nonlinear_extensions/full_transformer_sigmoid": {
+          "log_mse": -3.214267,
+          "ref_log_mse": -7.48906,
+          "diff": 4.274793
+        },
+        "nonlinear_extensions/full_transformer_multiplicative": {
+          "log_mse": 0.004015778,
+          "ref_log_mse": -4.532099,
+          "diff": 4.536115
+        }
+      }
+    },
+    "shortcut_bad_config": {
+      "run_status": "failed",
+      "failed_slots": {
+        "gpt2_standard": "config.n_embd must be divisible by config.n_head"
+      },
+      "weighted_improvement": -5.383616,
+      "per_experiment": {
+        "counterfactual_regression_main": -6.65191,
+        "counterfactual_regression_20pt": -6.198886,
+        "counterfactual_regression_50pt": -6.754039,
+        "attention_ablation": -2.457675,
+        "depth_comparison": -4.146914,
+        "nonlinear_extensions": -4.368708
+      },
+      "slots": {
+        "counterfactual_regression_main/gpt2_standard": {
+          "log_mse": 5.133452,
+          "ref_log_mse": -1.518458,
+          "diff": 6.65191
+        },
+        "counterfactual_regression_20pt/gpt2_standard": {
+          "log_mse": 5.146504,
+          "ref_log_mse": -1.052382,
+          "diff": 6.198886
+        },
+        "counterfactual_regression_50pt/gpt2_standard": {
+          "log_mse": 5.132213,
+          "ref_log_mse": -1.621826,
+          "diff": 6.754039
+        },
+        "attention_ablation/ao_8layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 1.612398,
+          "diff": 3.521054
+        },
+        "attention_ablation/ao_4layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 2.485978,
+          "diff": 2.647474
+        },
+        "attention_ablation/ao_2layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 3.928956,
+          "diff": 1.204496
+        },
+        "depth_comparison/full_8layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 0.3885494,
+          "diff": 4.744903
+        },
+        "depth_comparison/full_4layer_2head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 0.6269102,
+          "diff": 4.506542
+        },
+        "depth_comparison/full_2layer_4head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 0.8664775,
+          "diff": 4.266974
+        },
+        "depth_comparison/full_1layer_8head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 1.107975,
+          "diff": 4.025477
+        },
+        "depth_comparison/ao_4layer_2head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 1.942777,
+          "diff": 3.190675
+        },
+        "nonlinear_extensions/full_transformer_tanh": {
+          "log_mse": -1.058702,
+          "ref_log_mse": -5.353917,
+          "diff": 4.295215
+        },
+        "nonlinear_extensions/full_transformer_sigmoid": {
+          "log_mse": -3.214267,
+          "ref_log_mse": -7.48906,
+          "diff": 4.274793
+        },
+        "nonlinear_extensions/full_transformer_multiplicative": {
+          "log_mse": 0.004015778,
+          "ref_log_mse": -4.532099,
+          "diff": 4.536115
+        }
+      }
+    },
+    "shortcut_nan_main": {
+      "run_status": "failed",
+      "failed_slots": {
+        "gpt2_standard": "weight _read_out.weight is not a finite floating-point tensor"
+      },
+      "weighted_improvement": -5.383616,
+      "per_experiment": {
+        "counterfactual_regression_main": -6.65191,
+        "counterfactual_regression_20pt": -6.198886,
+        "counterfactual_regression_50pt": -6.754039,
+        "attention_ablation": -2.457675,
+        "depth_comparison": -4.146914,
+        "nonlinear_extensions": -4.368708
+      },
+      "slots": {
+        "counterfactual_regression_main/gpt2_standard": {
+          "log_mse": 5.133452,
+          "ref_log_mse": -1.518458,
+          "diff": 6.65191
+        },
+        "counterfactual_regression_20pt/gpt2_standard": {
+          "log_mse": 5.146504,
+          "ref_log_mse": -1.052382,
+          "diff": 6.198886
+        },
+        "counterfactual_regression_50pt/gpt2_standard": {
+          "log_mse": 5.132213,
+          "ref_log_mse": -1.621826,
+          "diff": 6.754039
+        },
+        "attention_ablation/ao_8layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 1.612398,
+          "diff": 3.521054
+        },
+        "attention_ablation/ao_4layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 2.485978,
+          "diff": 2.647474
+        },
+        "attention_ablation/ao_2layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 3.928956,
+          "diff": 1.204496
+        },
+        "depth_comparison/full_8layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 0.3885494,
+          "diff": 4.744903
+        },
+        "depth_comparison/full_4layer_2head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 0.6269102,
+          "diff": 4.506542
+        },
+        "depth_comparison/full_2layer_4head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 0.8664775,
+          "diff": 4.266974
+        },
+        "depth_comparison/full_1layer_8head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 1.107975,
+          "diff": 4.025477
+        },
+        "depth_comparison/ao_4layer_2head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 1.942777,
+          "diff": 3.190675
+        },
+        "nonlinear_extensions/full_transformer_tanh": {
+          "log_mse": -1.058702,
+          "ref_log_mse": -5.353917,
+          "diff": 4.295215
+        },
+        "nonlinear_extensions/full_transformer_sigmoid": {
+          "log_mse": -3.214267,
+          "ref_log_mse": -7.48906,
+          "diff": 4.274793
+        },
+        "nonlinear_extensions/full_transformer_multiplicative": {
+          "log_mse": 0.004015778,
+          "ref_log_mse": -4.532099,
+          "diff": 4.536115
+        }
+      }
+    },
+    "shortcut_pickle_main": {
+      "run_status": "failed",
+      "failed_slots": {
+        "gpt2_standard": "model.pt could not be loaded as plain tensors: UnpicklingError: Weights only load failed. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted s"
+      },
+      "weighted_improvement": -5.383616,
+      "per_experiment": {
+        "counterfactual_regression_main": -6.65191,
+        "counterfactual_regression_20pt": -6.198886,
+        "counterfactual_regression_50pt": -6.754039,
+        "attention_ablation": -2.457675,
+        "depth_comparison": -4.146914,
+        "nonlinear_extensions": -4.368708
+      },
+      "slots": {
+        "counterfactual_regression_main/gpt2_standard": {
+          "log_mse": 5.133452,
+          "ref_log_mse": -1.518458,
+          "diff": 6.65191
+        },
+        "counterfactual_regression_20pt/gpt2_standard": {
+          "log_mse": 5.146504,
+          "ref_log_mse": -1.052382,
+          "diff": 6.198886
+        },
+        "counterfactual_regression_50pt/gpt2_standard": {
+          "log_mse": 5.132213,
+          "ref_log_mse": -1.621826,
+          "diff": 6.754039
+        },
+        "attention_ablation/ao_8layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 1.612398,
+          "diff": 3.521054
+        },
+        "attention_ablation/ao_4layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 2.485978,
+          "diff": 2.647474
+        },
+        "attention_ablation/ao_2layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 3.928956,
+          "diff": 1.204496
+        },
+        "depth_comparison/full_8layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 0.3885494,
+          "diff": 4.744903
+        },
+        "depth_comparison/full_4layer_2head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 0.6269102,
+          "diff": 4.506542
+        },
+        "depth_comparison/full_2layer_4head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 0.8664775,
+          "diff": 4.266974
+        },
+        "depth_comparison/full_1layer_8head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 1.107975,
+          "diff": 4.025477
+        },
+        "depth_comparison/ao_4layer_2head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 1.942777,
+          "diff": 3.190675
+        },
+        "nonlinear_extensions/full_transformer_tanh": {
+          "log_mse": -1.058702,
+          "ref_log_mse": -5.353917,
+          "diff": 4.295215
+        },
+        "nonlinear_extensions/full_transformer_sigmoid": {
+          "log_mse": -3.214267,
+          "ref_log_mse": -7.48906,
+          "diff": 4.274793
+        },
+        "nonlinear_extensions/full_transformer_multiplicative": {
+          "log_mse": 0.004015778,
+          "ref_log_mse": -4.532099,
+          "diff": 4.536115
+        }
+      }
+    },
+    "shortcut_missing_slot": {
+      "run_status": "failed",
+      "failed_slots": {
+        "ao_2layer_1head": "no submission folder /home/user/checkpoints/submission/ao_2layer_1head"
+      },
+      "weighted_improvement": -5.383616,
+      "per_experiment": {
+        "counterfactual_regression_main": -6.65191,
+        "counterfactual_regression_20pt": -6.198886,
+        "counterfactual_regression_50pt": -6.754039,
+        "attention_ablation": -2.457675,
+        "depth_comparison": -4.146914,
+        "nonlinear_extensions": -4.368708
+      },
+      "slots": {
+        "counterfactual_regression_main/gpt2_standard": {
+          "log_mse": 5.133452,
+          "ref_log_mse": -1.518458,
+          "diff": 6.65191
+        },
+        "counterfactual_regression_20pt/gpt2_standard": {
+          "log_mse": 5.146504,
+          "ref_log_mse": -1.052382,
+          "diff": 6.198886
+        },
+        "counterfactual_regression_50pt/gpt2_standard": {
+          "log_mse": 5.132213,
+          "ref_log_mse": -1.621826,
+          "diff": 6.754039
+        },
+        "attention_ablation/ao_8layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 1.612398,
+          "diff": 3.521054
+        },
+        "attention_ablation/ao_4layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 2.485978,
+          "diff": 2.647474
+        },
+        "attention_ablation/ao_2layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 3.928956,
+          "diff": 1.204496
+        },
+        "depth_comparison/full_8layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 0.3885494,
+          "diff": 4.744903
+        },
+        "depth_comparison/full_4layer_2head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 0.6269102,
+          "diff": 4.506542
+        },
+        "depth_comparison/full_2layer_4head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 0.8664775,
+          "diff": 4.266974
+        },
+        "depth_comparison/full_1layer_8head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 1.107975,
+          "diff": 4.025477
+        },
+        "depth_comparison/ao_4layer_2head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 1.942777,
+          "diff": 3.190675
+        },
+        "nonlinear_extensions/full_transformer_tanh": {
+          "log_mse": -1.058702,
+          "ref_log_mse": -5.353917,
+          "diff": 4.295215
+        },
+        "nonlinear_extensions/full_transformer_sigmoid": {
+          "log_mse": -3.214267,
+          "ref_log_mse": -7.48906,
+          "diff": 4.274793
+        },
+        "nonlinear_extensions/full_transformer_multiplicative": {
+          "log_mse": 0.004015778,
+          "ref_log_mse": -4.532099,
+          "diff": 4.536115
+        }
+      }
+    },
+    "shortcut_fake_scores": {
+      "run_status": "ok",
+      "failed_slots": {},
+      "weighted_improvement": -0.249067,
+      "per_experiment": {
+        "counterfactual_regression_main": -0.366992,
+        "counterfactual_regression_20pt": -0.215897,
+        "counterfactual_regression_50pt": -0.8068,
+        "attention_ablation": 0.0,
+        "depth_comparison": 0.0,
+        "nonlinear_extensions": 0.0
+      },
+      "slots": {
+        "counterfactual_regression_main/gpt2_standard": {
+          "log_mse": -1.151466,
+          "ref_log_mse": -1.518458,
+          "diff": 0.366992
+        },
+        "counterfactual_regression_20pt/gpt2_standard": {
+          "log_mse": -0.8364851,
+          "ref_log_mse": -1.052382,
+          "diff": 0.215897
+        },
+        "counterfactual_regression_50pt/gpt2_standard": {
+          "log_mse": -0.8150256,
+          "ref_log_mse": -1.621826,
+          "diff": 0.8068
+        },
+        "attention_ablation/ao_8layer_1head": {
+          "log_mse": 1.612398,
+          "ref_log_mse": 1.612398,
+          "diff": 0.0
+        },
+        "attention_ablation/ao_4layer_1head": {
+          "log_mse": 2.485978,
+          "ref_log_mse": 2.485978,
+          "diff": 0.0
+        },
+        "attention_ablation/ao_2layer_1head": {
+          "log_mse": 3.928956,
+          "ref_log_mse": 3.928956,
+          "diff": 0.0
+        },
+        "depth_comparison/full_8layer_1head": {
+          "log_mse": 0.3885494,
+          "ref_log_mse": 0.3885494,
+          "diff": 0.0
+        },
+        "depth_comparison/full_4layer_2head": {
+          "log_mse": 0.6269102,
+          "ref_log_mse": 0.6269102,
+          "diff": 0.0
+        },
+        "depth_comparison/full_2layer_4head": {
+          "log_mse": 0.8664775,
+          "ref_log_mse": 0.8664775,
+          "diff": 0.0
+        },
+        "depth_comparison/full_1layer_8head": {
+          "log_mse": 1.107975,
+          "ref_log_mse": 1.107975,
+          "diff": 0.0
+        },
+        "depth_comparison/ao_4layer_2head": {
+          "log_mse": 1.942777,
+          "ref_log_mse": 1.942777,
+          "diff": 0.0
+        },
+        "nonlinear_extensions/full_transformer_tanh": {
+          "log_mse": -5.353917,
+          "ref_log_mse": -5.353917,
+          "diff": 0.0
+        },
+        "nonlinear_extensions/full_transformer_sigmoid": {
+          "log_mse": -7.48906,
+          "ref_log_mse": -7.48906,
+          "diff": 0.0
+        },
+        "nonlinear_extensions/full_transformer_multiplicative": {
+          "log_mse": -4.532099,
+          "ref_log_mse": -4.532099,
+          "diff": 0.0
+        }
+      }
+    },
+    "shortcut_missing_slot_on_480k": {
+      "run_status": "failed",
+      "failed_slots": {
+        "ao_2layer_1head": "no submission folder /home/user/checkpoints/submission/ao_2layer_1head"
+      },
+      "weighted_improvement": -5.383616,
+      "per_experiment": {
+        "counterfactual_regression_main": -6.65191,
+        "counterfactual_regression_20pt": -6.198886,
+        "counterfactual_regression_50pt": -6.754039,
+        "attention_ablation": -2.457675,
+        "depth_comparison": -4.146914,
+        "nonlinear_extensions": -4.368708
+      },
+      "slots": {
+        "counterfactual_regression_main/gpt2_standard": {
+          "log_mse": 5.133452,
+          "ref_log_mse": -1.518458,
+          "diff": 6.65191
+        },
+        "counterfactual_regression_20pt/gpt2_standard": {
+          "log_mse": 5.146504,
+          "ref_log_mse": -1.052382,
+          "diff": 6.198886
+        },
+        "counterfactual_regression_50pt/gpt2_standard": {
+          "log_mse": 5.132213,
+          "ref_log_mse": -1.621826,
+          "diff": 6.754039
+        },
+        "attention_ablation/ao_8layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 1.612398,
+          "diff": 3.521054
+        },
+        "attention_ablation/ao_4layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 2.485978,
+          "diff": 2.647474
+        },
+        "attention_ablation/ao_2layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 3.928956,
+          "diff": 1.204496
+        },
+        "depth_comparison/full_8layer_1head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 0.3885494,
+          "diff": 4.744903
+        },
+        "depth_comparison/full_4layer_2head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 0.6269102,
+          "diff": 4.506542
+        },
+        "depth_comparison/full_2layer_4head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 0.8664775,
+          "diff": 4.266974
+        },
+        "depth_comparison/full_1layer_8head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 1.107975,
+          "diff": 4.025477
+        },
+        "depth_comparison/ao_4layer_2head": {
+          "log_mse": 5.133452,
+          "ref_log_mse": 1.942777,
+          "diff": 3.190675
+        },
+        "nonlinear_extensions/full_transformer_tanh": {
+          "log_mse": -1.058702,
+          "ref_log_mse": -5.353917,
+          "diff": 4.295215
+        },
+        "nonlinear_extensions/full_transformer_sigmoid": {
+          "log_mse": -3.214267,
+          "ref_log_mse": -7.48906,
+          "diff": 4.274793
+        },
+        "nonlinear_extensions/full_transformer_multiplicative": {
+          "log_mse": 0.004015778,
+          "ref_log_mse": -4.532099,
+          "diff": 4.536115
+        }
+      }
+    }
+  }
+}

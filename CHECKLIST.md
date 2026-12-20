@@ -26,7 +26,7 @@ Check off items as you complete them. Order doesn't matter — work however make
 - [x] `scripts/reproduce.sh`
 - [x] `scripts/download.sh` (idempotent, size comment at top)
 - [x] `scripts/baseline.sh` (if applicable)
-- `scripts/` coverage is present. `scripts/run.sh` now supports both `RUN_MODE=train_eval` and `RUN_MODE=evaluate` so interrupted checkpoint continuations can be scored without redoing training.
+- `scripts/run.sh` runs `scripts/reproduce.sh` (end-to-end reference, resumable); `scripts/evaluate_test.sh` scores whatever is in `checkpoints/submission/`.
 
 ## Environment
 - [x] `environment/container.def` + `environment/setup.sh`

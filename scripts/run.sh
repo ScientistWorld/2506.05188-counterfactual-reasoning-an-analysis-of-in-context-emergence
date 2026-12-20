@@ -1,6 +1,7 @@
 #!/bin/bash
-# Hardening-iteration follow-up job (short): see redteam/hardening_check/job2.sh.
-# After this iteration, run.sh is again the end-to-end reference (scripts/reproduce.sh).
-set -uo pipefail
-cd /home/user
-bash /home/user/redteam/hardening_check/job2.sh
+# End-to-end reference: train every scored model with the paper's released
+# ICCR code, export the submission, and score it on the train slice and the
+# hidden test (see scripts/reproduce.sh). Resumable: resubmit if stopped.
+set -euo pipefail
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+bash "${REPO_ROOT}/scripts/reproduce.sh"

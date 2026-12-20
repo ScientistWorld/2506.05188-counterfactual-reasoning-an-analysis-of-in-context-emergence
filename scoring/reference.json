@@ -19,8 +19,8 @@
       "results": {
         "gpt2_standard": {
           "type": "proposed",
-          "log_mse": -1.1407,
-          "mse": 0.3196
+          "log_mse": -1.518458,
+          "mse": 0.2190494
         },
         "variance_baseline": {
           "type": "baseline",
@@ -60,8 +60,8 @@
       "results": {
         "gpt2_standard": {
           "type": "proposed",
-          "log_mse": -0.8447,
-          "mse": 0.4297
+          "log_mse": -1.052382,
+          "mse": 0.3491052
         },
         "variance_baseline": {
           "type": "baseline",
@@ -102,8 +102,8 @@
       "results": {
         "gpt2_standard": {
           "type": "proposed",
-          "log_mse": -0.6214,
-          "mse": 0.5372
+          "log_mse": -1.621826,
+          "mse": 0.1975376
         },
         "variance_baseline": {
           "type": "baseline",
@@ -142,18 +142,18 @@
       "results": {
         "ao_8layer_1head": {
           "type": "proposed",
-          "log_mse": 1.6112,
-          "mse": 5.0089
+          "log_mse": 1.612398,
+          "mse": 5.014822
         },
         "ao_4layer_1head": {
           "type": "proposed",
-          "log_mse": 2.4967,
-          "mse": 12.1418
+          "log_mse": 2.485978,
+          "mse": 12.01286
         },
         "ao_2layer_1head": {
           "type": "proposed",
-          "log_mse": 3.9349,
-          "mse": 51.1558
+          "log_mse": 3.928956,
+          "mse": 50.85388
         },
         "variance_baseline": {
           "type": "baseline",
@@ -203,28 +203,28 @@
       "results": {
         "full_8layer_1head": {
           "type": "proposed",
-          "log_mse": 0.4019,
-          "mse": 1.4947
+          "log_mse": 0.3885494,
+          "mse": 1.47484
         },
         "full_4layer_2head": {
           "type": "proposed",
-          "log_mse": 0.6113,
-          "mse": 1.8428
+          "log_mse": 0.6269102,
+          "mse": 1.871818
         },
         "full_2layer_4head": {
           "type": "proposed",
-          "log_mse": 0.8581,
-          "mse": 2.3587
+          "log_mse": 0.8664775,
+          "mse": 2.378518
         },
         "full_1layer_8head": {
           "type": "proposed",
-          "log_mse": 1.082,
-          "mse": 2.9505
+          "log_mse": 1.107975,
+          "mse": 3.02822
         },
         "ao_4layer_2head": {
           "type": "proposed",
-          "log_mse": 1.9597,
-          "mse": 7.0972
+          "log_mse": 1.942777,
+          "mse": 6.978101
         },
         "variance_baseline": {
           "type": "baseline",
@@ -301,7 +301,6 @@
         },
         "variance_multiplicative": {
           "type": "baseline",
-          "log_mse": -0.0754,
           "mse": 0.9274
         }
       },
@@ -317,7 +316,8 @@
           "mse": 0.0668
         },
         "note": "attention-only variants of Table 1 are not scored slots"
-      }
+      },
+      "_variance_multiplicative_note": "Paper Table 1 reports MSE 0.9274 (empirical variance of the multiplicative counterfactual target); kept as mse only. Its log (-0.075) is so close to 0 that a ratio/sign comparison on log_mse is meaningless (the gym's constant predictor gets MSE 0.99 on train and 1.00 on test, log -0.011 / +0.004). Baseline only, no rank weight."
     }
   }
 }

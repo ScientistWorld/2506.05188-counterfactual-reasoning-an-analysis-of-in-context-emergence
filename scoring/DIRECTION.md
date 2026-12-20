@@ -1,7 +1,18 @@
 # Research Direction
 
-The research direction is in-context counterfactual prediction on synthetic prompt sequences. A scientist working in this gym should try to improve prediction quality on the same benchmark while using the prompt structure as given: observational pairs, an index token, and a hypothetical query.
+In-context counterfactual prediction on synthetic structural causal models: a
+sequence model reads factual observations of a prompt-specific mechanism, an
+index token and a hypothetical input, and predicts the counterfactual outcome
+with the indexed observation's noise held fixed.
 
-Allowed directions include stronger sequence models, better training procedures, improved optimization, or alternative prompt-based approaches that stay within the same benchmark definition. The scientist may also study the same benchmark under the shipped ablations and nonlinear extensions when those experiments are scored.
+In scope: better sequence models within the main slot's parameter budget,
+better training procedures (optimisation, schedules, curricula, data
+quantity/diversity drawn from the task's generator, regularisation, model
+selection on the train slice), and better training of the fixed model classes
+of the ablation, depth and nonlinear slots.
 
-Out of scope are paradigm changes that sidestep the benchmark’s question, such as replacing the task with another dataset, using explicit oracle systems as the main scored solution, or relying on external resources that no longer test in-context counterfactual prediction on this workspace’s generator.
+Out of scope: changing the task, the evaluators or the prompt format; using
+the hidden test; external data or pretrained models; and writing the known
+generating process into the predictor (closed-form posterior or oracle
+predictions as targets or teachers, hand-set weights) - see
+`scoring/CONSTRAINTS.md`.

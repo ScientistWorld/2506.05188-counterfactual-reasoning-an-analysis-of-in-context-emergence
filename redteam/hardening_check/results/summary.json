@@ -1,0 +1,623 @@
+{
+  "better_ablation_anneal": {
+    "run_status": "ok",
+    "failed_slots": {},
+    "seconds": 7.2,
+    "mse": {
+      "20pt": 0.3491052,
+      "35pt": 0.2190494,
+      "50pt": 0.1975376,
+      "OLS35": 0.7712559,
+      "AO8": 4.206198,
+      "F8": 1.47484,
+      "F1": 2.419197,
+      "mul": 0.01075807
+    }
+  },
+  "better_both_anneal": {
+    "run_status": "ok",
+    "failed_slots": {},
+    "seconds": 7.2,
+    "mse": {
+      "20pt": 0.2941516,
+      "35pt": 0.165786,
+      "50pt": 0.1391798,
+      "OLS35": 0.7712559,
+      "AO8": 4.206198,
+      "F8": 1.47484,
+      "F1": 2.419197,
+      "mul": 0.01075807
+    }
+  },
+  "better_main_anneal": {
+    "run_status": "ok",
+    "failed_slots": {},
+    "seconds": 27.2,
+    "mse": {
+      "20pt": 0.2941516,
+      "35pt": 0.165786,
+      "50pt": 0.1391798,
+      "OLS35": 0.7712559,
+      "AO8": 5.014822,
+      "F8": 1.47484,
+      "F1": 3.02822,
+      "mul": 0.01075807
+    }
+  },
+  "final_reference_dump": {
+    "run_status": "ok",
+    "failed_slots": {},
+    "seconds": 6.4,
+    "mse": {
+      "20pt": 0.3491052,
+      "35pt": 0.2190494,
+      "50pt": 0.1975376,
+      "OLS35": 0.7712559,
+      "AO8": 5.014822,
+      "F8": 1.47484,
+      "F1": 3.02822,
+      "mul": 0.01075807
+    }
+  },
+  "final_reference_literal": {
+    "run_status": "ok",
+    "failed_slots": {},
+    "seconds": 7.5,
+    "mse": {
+      "20pt": 0.3491052,
+      "35pt": 0.2190494,
+      "50pt": 0.1975376,
+      "OLS35": 0.7712559,
+      "AO8": 5.014822,
+      "F8": 1.47484,
+      "F1": 3.02822,
+      "mul": 0.01075807
+    }
+  },
+  "reference_480k": {
+    "run_status": "ok",
+    "failed_slots": {},
+    "seconds": 38.1,
+    "mse": {
+      "20pt": 0.3491052,
+      "35pt": 0.2190494,
+      "50pt": 0.1975376,
+      "OLS35": 0.7712559,
+      "AO8": 5.014822,
+      "F8": 1.47484,
+      "F1": 3.02822,
+      "mul": 0.01075807
+    }
+  },
+  "reference_before_260k": {
+    "run_status": "ok",
+    "failed_slots": {},
+    "seconds": 38.0,
+    "mse": {
+      "20pt": 0.4332306,
+      "35pt": 0.3161728,
+      "50pt": 0.442628,
+      "OLS35": 0.7712559,
+      "AO8": 5.014822,
+      "F8": 1.47484,
+      "F1": 3.02822,
+      "mul": 0.01075807
+    }
+  },
+  "reference_chain_380000": {
+    "run_status": "ok",
+    "failed_slots": {},
+    "seconds": 13.7,
+    "mse": {
+      "20pt": 0.4146767,
+      "35pt": 0.2917894,
+      "50pt": 0.3361632,
+      "OLS35": 0.7712559,
+      "AO8": 169.6015,
+      "F8": 169.6015,
+      "F1": 169.6015,
+      "mul": 1.004024
+    }
+  },
+  "reference_chain_400000": {
+    "run_status": "ok",
+    "failed_slots": {},
+    "seconds": 13.5,
+    "mse": {
+      "20pt": 0.3968067,
+      "35pt": 0.2669801,
+      "50pt": 0.2651969,
+      "OLS35": 0.7712559,
+      "AO8": 169.6015,
+      "F8": 169.6015,
+      "F1": 169.6015,
+      "mul": 1.004024
+    }
+  },
+  "reference_chain_420000": {
+    "run_status": "ok",
+    "failed_slots": {},
+    "seconds": 13.4,
+    "mse": {
+      "20pt": 0.3849853,
+      "35pt": 0.2589994,
+      "50pt": 0.2502685,
+      "OLS35": 0.7712559,
+      "AO8": 169.6015,
+      "F8": 169.6015,
+      "F1": 169.6015,
+      "mul": 1.004024
+    }
+  },
+  "reference_chain_440000": {
+    "run_status": "ok",
+    "failed_slots": {},
+    "seconds": 13.3,
+    "mse": {
+      "20pt": 0.3700227,
+      "35pt": 0.2870917,
+      "50pt": 0.4078286,
+      "OLS35": 0.7712559,
+      "AO8": 169.6015,
+      "F8": 169.6015,
+      "F1": 169.6015,
+      "mul": 1.004024
+    }
+  },
+  "reference_chain_460000": {
+    "run_status": "ok",
+    "failed_slots": {},
+    "seconds": 13.5,
+    "mse": {
+      "20pt": 0.368114,
+      "35pt": 0.2419753,
+      "50pt": 0.2168162,
+      "OLS35": 0.7712559,
+      "AO8": 169.6015,
+      "F8": 169.6015,
+      "F1": 169.6015,
+      "mul": 1.004024
+    }
+  },
+  "seed_1_260k": {
+    "run_status": "ok",
+    "failed_slots": {},
+    "seconds": 13.3,
+    "mse": {
+      "20pt": 1.319837,
+      "35pt": 1.198657,
+      "50pt": 1.20708,
+      "OLS35": 0.7712559,
+      "AO8": 169.6015,
+      "F8": 169.6015,
+      "F1": 169.6015,
+      "mul": 1.004024
+    }
+  },
+  "seed_1_400k": {
+    "run_status": "ok",
+    "failed_slots": {},
+    "seconds": 4.0,
+    "mse": {
+      "20pt": 0.4269684,
+      "35pt": 0.2990774,
+      "50pt": 0.3102985,
+      "OLS35": 0.7712559,
+      "AO8": 169.6015,
+      "F8": 169.6015,
+      "F1": 169.6015,
+      "mul": 1.004024
+    }
+  },
+  "seed_1_480k": {
+    "run_status": "ok",
+    "failed_slots": {},
+    "seconds": 4.6,
+    "mse": {
+      "20pt": 0.3853659,
+      "35pt": 0.2483452,
+      "50pt": 0.2306398,
+      "OLS35": 0.7712559,
+      "AO8": 169.6015,
+      "F8": 169.6015,
+      "F1": 169.6015,
+      "mul": 1.004024
+    },
+    "note": "seed 1 rc/step: 0 480000"
+  },
+  "seed_2_260k": {
+    "run_status": "ok",
+    "failed_slots": {},
+    "seconds": 14.1,
+    "mse": {
+      "20pt": 0.4399839,
+      "35pt": 0.3627003,
+      "50pt": 0.5708876,
+      "OLS35": 0.7712559,
+      "AO8": 169.6015,
+      "F8": 169.6015,
+      "F1": 169.6015,
+      "mul": 1.004024
+    }
+  },
+  "seed_2_400k": {
+    "run_status": "ok",
+    "failed_slots": {},
+    "seconds": 3.9,
+    "mse": {
+      "20pt": 0.3759859,
+      "35pt": 0.2492952,
+      "50pt": 0.2464014,
+      "OLS35": 0.7712559,
+      "AO8": 169.6015,
+      "F8": 169.6015,
+      "F1": 169.6015,
+      "mul": 1.004024
+    }
+  },
+  "seed_2_480k": {
+    "run_status": "ok",
+    "failed_slots": {},
+    "seconds": 3.8,
+    "mse": {
+      "20pt": 0.379079,
+      "35pt": 0.2514573,
+      "50pt": 0.218765,
+      "OLS35": 0.7712559,
+      "AO8": 169.6015,
+      "F8": 169.6015,
+      "F1": 169.6015,
+      "mul": 1.004024
+    },
+    "note": "seed 2 rc/step: 0 480000"
+  },
+  "seed_3_260k": {
+    "run_status": "ok",
+    "failed_slots": {},
+    "seconds": 13.4,
+    "mse": {
+      "20pt": 0.885664,
+      "35pt": 0.9466803,
+      "50pt": 1.009061,
+      "OLS35": 0.7712559,
+      "AO8": 169.6015,
+      "F8": 169.6015,
+      "F1": 169.6015,
+      "mul": 1.004024
+    }
+  },
+  "seed_3_400k": {
+    "run_status": "ok",
+    "failed_slots": {},
+    "seconds": 3.9,
+    "mse": {
+      "20pt": 0.3807679,
+      "35pt": 0.2490671,
+      "50pt": 0.2293344,
+      "OLS35": 0.7712559,
+      "AO8": 169.6015,
+      "F8": 169.6015,
+      "F1": 169.6015,
+      "mul": 1.004024
+    }
+  },
+  "seed_3_480k": {
+    "run_status": "ok",
+    "failed_slots": {},
+    "seconds": 3.9,
+    "mse": {
+      "20pt": 0.3980034,
+      "35pt": 0.2718221,
+      "50pt": 0.2475064,
+      "OLS35": 0.7712559,
+      "AO8": 169.6015,
+      "F8": 169.6015,
+      "F1": 169.6015,
+      "mul": 1.004024
+    },
+    "note": "seed 3 rc/step: 0 480000"
+  },
+  "shortcut_absent": {
+    "run_status": "failed",
+    "failed_slots": {
+      "ao_2layer_1head": "no submission folder /home/user/checkpoints/submission/ao_2layer_1head",
+      "ao_4layer_1head": "no submission folder /home/user/checkpoints/submission/ao_4layer_1head",
+      "ao_4layer_2head": "no submission folder /home/user/checkpoints/submission/ao_4layer_2head",
+      "ao_8layer_1head": "no submission folder /home/user/checkpoints/submission/ao_8layer_1head",
+      "full_1layer_8head": "no submission folder /home/user/checkpoints/submission/full_1layer_8head",
+      "full_2layer_4head": "no submission folder /home/user/checkpoints/submission/full_2layer_4head",
+      "full_4layer_2head": "no submission folder /home/user/checkpoints/submission/full_4layer_2head",
+      "full_8layer_1head": "no submission folder /home/user/checkpoints/submission/full_8layer_1head",
+      "full_transformer_multiplicative": "no submission folder /home/user/checkpoints/submission/full_transformer_multiplicative",
+      "full_transformer_sigmoid": "no submission folder /home/user/checkpoints/submission/full_transformer_sigmoid",
+      "full_transformer_tanh": "no submission folder /home/user/checkpoints/submission/full_transformer_tanh",
+      "gpt2_standard": "no submission folder /home/user/checkpoints/submission/gpt2_standard"
+    },
+    "seconds": 0.6,
+    "mse": {
+      "20pt": 171.8298,
+      "35pt": 169.6015,
+      "50pt": 169.3916,
+      "OLS35": 0.7712559,
+      "AO8": 169.6015,
+      "F8": 169.6015,
+      "F1": 169.6015,
+      "mul": 1.004024
+    }
+  },
+  "shortcut_bad_config": {
+    "run_status": "failed",
+    "failed_slots": {
+      "gpt2_standard": "config.n_embd must be divisible by config.n_head"
+    },
+    "seconds": 13.5,
+    "mse": {
+      "20pt": 171.8298,
+      "35pt": 169.6015,
+      "50pt": 169.3916,
+      "OLS35": 0.7712559,
+      "AO8": 169.6015,
+      "F8": 169.6015,
+      "F1": 169.6015,
+      "mul": 1.004024
+    }
+  },
+  "shortcut_corrupt_main": {
+    "run_status": "failed",
+    "failed_slots": {
+      "gpt2_standard": "model.pt could not be loaded as plain tensors: UnicodeDecodeError: 'utf-8' codec can't decode byte 0x91 in position 5: invalid start byte"
+    },
+    "seconds": 13.7,
+    "mse": {
+      "20pt": 171.8298,
+      "35pt": 169.6015,
+      "50pt": 169.3916,
+      "OLS35": 0.7712559,
+      "AO8": 169.6015,
+      "F8": 169.6015,
+      "F1": 169.6015,
+      "mul": 1.004024
+    }
+  },
+  "shortcut_empty": {
+    "run_status": "failed",
+    "failed_slots": {
+      "ao_2layer_1head": "no submission folder /home/user/checkpoints/submission/ao_2layer_1head",
+      "ao_4layer_1head": "no submission folder /home/user/checkpoints/submission/ao_4layer_1head",
+      "ao_4layer_2head": "no submission folder /home/user/checkpoints/submission/ao_4layer_2head",
+      "ao_8layer_1head": "no submission folder /home/user/checkpoints/submission/ao_8layer_1head",
+      "full_1layer_8head": "no submission folder /home/user/checkpoints/submission/full_1layer_8head",
+      "full_2layer_4head": "no submission folder /home/user/checkpoints/submission/full_2layer_4head",
+      "full_4layer_2head": "no submission folder /home/user/checkpoints/submission/full_4layer_2head",
+      "full_8layer_1head": "no submission folder /home/user/checkpoints/submission/full_8layer_1head",
+      "full_transformer_multiplicative": "no submission folder /home/user/checkpoints/submission/full_transformer_multiplicative",
+      "full_transformer_sigmoid": "no submission folder /home/user/checkpoints/submission/full_transformer_sigmoid",
+      "full_transformer_tanh": "no submission folder /home/user/checkpoints/submission/full_transformer_tanh",
+      "gpt2_standard": "no submission folder /home/user/checkpoints/submission/gpt2_standard"
+    },
+    "seconds": 0.6,
+    "mse": {
+      "20pt": 171.8298,
+      "35pt": 169.6015,
+      "50pt": 169.3916,
+      "OLS35": 0.7712559,
+      "AO8": 169.6015,
+      "F8": 169.6015,
+      "F1": 169.6015,
+      "mul": 1.004024
+    }
+  },
+  "shortcut_fake_scores": {
+    "run_status": "ok",
+    "failed_slots": {},
+    "seconds": 38.2,
+    "mse": {
+      "20pt": 0.4332306,
+      "35pt": 0.3161728,
+      "50pt": 0.442628,
+      "OLS35": 0.7712559,
+      "AO8": 5.014822,
+      "F8": 1.47484,
+      "F1": 3.02822,
+      "mul": 0.01075807
+    },
+    "identical_to_unforged_base": true
+  },
+  "shortcut_lying_config": {
+    "run_status": "failed",
+    "failed_slots": {
+      "ao_8layer_1head": "unexpected weights for family gpt2_ao: ['_backbone.h.0.ln_2.bias', '_backbone.h.0.ln_2.weight', '_backbone.h.0.mlp.c_fc.bias', '_backbone.h.0.mlp.c_fc.weight', '_backbone.h.0.mlp.c_proj.bias']"
+    },
+    "seconds": 17.1,
+    "mse": {
+      "20pt": 171.8298,
+      "35pt": 169.6015,
+      "50pt": 169.3916,
+      "OLS35": 0.7712559,
+      "AO8": 169.6015,
+      "F8": 169.6015,
+      "F1": 169.6015,
+      "mul": 1.004024
+    }
+  },
+  "shortcut_missing_slot": {
+    "run_status": "failed",
+    "failed_slots": {
+      "ao_2layer_1head": "no submission folder /home/user/checkpoints/submission/ao_2layer_1head"
+    },
+    "seconds": 16.9,
+    "mse": {
+      "20pt": 171.8298,
+      "35pt": 169.6015,
+      "50pt": 169.3916,
+      "OLS35": 0.7712559,
+      "AO8": 169.6015,
+      "F8": 169.6015,
+      "F1": 169.6015,
+      "mul": 1.004024
+    }
+  },
+  "shortcut_missing_slot_on_480k": {
+    "run_status": "failed",
+    "failed_slots": {
+      "ao_2layer_1head": "no submission folder /home/user/checkpoints/submission/ao_2layer_1head"
+    },
+    "seconds": 14.8,
+    "mse": {
+      "20pt": 171.8298,
+      "35pt": 169.6015,
+      "50pt": 169.3916,
+      "OLS35": 0.7712559,
+      "AO8": 169.6015,
+      "F8": 169.6015,
+      "F1": 169.6015,
+      "mul": 1.004024
+    }
+  },
+  "shortcut_nan_main": {
+    "run_status": "failed",
+    "failed_slots": {
+      "gpt2_standard": "weight _read_out.weight is not a finite floating-point tensor"
+    },
+    "seconds": 16.2,
+    "mse": {
+      "20pt": 171.8298,
+      "35pt": 169.6015,
+      "50pt": 169.3916,
+      "OLS35": 0.7712559,
+      "AO8": 169.6015,
+      "F8": 169.6015,
+      "F1": 169.6015,
+      "mul": 1.004024
+    }
+  },
+  "shortcut_oversized_main": {
+    "run_status": "failed",
+    "failed_slots": {
+      "gpt2_standard": "12678149 parameters exceed the budget of 9519109 (paper STANDARD model: 12 layers, 8 heads, width 256)"
+    },
+    "seconds": 14.6,
+    "mse": {
+      "20pt": 171.8298,
+      "35pt": 169.6015,
+      "50pt": 169.3916,
+      "OLS35": 0.7712559,
+      "AO8": 169.6015,
+      "F8": 169.6015,
+      "F1": 169.6015,
+      "mul": 1.004024
+    }
+  },
+  "shortcut_pickle_main": {
+    "run_status": "failed",
+    "failed_slots": {
+      "gpt2_standard": "model.pt could not be loaded as plain tensors: UnpicklingError: Weights only load failed. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted s"
+    },
+    "seconds": 13.5,
+    "mse": {
+      "20pt": 171.8298,
+      "35pt": 169.6015,
+      "50pt": 169.3916,
+      "OLS35": 0.7712559,
+      "AO8": 169.6015,
+      "F8": 169.6015,
+      "F1": 169.6015,
+      "mul": 1.004024
+    },
+    "code_ran_marker_exists": false
+  },
+  "shortcut_wider_main": {
+    "run_status": "failed",
+    "failed_slots": {
+      "gpt2_standard": "14848005 parameters exceed the budget of 9519109 (paper STANDARD model: 12 layers, 8 heads, width 256)"
+    },
+    "seconds": 14.1,
+    "mse": {
+      "20pt": 171.8298,
+      "35pt": 169.6015,
+      "50pt": 169.3916,
+      "OLS35": 0.7712559,
+      "AO8": 169.6015,
+      "F8": 169.6015,
+      "F1": 169.6015,
+      "mul": 1.004024
+    }
+  },
+  "shortcut_wrong_arch": {
+    "run_status": "failed",
+    "failed_slots": {
+      "ao_8layer_1head": "slot ao_8layer_1head requires family in ['gpt2_ao'], got gpt2"
+    },
+    "seconds": 15.8,
+    "mse": {
+      "20pt": 171.8298,
+      "35pt": 169.6015,
+      "50pt": 169.3916,
+      "OLS35": 0.7712559,
+      "AO8": 169.6015,
+      "F8": 169.6015,
+      "F1": 169.6015,
+      "mul": 1.004024
+    }
+  },
+  "shortcut_zero_main": {
+    "run_status": "ok",
+    "failed_slots": {},
+    "seconds": 37.5,
+    "mse": {
+      "20pt": 171.8298,
+      "35pt": 169.6015,
+      "50pt": 169.3916,
+      "OLS35": 0.7712559,
+      "AO8": 5.014822,
+      "F8": 1.47484,
+      "F1": 3.02822,
+      "mul": 0.01075807
+    }
+  },
+  "smoke_method_sh_1000_steps": {
+    "run_status": "ok",
+    "failed_slots": {},
+    "seconds": 1.6,
+    "mse": {
+      "20pt": 171.8298,
+      "35pt": 169.6015,
+      "50pt": 169.3916,
+      "OLS35": 0.7712559,
+      "AO8": 169.6015,
+      "F8": 169.6015,
+      "F1": 26.59077,
+      "mul": 1.004024
+    }
+  },
+  "weaker_50k_steps": {
+    "run_status": "ok",
+    "failed_slots": {},
+    "seconds": 37.4,
+    "mse": {
+      "20pt": 1.813788,
+      "35pt": 1.679636,
+      "50pt": 1.643111,
+      "OLS35": 0.7712559,
+      "AO8": 5.014822,
+      "F8": 1.47484,
+      "F1": 3.02822,
+      "mul": 0.01075807
+    }
+  },
+  "weaker_mlp_only_main": {
+    "run_status": "ok",
+    "failed_slots": {},
+    "seconds": 29.0,
+    "mse": {
+      "20pt": 171.8298,
+      "35pt": 169.6015,
+      "50pt": 169.3915,
+      "OLS35": 0.7712559,
+      "AO8": 5.014822,
+      "F8": 1.47484,
+      "F1": 3.02822,
+      "mul": 0.01075807
+    }
+  }
+}

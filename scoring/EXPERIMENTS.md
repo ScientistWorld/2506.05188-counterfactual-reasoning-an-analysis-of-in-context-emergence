@@ -1,27 +1,40 @@
 # Experiment Overview
 
-This file describes the currently scored experiments at a task level and intentionally avoids prescribing any model design.
+What each scored experiment is meant to establish. The measurement, the slots
+and their constraints are in `briefing/evaluation.md`; nothing here prescribes
+how a model should be built or trained.
 
-## counterfactual_regression_main
+## counterfactual_regression_main (weight 0.40)
 
-Establishes whether a model can solve the benchmark’s main counterfactual prediction task on held-out linear-regression prompts. This is the core experiment used to judge whether the paper’s central claim holds at all.
+The central question: can a model that only sees a prompt of factual
+observations predict counterfactual outcomes for a prompt-specific causal
+mechanism, at 35 examples? It is judged against two fixed comparison points on
+the same prompts - ignoring the prompt (constant) and per-prompt least squares
+- and the Bayes-optimal error is the floor.
 
-## counterfactual_regression_20pt
+## counterfactual_regression_20pt (weight 0.10)
 
-Tests the same counterfactual prediction task with fewer factual examples in the prompt. This setting checks whether performance degrades gracefully when the prompt gives the evaluator less evidence about the latent relationship.
+The same model with less evidence (20 examples): does counterfactual
+prediction degrade gracefully when the mechanism is harder to pin down?
 
-## counterfactual_regression_50pt
+## counterfactual_regression_50pt (weight 0.10)
 
-Tests the same counterfactual prediction task with more factual examples in the prompt. This setting checks whether additional context continues to improve held-out counterfactual prediction.
+The same model with more evidence (50 examples): does it keep exploiting
+additional context rather than saturating?
 
-## attention_ablation
+## attention_ablation (weight 0.15)
 
-Compares constrained candidate classes on the same counterfactual prediction task. The experiment tests whether restricting how a candidate can combine information across the prompt harms prediction accuracy, with lower MSE indicating better counterfactual prediction.
+Whether counterfactual prediction survives in constrained model classes of the
+paper's ablation (three fixed classes of decreasing depth); a better training
+procedure for those classes scores higher.
 
-## depth_comparison
+## depth_comparison (weight 0.15)
 
-Compares candidate classes with different processing budgets on the same counterfactual prediction task. The experiment tests whether more multi-step computation improves held-out counterfactual prediction under otherwise comparable conditions.
+How prediction quality depends on depth at a fixed width, across five fixed
+classes with different depth / parallelism trade-offs.
 
-## nonlinear_extensions
+## nonlinear_extensions (weight 0.10)
 
-Tests held-out counterfactual prediction when the target relationship is nonlinear rather than linear. This experiment checks whether the benchmark method generalizes beyond the simplest structural equations while keeping the same lower-is-better MSE metric.
+Whether counterfactual prediction carries over to non-additive mechanisms
+(tanh and sigmoid of the linear mechanism, and multiplicative noise), each
+judged against ignoring the prompt.

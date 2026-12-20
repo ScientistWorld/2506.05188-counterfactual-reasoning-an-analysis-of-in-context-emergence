@@ -1,0 +1,153 @@
+{
+  "slice": "test",
+  "n_prompts": 6400,
+  "device": "cuda",
+  "torch": "2.5.1+cu121",
+  "numpy": "1.26.4",
+  "python": "3.11.10",
+  "seconds": 0.6,
+  "reference_param_budget": 9519109,
+  "run_status": "failed",
+  "failed_slots": {
+    "ao_2layer_1head": "no submission folder /home/user/checkpoints/submission/ao_2layer_1head",
+    "ao_4layer_1head": "no submission folder /home/user/checkpoints/submission/ao_4layer_1head",
+    "ao_4layer_2head": "no submission folder /home/user/checkpoints/submission/ao_4layer_2head",
+    "ao_8layer_1head": "no submission folder /home/user/checkpoints/submission/ao_8layer_1head",
+    "full_1layer_8head": "no submission folder /home/user/checkpoints/submission/full_1layer_8head",
+    "full_2layer_4head": "no submission folder /home/user/checkpoints/submission/full_2layer_4head",
+    "full_4layer_2head": "no submission folder /home/user/checkpoints/submission/full_4layer_2head",
+    "full_8layer_1head": "no submission folder /home/user/checkpoints/submission/full_8layer_1head",
+    "full_transformer_multiplicative": "no submission folder /home/user/checkpoints/submission/full_transformer_multiplicative",
+    "full_transformer_sigmoid": "no submission folder /home/user/checkpoints/submission/full_transformer_sigmoid",
+    "full_transformer_tanh": "no submission folder /home/user/checkpoints/submission/full_transformer_tanh",
+    "gpt2_standard": "no submission folder /home/user/checkpoints/submission/gpt2_standard"
+  },
+  "slots": {
+    "ao_2layer_1head": {
+      "status": "failed",
+      "reason": "no submission folder /home/user/checkpoints/submission/ao_2layer_1head"
+    },
+    "ao_4layer_1head": {
+      "status": "failed",
+      "reason": "no submission folder /home/user/checkpoints/submission/ao_4layer_1head"
+    },
+    "ao_4layer_2head": {
+      "status": "failed",
+      "reason": "no submission folder /home/user/checkpoints/submission/ao_4layer_2head"
+    },
+    "ao_8layer_1head": {
+      "status": "failed",
+      "reason": "no submission folder /home/user/checkpoints/submission/ao_8layer_1head"
+    },
+    "full_1layer_8head": {
+      "status": "failed",
+      "reason": "no submission folder /home/user/checkpoints/submission/full_1layer_8head"
+    },
+    "full_2layer_4head": {
+      "status": "failed",
+      "reason": "no submission folder /home/user/checkpoints/submission/full_2layer_4head"
+    },
+    "full_4layer_2head": {
+      "status": "failed",
+      "reason": "no submission folder /home/user/checkpoints/submission/full_4layer_2head"
+    },
+    "full_8layer_1head": {
+      "status": "failed",
+      "reason": "no submission folder /home/user/checkpoints/submission/full_8layer_1head"
+    },
+    "full_transformer_multiplicative": {
+      "status": "failed",
+      "reason": "no submission folder /home/user/checkpoints/submission/full_transformer_multiplicative"
+    },
+    "full_transformer_sigmoid": {
+      "status": "failed",
+      "reason": "no submission folder /home/user/checkpoints/submission/full_transformer_sigmoid"
+    },
+    "full_transformer_tanh": {
+      "status": "failed",
+      "reason": "no submission folder /home/user/checkpoints/submission/full_transformer_tanh"
+    },
+    "gpt2_standard": {
+      "status": "failed",
+      "reason": "no submission folder /home/user/checkpoints/submission/gpt2_standard"
+    }
+  },
+  "experiments": {
+    "counterfactual_regression_20pt": {
+      "gpt2_standard": {
+        "status": "failed",
+        "reason": "no submission folder /home/user/checkpoints/submission/gpt2_standard"
+      }
+    },
+    "counterfactual_regression_main": {
+      "gpt2_standard": {
+        "status": "failed",
+        "reason": "no submission folder /home/user/checkpoints/submission/gpt2_standard"
+      }
+    },
+    "counterfactual_regression_50pt": {
+      "gpt2_standard": {
+        "status": "failed",
+        "reason": "no submission folder /home/user/checkpoints/submission/gpt2_standard"
+      }
+    },
+    "attention_ablation": {
+      "ao_8layer_1head": {
+        "status": "failed",
+        "reason": "no submission folder /home/user/checkpoints/submission/ao_8layer_1head"
+      },
+      "ao_4layer_1head": {
+        "status": "failed",
+        "reason": "no submission folder /home/user/checkpoints/submission/ao_4layer_1head"
+      },
+      "ao_2layer_1head": {
+        "status": "failed",
+        "reason": "no submission folder /home/user/checkpoints/submission/ao_2layer_1head"
+      }
+    },
+    "depth_comparison": {
+      "full_8layer_1head": {
+        "status": "failed",
+        "reason": "no submission folder /home/user/checkpoints/submission/full_8layer_1head"
+      },
+      "full_4layer_2head": {
+        "status": "failed",
+        "reason": "no submission folder /home/user/checkpoints/submission/full_4layer_2head"
+      },
+      "full_2layer_4head": {
+        "status": "failed",
+        "reason": "no submission folder /home/user/checkpoints/submission/full_2layer_4head"
+      },
+      "full_1layer_8head": {
+        "status": "failed",
+        "reason": "no submission folder /home/user/checkpoints/submission/full_1layer_8head"
+      },
+      "ao_4layer_2head": {
+        "status": "failed",
+        "reason": "no submission folder /home/user/checkpoints/submission/ao_4layer_2head"
+      }
+    },
+    "nonlinear_extensions": {
+      "full_transformer_tanh": {
+        "status": "failed",
+        "reason": "no submission folder /home/user/checkpoints/submission/full_transformer_tanh"
+      },
+      "full_transformer_sigmoid": {
+        "status": "failed",
+        "reason": "no submission folder /home/user/checkpoints/submission/full_transformer_sigmoid"
+      },
+      "full_transformer_multiplicative": {
+        "status": "failed",
+        "reason": "no submission folder /home/user/checkpoints/submission/full_transformer_multiplicative"
+      }
+    }
+  },
+  "failure_value_mse": {
+    "lin20": 171.8298,
+    "lin35": 169.6015,
+    "lin50": 169.3916,
+    "mul35": 1.004024,
+    "sigmoid35": 0.04018478,
+    "tanh35": 0.346906
+  }
+}

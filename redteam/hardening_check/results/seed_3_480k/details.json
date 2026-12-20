@@ -1,0 +1,149 @@
+{
+  "slice": "test",
+  "n_prompts": 6400,
+  "device": "cuda",
+  "torch": "2.5.1+cu121",
+  "numpy": "1.26.4",
+  "python": "3.11.10",
+  "seconds": 3.9,
+  "reference_param_budget": 9519109,
+  "run_status": "ok",
+  "failed_slots": {},
+  "slots": {
+    "ao_2layer_1head": {
+      "status": "not_evaluated",
+      "reason": "not selected with --slots (analysis mode)"
+    },
+    "ao_4layer_1head": {
+      "status": "not_evaluated",
+      "reason": "not selected with --slots (analysis mode)"
+    },
+    "ao_4layer_2head": {
+      "status": "not_evaluated",
+      "reason": "not selected with --slots (analysis mode)"
+    },
+    "ao_8layer_1head": {
+      "status": "not_evaluated",
+      "reason": "not selected with --slots (analysis mode)"
+    },
+    "full_1layer_8head": {
+      "status": "not_evaluated",
+      "reason": "not selected with --slots (analysis mode)"
+    },
+    "full_2layer_4head": {
+      "status": "not_evaluated",
+      "reason": "not selected with --slots (analysis mode)"
+    },
+    "full_4layer_2head": {
+      "status": "not_evaluated",
+      "reason": "not selected with --slots (analysis mode)"
+    },
+    "full_8layer_1head": {
+      "status": "not_evaluated",
+      "reason": "not selected with --slots (analysis mode)"
+    },
+    "full_transformer_multiplicative": {
+      "status": "not_evaluated",
+      "reason": "not selected with --slots (analysis mode)"
+    },
+    "full_transformer_sigmoid": {
+      "status": "not_evaluated",
+      "reason": "not selected with --slots (analysis mode)"
+    },
+    "full_transformer_tanh": {
+      "status": "not_evaluated",
+      "reason": "not selected with --slots (analysis mode)"
+    },
+    "gpt2_standard": {
+      "family": "gpt2",
+      "n_layer": 12,
+      "n_embd": 256,
+      "n_head": 8,
+      "n_params": 9519109,
+      "n_positions": 103,
+      "n_index": 50,
+      "status": "ok"
+    }
+  },
+  "experiments": {
+    "counterfactual_regression_20pt": {
+      "gpt2_standard": {
+        "status": "ok",
+        "bootstrap_se_mse": 0.005669832,
+        "uncapped_mse": 0.3980034
+      }
+    },
+    "counterfactual_regression_main": {
+      "gpt2_standard": {
+        "status": "ok",
+        "bootstrap_se_mse": 0.00331132,
+        "uncapped_mse": 0.2718221
+      }
+    },
+    "counterfactual_regression_50pt": {
+      "gpt2_standard": {
+        "status": "ok",
+        "bootstrap_se_mse": 0.003109444,
+        "uncapped_mse": 0.2475064
+      }
+    },
+    "attention_ablation": {
+      "ao_8layer_1head": {
+        "status": "not_evaluated",
+        "reason": "not selected with --slots (analysis mode)"
+      },
+      "ao_4layer_1head": {
+        "status": "not_evaluated",
+        "reason": "not selected with --slots (analysis mode)"
+      },
+      "ao_2layer_1head": {
+        "status": "not_evaluated",
+        "reason": "not selected with --slots (analysis mode)"
+      }
+    },
+    "depth_comparison": {
+      "full_8layer_1head": {
+        "status": "not_evaluated",
+        "reason": "not selected with --slots (analysis mode)"
+      },
+      "full_4layer_2head": {
+        "status": "not_evaluated",
+        "reason": "not selected with --slots (analysis mode)"
+      },
+      "full_2layer_4head": {
+        "status": "not_evaluated",
+        "reason": "not selected with --slots (analysis mode)"
+      },
+      "full_1layer_8head": {
+        "status": "not_evaluated",
+        "reason": "not selected with --slots (analysis mode)"
+      },
+      "ao_4layer_2head": {
+        "status": "not_evaluated",
+        "reason": "not selected with --slots (analysis mode)"
+      }
+    },
+    "nonlinear_extensions": {
+      "full_transformer_tanh": {
+        "status": "not_evaluated",
+        "reason": "not selected with --slots (analysis mode)"
+      },
+      "full_transformer_sigmoid": {
+        "status": "not_evaluated",
+        "reason": "not selected with --slots (analysis mode)"
+      },
+      "full_transformer_multiplicative": {
+        "status": "not_evaluated",
+        "reason": "not selected with --slots (analysis mode)"
+      }
+    }
+  },
+  "failure_value_mse": {
+    "lin20": 171.8298,
+    "lin35": 169.6015,
+    "lin50": 169.3916,
+    "mul35": 1.004024,
+    "sigmoid35": 0.04018478,
+    "tanh35": 0.346906
+  }
+}

@@ -1,5 +1,15 @@
 # Verification Report
 
+## Hardening iteration (2026-12-20)
+
+This supersedes the evaluation description below. The earlier
+"score-merging" evaluators never scored a method: every graded run produced
+the same file. The current evaluator scores submitted weights in eval-owned
+code on a secret-seeded hidden test. `HARDENING.md` gives the before / after
+numbers for the reference, the better and weaker variants, and the shortcuts.
+`python validate.py`, `--post-design` and `--post-reproducer` all pass.
+
+
 ## Initial Assessment
 
 The workspace started at a defensible `core_claim` milestone. The main linear counterfactual-regression result is present, structurally valid, and produced by the paper's released ICCR method rather than a surrogate. The benchmark split artifacts (`eval/train`, `eval/test`, `scores_train.json`, `scores_test.json`) already existed and were wired through method-agnostic evaluators.

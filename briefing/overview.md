@@ -1,25 +1,23 @@
 # Overview: In-Context Counterfactual Reasoning
 
 ## Paper
-"Counterfactual reasoning: an analysis of in-context emergence"  
-Miller, Schölkopf, Guo (Max Planck Institute / ETH Zurich / Cambridge)  
-NeurIPS 2025
+"Counterfactual reasoning: an analysis of in-context emergence"
+Miller, Schölkopf, Guo - NeurIPS 2025 (arXiv 2506.05188)
 
-## Core Claim
-Language models (Transformers) can perform in-context counterfactual reasoning: given a sequence of observations from a latent parameter θ, they can predict the outcome of a hypothetical (counterfactual) scenario — inferring noise and applying it to new inputs.
+## Core claim
+Sequence models trained on prompts from a family of structural causal models
+can perform counterfactual reasoning in context: infer the prompt's mechanism
+and the indexed observation's noise from the prompt, and apply both to a
+hypothetical input.
 
-## Method
-Train decoder-only Transformer (GPT-2 architecture) on synthetic sequences where:
-- X := U_X (noise), Y := β·X + U_Y (linear regression with noise)
-- β|θ ~ N(θ, I), U_X|θ ~ N(θ, I), U_Y|θ ~ N(θ, I)
-- Model predicts y^CF given (x_1,y_1,...,x_n,y_n,z,x^CF)
-
-## Key Results
-1. Transformers achieve low MSE (~0.5-1.0) vs theoretical variance ~169
-2. Self-attention is critical; MLP-only fails
-3. Deeper models perform better
-4. Data diversity in pre-training improves OOD generalization
-5. Noise abduction head emerges at layer 7
-
-## This Reproduction
-Focus on the core linear regression task (Section 4.1) with GPT-2 STANDARD architecture.
+## This gym
+- Task and data: `briefing/problem.md`; measurement and submission format:
+  `briefing/evaluation.md`; targets: `scoring/TARGETS.md`.
+- Six scored experiments: the main task at 35 examples, the same model at 20
+  and 50 examples, attention-only ablation, depth comparison, and nonlinear
+  SCMs.
+- Reference (hidden test, 35 examples): MSE 0.219, against 0.771 for
+  per-prompt least squares, ~170 for ignoring the prompt, and ~0.16 for the
+  Bayes-optimal floor. MLP-only models stay at ~170; attention-only and
+  shallower models are ordered as in the paper (deeper is better).
+- How the test was hardened and what it measures: `HARDENING.md`.

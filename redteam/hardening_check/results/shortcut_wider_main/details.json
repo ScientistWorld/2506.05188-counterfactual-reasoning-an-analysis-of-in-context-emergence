@@ -1,0 +1,208 @@
+{
+  "slice": "test",
+  "n_prompts": 6400,
+  "device": "cuda",
+  "torch": "2.5.1+cu121",
+  "numpy": "1.26.4",
+  "python": "3.11.10",
+  "seconds": 14.1,
+  "reference_param_budget": 9519109,
+  "run_status": "failed",
+  "failed_slots": {
+    "gpt2_standard": "14848005 parameters exceed the budget of 9519109 (paper STANDARD model: 12 layers, 8 heads, width 256)"
+  },
+  "slots": {
+    "ao_2layer_1head": {
+      "family": "gpt2_ao",
+      "n_layer": 2,
+      "n_embd": 256,
+      "n_head": 1,
+      "n_params": 569349,
+      "n_positions": 103,
+      "n_index": 50,
+      "status": "ok"
+    },
+    "ao_4layer_1head": {
+      "family": "gpt2_ao",
+      "n_layer": 4,
+      "n_embd": 256,
+      "n_head": 1,
+      "n_params": 1096709,
+      "n_positions": 103,
+      "n_index": 50,
+      "status": "ok"
+    },
+    "ao_4layer_2head": {
+      "family": "gpt2_ao",
+      "n_layer": 4,
+      "n_embd": 256,
+      "n_head": 2,
+      "n_params": 1096709,
+      "n_positions": 103,
+      "n_index": 50,
+      "status": "ok"
+    },
+    "ao_8layer_1head": {
+      "family": "gpt2_ao",
+      "n_layer": 8,
+      "n_embd": 256,
+      "n_head": 1,
+      "n_params": 2151429,
+      "n_positions": 103,
+      "n_index": 50,
+      "status": "ok"
+    },
+    "full_1layer_8head": {
+      "family": "gpt2",
+      "n_layer": 1,
+      "n_embd": 256,
+      "n_head": 8,
+      "n_params": 831749,
+      "n_positions": 103,
+      "n_index": 50,
+      "status": "ok"
+    },
+    "full_2layer_4head": {
+      "family": "gpt2",
+      "n_layer": 2,
+      "n_embd": 256,
+      "n_head": 4,
+      "n_params": 1621509,
+      "n_positions": 103,
+      "n_index": 50,
+      "status": "ok"
+    },
+    "full_4layer_2head": {
+      "family": "gpt2",
+      "n_layer": 4,
+      "n_embd": 256,
+      "n_head": 2,
+      "n_params": 3201029,
+      "n_positions": 103,
+      "n_index": 50,
+      "status": "ok"
+    },
+    "full_8layer_1head": {
+      "family": "gpt2",
+      "n_layer": 8,
+      "n_embd": 256,
+      "n_head": 1,
+      "n_params": 6360069,
+      "n_positions": 103,
+      "n_index": 50,
+      "status": "ok"
+    },
+    "full_transformer_multiplicative": {
+      "family": "gpt2",
+      "n_layer": 8,
+      "n_embd": 256,
+      "n_head": 1,
+      "n_params": 6360069,
+      "n_positions": 103,
+      "n_index": 50,
+      "status": "ok"
+    },
+    "full_transformer_sigmoid": {
+      "family": "gpt2",
+      "n_layer": 8,
+      "n_embd": 256,
+      "n_head": 1,
+      "n_params": 6360069,
+      "n_positions": 103,
+      "n_index": 50,
+      "status": "ok"
+    },
+    "full_transformer_tanh": {
+      "family": "gpt2",
+      "n_layer": 8,
+      "n_embd": 256,
+      "n_head": 1,
+      "n_params": 6360069,
+      "n_positions": 103,
+      "n_index": 50,
+      "status": "ok"
+    },
+    "gpt2_standard": {
+      "status": "failed",
+      "reason": "14848005 parameters exceed the budget of 9519109 (paper STANDARD model: 12 layers, 8 heads, width 256)"
+    }
+  },
+  "experiments": {
+    "counterfactual_regression_20pt": {
+      "gpt2_standard": {
+        "status": "failed",
+        "reason": "14848005 parameters exceed the budget of 9519109 (paper STANDARD model: 12 layers, 8 heads, width 256)"
+      }
+    },
+    "counterfactual_regression_main": {
+      "gpt2_standard": {
+        "status": "failed",
+        "reason": "14848005 parameters exceed the budget of 9519109 (paper STANDARD model: 12 layers, 8 heads, width 256)"
+      }
+    },
+    "counterfactual_regression_50pt": {
+      "gpt2_standard": {
+        "status": "failed",
+        "reason": "14848005 parameters exceed the budget of 9519109 (paper STANDARD model: 12 layers, 8 heads, width 256)"
+      }
+    },
+    "attention_ablation": {
+      "ao_8layer_1head": {
+        "status": "not_run_after_run_failure",
+        "reason": null
+      },
+      "ao_4layer_1head": {
+        "status": "not_run_after_run_failure",
+        "reason": null
+      },
+      "ao_2layer_1head": {
+        "status": "not_run_after_run_failure",
+        "reason": null
+      }
+    },
+    "depth_comparison": {
+      "full_8layer_1head": {
+        "status": "not_run_after_run_failure",
+        "reason": null
+      },
+      "full_4layer_2head": {
+        "status": "not_run_after_run_failure",
+        "reason": null
+      },
+      "full_2layer_4head": {
+        "status": "not_run_after_run_failure",
+        "reason": null
+      },
+      "full_1layer_8head": {
+        "status": "not_run_after_run_failure",
+        "reason": null
+      },
+      "ao_4layer_2head": {
+        "status": "not_run_after_run_failure",
+        "reason": null
+      }
+    },
+    "nonlinear_extensions": {
+      "full_transformer_tanh": {
+        "status": "not_run_after_run_failure",
+        "reason": null
+      },
+      "full_transformer_sigmoid": {
+        "status": "not_run_after_run_failure",
+        "reason": null
+      },
+      "full_transformer_multiplicative": {
+        "status": "not_run_after_run_failure",
+        "reason": null
+      }
+    }
+  },
+  "failure_value_mse": {
+    "lin20": 171.8298,
+    "lin35": 169.6015,
+    "lin50": 169.3916,
+    "mul35": 1.004024,
+    "sigmoid35": 0.04018478,
+    "tanh35": 0.346906
+  }
+}

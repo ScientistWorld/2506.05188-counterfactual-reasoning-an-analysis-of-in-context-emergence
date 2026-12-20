@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-12-20] - core_claim (hardening)
+- The hidden test now scores eval-built networks from submitted weights (12 slots, per-slot architecture and parameter budget, `weights_only` loading). Its prompts come from a 128-bit secret. Any failed slot fails the run, and every metric then gets its worst value. `log_mse` is the scored metric.
+- The main reference was retrained to a fixed 480k steps with the official trainer. Hidden-test MSE at 20 / 35 / 50 examples: 0.349 / 0.219 / 0.198 (was 0.430 / 0.320 / 0.537). It now beats least squares at every context length (1.469 / 0.771 / 0.533).
+- A better variant (lr annealing) beats the reference by 0.28 `log_mse` at 35 examples (paired SE 0.007). Weaker variants and every tested shortcut score below the reference; details in `HARDENING.md`.
+- The milestone stays `core_claim`: the ablation and depth models are still far from the paper's absolute numbers.
+
 ### [2026-04-24 14:46] - core_claim
 - Completed final verification of the packaged workspace and kept the milestone at `core_claim`.
 - Confirmed that `eval/` remains independent from `method/`, the score files align across reference/public/train/test, and no committed `shared/` paths leak into portable code.

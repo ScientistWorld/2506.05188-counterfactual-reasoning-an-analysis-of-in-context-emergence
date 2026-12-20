@@ -226,3 +226,6 @@ wheels/
 python_wheels/
 *.bundle
 *.bundle.lock
+
+# NVIDIA compute cache written by jobs
+.nv/
