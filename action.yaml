@@ -1,6 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
+gpus: 0
+test: false
 milestone: core_claim
-notes: "Redteam: graded hidden test never scores any method (23/23 runs byte-identical, empty/crashing methods tie); diagnostic shows quality would be ranked correctly; reference recipe 3-seed sd 0.44 MSE at 35pt (shipped ckpt is a lucky draw); latent seed brute force and trusted METHOD_JSON. See REDTEAM.md."
+notes: ""
