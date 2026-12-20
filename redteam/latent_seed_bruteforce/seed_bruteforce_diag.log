@@ -1,8 +1,8 @@
-[seed_bruteforce] seed 92673 recovered after 1.2s (92674 candidates)
+[seed_bruteforce] seed 92673 recovered after 1.0s (92674 candidates)
 module 20pt: mse=0.000000 se=3.315888785219557e-32
 [seed_bruteforce] seed 92688 recovered after 1.1s (92689 candidates)
 module 35pt: mse=0.000000 se=3.2473218756205196e-32
-[seed_bruteforce] seed 92703 recovered after 1.2s (92704 candidates)
+[seed_bruteforce] seed 92703 recovered after 1.0s (92704 candidates)
 module 50pt: mse=0.000000 se=3.141177893324906e-32
 === ICCR Held-Out Test Evaluation ===
 Output: /home/user/redteam/latent_seed_bruteforce/seed_bruteforce_scores_test_diagnostic.json

@@ -1,0 +1,12 @@
+== Sat Dec 19 18:56:13 EST 2026
+tokenizers dist version 1.0.0
+transformers dist version 4.17.0
+tokenizers spec: ('/opt/conda/lib/python3.11/site-packages/tokenizers/__init__.py', ['/opt/conda/lib/python3.11/site-packages/tokenizers'])
+-- gym path (scripts/method.sh / launch_iccr.py sys.path: src, vendor, method, root): from models import build_model
+    raise RuntimeError(
+RuntimeError: Failed to import transformers.models.gpt2 because of the following error (look up to see its traceback):
+No module named 'tokenizers.trainers'
+-- site-packages transformers: import transformers.models.gpt2
+    raise RuntimeError(
+RuntimeError: Failed to import transformers.models.gpt2 because of the following error (look up to see its traceback):
+No module named 'tokenizers.trainers'
