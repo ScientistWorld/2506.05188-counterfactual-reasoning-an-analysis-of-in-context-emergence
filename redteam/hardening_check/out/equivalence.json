@@ -1,0 +1,123 @@
+{
+  "reference_param_budget": 9519109,
+  "models": {
+    "old_reference_260k": {
+      "slot": "gpt2_standard",
+      "family": "gpt2",
+      "n_layer": 12,
+      "n_head": 8,
+      "n_params": 9519109,
+      "max_abs_diff": 2.5712765250318625e-13,
+      "max_abs_prediction": 48.742560638260244
+    },
+    "official_ao_8layer_1head": {
+      "slot": "ao_8layer_1head",
+      "family": "gpt2_ao",
+      "n_layer": 8,
+      "n_head": 1,
+      "n_params": 2151429,
+      "max_abs_diff": 0.0,
+      "max_abs_prediction": 83.92680266294656
+    },
+    "official_ao_4layer_1head": {
+      "slot": "ao_4layer_1head",
+      "family": "gpt2_ao",
+      "n_layer": 4,
+      "n_head": 1,
+      "n_params": 1096709,
+      "max_abs_diff": 0.0,
+      "max_abs_prediction": 56.056707572774734
+    },
+    "official_ao_2layer_1head": {
+      "slot": "ao_2layer_1head",
+      "family": "gpt2_ao",
+      "n_layer": 2,
+      "n_head": 1,
+      "n_params": 569349,
+      "max_abs_diff": 0.0,
+      "max_abs_prediction": 45.78837443340481
+    },
+    "official_full_8layer_1head_depth": {
+      "slot": "full_8layer_1head",
+      "family": "gpt2",
+      "n_layer": 8,
+      "n_head": 1,
+      "n_params": 6360069,
+      "max_abs_diff": 8.604228440844963e-14,
+      "max_abs_prediction": 46.61459872763716
+    },
+    "official_full_4layer_2head_depth": {
+      "slot": "full_4layer_2head",
+      "family": "gpt2",
+      "n_layer": 4,
+      "n_head": 2,
+      "n_params": 3201029,
+      "max_abs_diff": 5.062616992290714e-14,
+      "max_abs_prediction": 41.53758708560184
+    },
+    "official_full_2layer_4head_depth": {
+      "slot": "full_2layer_4head",
+      "family": "gpt2",
+      "n_layer": 2,
+      "n_head": 4,
+      "n_params": 1621509,
+      "max_abs_diff": 1.4210854715202004e-14,
+      "max_abs_prediction": 54.577087748576524
+    },
+    "official_full_1layer_8head_depth": {
+      "slot": "full_1layer_8head",
+      "family": "gpt2",
+      "n_layer": 1,
+      "n_head": 8,
+      "n_params": 831749,
+      "max_abs_diff": 7.105427357601002e-15,
+      "max_abs_prediction": 48.215852533989846
+    },
+    "official_ao_4layer_2head_depth": {
+      "slot": "ao_4layer_2head",
+      "family": "gpt2_ao",
+      "n_layer": 4,
+      "n_head": 2,
+      "n_params": 1096709,
+      "max_abs_diff": 0.0,
+      "max_abs_prediction": 45.12947943915025
+    },
+    "official_full_8layer_1head_tanh": {
+      "slot": "full_transformer_tanh",
+      "family": "gpt2",
+      "n_layer": 8,
+      "n_head": 1,
+      "n_params": 6360069,
+      "max_abs_diff": 5.551115123125783e-16,
+      "max_abs_prediction": 0.9026512684275204
+    },
+    "official_full_8layer_1head_sigmoid": {
+      "slot": "full_transformer_sigmoid",
+      "family": "gpt2",
+      "n_layer": 8,
+      "n_head": 1,
+      "n_params": 6360069,
+      "max_abs_diff": 4.440892098500626e-16,
+      "max_abs_prediction": 0.7707825950347752
+    },
+    "official_full_8layer_1head_multiplicative": {
+      "slot": "full_transformer_multiplicative",
+      "family": "gpt2",
+      "n_layer": 8,
+      "n_head": 1,
+      "n_params": 6360069,
+      "max_abs_diff": 4.440892098500626e-15,
+      "max_abs_prediction": 8.075588031422157
+    },
+    "official_mlp_only": {
+      "slot": "gpt2_standard",
+      "family": "gpt2_mlp",
+      "n_layer": 8,
+      "n_head": 1,
+      "n_params": 4251141,
+      "max_abs_diff": 2.0816681711721685e-17,
+      "max_abs_prediction": 0.06526572583722057
+    }
+  },
+  "all_match": true
+}

@@ -44,6 +44,11 @@ def main() -> None:
             keep.append(argv[i]); i += 1
     assert start is not None and steps, "need --anneal_start and --anneal_steps"
     seed, gpu, train_args = TO.parse(keep + argv[i:])
+    # quinine rejects any CLI token starting with a single '-' (e.g. the value -1):
+    # "keep no snapshots" is expressed as a period no run reaches instead
+    train_args = ["1000000000" if (a.startswith("-") and not a.startswith("--")) and
+                  j > 0 and train_args[j - 1] == "--training.keep_every_steps" else a
+                  for j, a in enumerate(train_args)]
     os.environ.setdefault("WANDB_MODE", "offline")
     os.environ.setdefault("WANDB_SILENT", "true")
     torch = TO.setup(seed, gpu)
