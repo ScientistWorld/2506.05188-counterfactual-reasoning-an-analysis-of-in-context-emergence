@@ -1,150 +1,237 @@
 # Overview: In-Context Counterfactual Reasoning
 
 ## Paper
-"Counterfactual reasoning: an analysis of in-context emergence"  
-Miller, Schölkopf, Guo (Max Planck Institute / ETH Zurich / Cambridge)  
-NeurIPS 2025
+"Counterfactual reasoning: an analysis of in-context emergence"
+Miller, Schölkopf, Guo - NeurIPS 2025 (arXiv 2506.05188)
 
-## Core Claim
-Language models (Transformers) can perform in-context counterfactual reasoning: given a sequence of observations from a latent parameter θ, they can predict the outcome of a hypothetical (counterfactual) scenario — inferring noise and applying it to new inputs.
+## Core claim
+Sequence models trained on prompts from a family of structural causal models
+can perform counterfactual reasoning in context: infer the prompt's mechanism
+and the indexed observation's noise from the prompt, and apply both to a
+hypothetical input.
 
-## Method
-Train decoder-only Transformer (GPT-2 architecture) on synthetic sequences where:
-- X := U_X (noise), Y := β·X + U_Y (linear regression with noise)
-- β|θ ~ N(θ, I), U_X|θ ~ N(θ, I), U_Y|θ ~ N(θ, I)
-- Model predicts y^CF given (x_1,y_1,...,x_n,y_n,z,x^CF)
-
-## Key Results
-1. Transformers achieve low MSE (~0.5-1.0) vs theoretical variance ~169
-2. Self-attention is critical; MLP-only fails
-3. Deeper models perform better
-4. Data diversity in pre-training improves OOD generalization
-5. Noise abduction head emerges at layer 7
-
-## This Reproduction
-Focus on the core linear regression task (Section 4.1) with GPT-2 STANDARD architecture.
+## This gym
+- Task and data: `briefing/problem.md`; measurement and submission format:
+  `briefing/evaluation.md`; targets: `scoring/TARGETS.md`.
+- Six scored experiments: the main task at 35 examples, the same model at 20
+  and 50 examples, attention-only ablation, depth comparison, and nonlinear
+  SCMs.
+- Reference (hidden test, 35 examples): MSE 0.219, against 0.771 for
+  per-prompt least squares, ~170 for ignoring the prompt, and ~0.16 for the
+  Bayes-optimal floor. MLP-only models stay at ~170; attention-only and
+  shallower models are ordered as in the paper (deeper is better).
+- How the test was hardened and what it measures: `HARDENING.md`.
 
 ---
 
-# Problem: In-Context Counterfactual Reasoning
+# Problem: In-Context Counterfactual Prediction
 
-## Task Definition
+## Task
 
-Given a sequence of in-context examples from a bivariate regression setting, the model must predict counterfactual outcomes: given a hypothetical new input, predict what the output would have been had the input been different — while keeping the noise from the factual observation intact.
+A model reads a prompt of factual observations from one structural causal
+model (SCM), plus an index token and a hypothetical input, and must predict the
+**counterfactual** outcome: what the indexed observation's output would have
+been had its input been the hypothetical one, with that observation's own noise
+kept fixed. The SCM's parameters differ from prompt to prompt and are never
+shown; everything has to be inferred from the prompt itself.
 
-## Data Format
-
-Each training example is a sequence:
-```
-(x_1, y_1, x_2, y_2, ..., x_n, y_n, z, x^CF) -> y^CF
-```
-
-- `(x_i, y_i)` are in-context examples generated from a shared latent parameter θ
-- `z` is an index token indicating which factual observation to condition on
-- `x^CF` is the counterfactual input
-- `y^CF` is the target counterfactual output
-
-## Data Generation
-
-The benchmark uses a synthetic structural regression task with additive noise:
+## Prompt format
 
 ```
-X := U_X
-Y := beta * X + U_Y
+(x_1, y_1, x_2, y_2, ..., x_n, y_n, z, x_cf)  ->  y_cf
 ```
 
-For each prompt, a latent vector `theta` defines the distribution of the observed examples. Inputs, additive noise, and regression coefficients are sampled conditionally on this latent vector, and the counterfactual query input is sampled independently from a bounded uniform range.
+- `x_i, y_i`: real vectors of dimension E = 5 (five independent one-dimensional
+  problems that share one prompt).
+- `z`: an integer in `{0, ..., n-1}` naming the factual example the query refers to.
+- `x_cf`: the hypothetical input (vector of dimension 5).
+- `y_cf`: the counterfactual target (vector of dimension 5).
 
-The counterfactual target keeps the additive noise from the indexed factual observation while changing the input to `x^CF`.
+## Data-generating process
 
-## Problem Difficulty
+Per prompt and per dimension (all draws independent across prompts and dimensions):
 
-The task requires using the factual examples in the prompt to infer the relationship governing the current sequence, then applying the indexed factual residual to the counterfactual query. Methods should solve the task from the visible prompt alone; they must not access generator internals at evaluation time.
+```
+theta ~ U(-6, 6)                              latent, never shown
+beta  = theta + N(0, 1)                       mechanism, never shown
+x_i   = theta + N(0, 1),  u_i = theta + N(0, 1),   i = 1..n
+y_i   = f(x_i, beta, u_i)
+x_cf  ~ U(-6, 6),  z ~ U{0, ..., n-1}
+y_cf  = f(x_cf, beta, u_z)                    same noise as example z
+```
 
-## Evaluation Metric
+with `f` one of
 
-**Primary metric**: Mean Squared Error (MSE) on counterfactual predictions, log-transformed for readability. Lower is better.
+| SCM | f(x, beta, u) |
+|---|---|
+| additive linear (main task) | `beta * x + u` |
+| tanh | `tanh((beta * x + u) / 13)` |
+| sigmoid | `sigmoid((beta * x + u) / 13)` |
+| multiplicative | `beta * x * u / sqrt(3410.4)` |
 
-The baseline of predicting the constant mean yields MSE around the variance of the counterfactual targets, approximately 169 in the main benchmark.
+`data/dataset.py` draws prompts from exactly this process (any number, any
+seed) for training and quick checks.
 
-A strong prompt-only regression baseline provides an additional comparison point across context lengths.
+## What makes it hard
+
+The prompt has to be used twice: to infer the prompt-specific mechanism from n
+noisy examples, and to recover the noise of the indexed example so it can be
+carried over to the hypothetical input. The noise and the mechanism are both
+centred on the same unseen latent, so a good predictor also has to combine the
+prompt with the prior over prompts. Shorter prompts (20 examples) are harder
+than longer ones (50).
+
+## Scale of the errors (additive linear SCM, mean squared error)
+
+| predictor | 20 ex. | 35 ex. | 50 ex. |
+|---|---|---|---|
+| best constant (ignores the prompt) | ~170 | ~170 | ~170 |
+| per-prompt least squares, noise taken at example z | ~1.47 | ~0.77 | ~0.53 |
+| Bayes-optimal posterior mean (approximate floor) | ~0.27 | ~0.16 | ~0.11 |
+
+The floor is the error of the exact posterior mean under the process above;
+no prompt-only predictor can beat it on average.
 
 ---
 
-# Method: In-Context Counterfactual Reasoning via Transformer
+# Method: the paper's in-context counterfactual Transformer (reference)
 
-## Paper's Approach
+The reference is the paper's released ICCR code (vendored under
+`method/iccr/`), run with `scripts/method.sh` / `scripts/reproduce.sh`.
 
-The paper trains decoder-only Transformer models (GPT-2 architecture) on synthetic counterfactual reasoning sequences.
+## Model (STANDARD, slot `gpt2_standard`)
 
-## Model Architecture
+- GPT-2 backbone (transformers 4.17), 12 layers, 8 heads, width 256,
+  pre-LayerNorm blocks, no final LayerNorm, learned absolute positions
+  (103), no token embedding.
+- `x_i`, `y_i`, `x_cf` tokens through one linear read-in (5 -> 256); the index
+  token `z` through its own embedding table (50 rows); prediction read out
+  (256 -> 5) at the `x_cf` position.
+- 9,519,109 parameters used by the forward pass.
 
-**GPT-2 (STANDARD)**:
-- 12 layers, 8 attention heads
-- Hidden dimension D = 256
-- Absolute positional embeddings
-- No layer normalization (per paper, ignored for simplicity)
+Ablation classes: attention-only blocks (`gpt2_ao`), MLP-only blocks
+(`gpt2_mlp`), full blocks at other depth x heads, all at width 256.
 
-## Training Setup
+## Training (official trainer `method/iccr/src/train.py`, unmodified)
 
-- **Optimizer**: AdamW, lr = 1e-4
-- **Batch size**: 64
-- **Training steps**: 50,000-100,000
-- **Loss**: MSE on counterfactual prediction
-- **Data**: Synthetic linear regression with additive noise, embedding dimension E=5
+- Loss: MSE on `y_cf`; AdamW, learning rate 1e-4 (constant), batch 64.
+- Fresh prompts every step from the paper's SCM, full latent diversity
+  (one latent per sequence and dimension), E = 5, the index `z` constant
+  within a batch, context length drawn uniformly from 2..50 each step.
+- Steps: main model 480k (the paper reports a phase transition well after
+  50k steps and trains its long runs for up to 1M); ablation, depth and
+  nonlinear models 99k.
+- `method/train_official.py` adds a run seed (model init + sampler) and two
+  container workarounds that leave model and data unchanged.
 
-## Key Observations from Paper
+## What the paper reports (qualitatively)
 
-1. **Self-attention is critical**: MLP-only models fail (MSE stays at theoretical variance)
-2. **Model depth matters**: Deeper models perform better with same number of attention heads
-3. **Data diversity helps**: More diverse pre-training (larger effective support size) improves OOD generalization
-4. **Emergent behavior**: After sufficient training, a "noise abduction head" emerges in designated attention heads
-5. **Phase transitions**: Models exhibit sharp improvements after certain training thresholds
-
-## Sequence Format
-
-Input tokens are E-dimensional real vectors encoded as tokens. Each token is passed through embedding + positional layers.
-
-Format: [x_1][y_1][x_2][y_2]...[x_n][y_n][z][x^CF] -> predict [y^CF]
-
-The model is trained autoregressively to predict the counterfactual target token.
+1. Transformers learn in-context counterfactual prediction and beat
+   per-prompt least squares after a phase transition in training.
+2. Attention is essential: MLP-only models stay at the constant-predictor
+   level; attention-only models still work.
+3. Deeper models predict better at equal width.
+4. The ability carries over to tanh / sigmoid / multiplicative SCMs.
+5. (Not scored here) data diversity and OOD behaviour, an emergent
+   noise-abduction head, and cyclic SDE sequences.
 
 ---
 
-# Evaluation: In-Context Counterfactual Reasoning
+# Evaluation
 
-## Protocol
+## What is submitted
 
-1. **Train a model or estimator** on the synthetic counterfactual reasoning task, or otherwise produce predictions using only the visible prompt
-2. **Evaluate** on held-out test sequences (6400 sequences from unseen θ distributions)
-3. **Compute MSE** between predicted counterfactual outputs and ground truth counterfactual outputs
+A submission is a directory `checkpoints/submission/` with one sub-directory
+per **slot** (12 slots, listed below). Each slot holds exactly:
+
+- `config.json`: `{"family": ..., "n_layer": L, "n_head": H, "n_embd": D}`
+- `model.pt`: a state dict of tensors (`torch.save(model.state_dict())`;
+  optionally under the key `model_state_dict`), loaded with
+  `torch.load(weights_only=True)` - plain tensors only, at most 1 GB.
+
+The evaluators **build the network themselves** from `config.json` and load
+the weights into it; no submitted code is imported or executed, and no score
+file written by a method is read. Every number is recomputed from the
+network's predictions.
+
+### Families (the evaluators' own implementations)
+
+All transformer families embed `x_i`, `y_i` and `x_cf` with one linear map
+`_read_in` (5 -> D), embed `z` with a lookup table `_z_embed` (>= 50 rows),
+add learned positions (`_backbone.wpe`, >= 102 rows), run L blocks over the
+token sequence `x_1, y_1, ..., x_n, y_n, z, x_cf` with causal attention, and
+read the prediction off the last token with `_read_out` (D -> 5). Blocks follow
+GPT-2 (pre-LayerNorm, eps 1e-5; Conv1D weights stored as (in, out); gelu_new;
+attention scaled by 1/sqrt(D/H)).
+
+| family | block | final LayerNorm |
+|---|---|---|
+| `gpt2` | `x + attn(ln_1(x))`, then `x + mlp(ln_2(x))` | none |
+| `gpt2_ao` | `x + attn(ln_1(x))` (no MLP) | none |
+| `gpt2_mlp` | `x + mlp(ln_1(x))` (no attention) | `_backbone.ln_f` |
+| `lstm`, `gru`, `rnn` | `torch.nn.LSTM/GRU/RNN` (`_backbone`, L layers, hidden D) on the raw tokens, `z` fed as the vector z * 1_5 | - |
+
+Parameter names follow the official ICCR release
+(`_backbone.h.<i>.attn.c_attn.weight`, ...); `scripts/method.sh` /
+`method/export_submission.py` write this format, and
+`eval/train/evaluate.py` is the reference for every shape. Extra tensors are
+rejected, except ones the forward pass provably ignores (probe heads
+`_read_beta/_x/_y/_xcf/_xdiff/_bx`, `_backbone.wte`, attention-mask buffers,
+the unused `ln_2` of `gpt2_mlp`).
+
+### Slots and constraints
+
+| experiment (weight) | slot | constraint | prompts |
+|---|---|---|---|
+| counterfactual_regression_main (0.40) | `gpt2_standard` | any family, <= 9,519,109 parameters (the paper's 12-layer, 8-head, width-256 GPT-2) | additive linear, 35 examples |
+| counterfactual_regression_20pt (0.10) | `gpt2_standard` (same model) | same | additive linear, 20 examples |
+| counterfactual_regression_50pt (0.10) | `gpt2_standard` (same model) | same | additive linear, 50 examples |
+| attention_ablation (0.15) | `ao_8layer_1head`, `ao_4layer_1head`, `ao_2layer_1head` | `gpt2_ao`, L x H fixed by the name, D <= 256 | additive linear, 35 |
+| depth_comparison (0.15) | `full_8layer_1head`, `full_4layer_2head`, `full_2layer_4head`, `full_1layer_8head`, `ao_4layer_2head` | `gpt2` / `gpt2_ao` as named, L x H fixed, D <= 256 | additive linear, 35 |
+| nonlinear_extensions (0.10) | `full_transformer_tanh`, `full_transformer_sigmoid`, `full_transformer_multiplicative` | `gpt2`, 8 layers x 1 head, D <= 256 | tanh / sigmoid / multiplicative SCM, 35 |
+
+The parameter count is that of the evaluator's network (tables included);
+ignored extra tensors do not count.
+
+### Failed runs
+
+The run is all-or-nothing. If **any** slot is missing, unreadable, not plain
+tensors, violates its constraint, has missing / misshaped / non-finite weights
+or unexpected tensors, or produces a non-finite or misshaped prediction, the
+run is failed and **every slot of every experiment** gets the worst value: the
+MSE of the best prompt-ignoring constant on those prompts (~170 for the linear
+SCM). Every reported MSE is also capped at that value.
 
 ## Metrics
 
-| Metric | Description | Direction |
-|--------|-------------|-----------|
-| `mse` | MSE on counterfactual predictions | lower is better |
-| `log_mse` | Log-transformed MSE | lower is better |
-| `var_y_cf` | Variance of counterfactual targets | reference |
+Per prompt set (6400 prompts, five output dimensions each):
 
-## Test Set
+| metric | definition | scored |
+|---|---|---|
+| `log_mse` | natural log of the MSE over prompts and dimensions | yes (primary, lower is better) |
+| `mse` | the same error before the log | no (reported) |
 
-- 6400 sequences per context-length setting in the default evaluator
-- Generated from held-out random seeds using the same benchmark distribution as training
-- Same generation process as training data
-- Report mean and std of MSE across all 6400 sequences
+Each score file also reports two fixed references per experiment, computed by
+the evaluator on the same prompts: `variance_baseline` / `variance_*` (best
+constant) and, for the linear SCM, `ols_optimal` (per-prompt least squares with
+the noise taken at example z).
 
-## Key Baselines
+## Slices and commands
 
-| Method | Expected MSE | Notes |
-|--------|-------------|-------|
-| Predict mean | ~169 | Theoretical variance of Y^CF |
-| OLS on in-context | ~0.47-0.61 | Optimal achievable (per paper) |
-| Random model | ~169 | Should match theoretical variance |
-
-## Success Criteria
-
-A successful method should achieve MSE significantly below the constant-mean reference and should remain competitive with the strong prompt-only regression baseline. Improvements should be reported through `scripts/evaluate.sh` so that future methods use the same metric contract.
+- `bash scripts/evaluate.sh` (= `scripts/evaluate_train.sh` + copy to
+  `scoring/scores.json`): the visible train slice, prompts from a public seed.
+  `--slots gpt2_standard` scores only some slots during development (the rest
+  get the worst value but do not fail the run).
+- `bash scripts/evaluate_test.sh` (no arguments): the hidden test, same
+  measurement on prompts only `eval/test/` can generate; writes
+  `scoring/scores_test.json`. The two slices are equally hard (reference
+  35-example MSE 0.221 train vs 0.219 test).
+- Noise: the prompt-sampling standard error of one model's MSE is about 1-2%
+  (`scoring/scores_test_details.json`); for two models compared on the same
+  prompts the standard error of their `log_mse` difference is about
+  0.005-0.015. Retraining the
+  reference recipe with another seed moves the 35-example `log_mse` by about
+  0.09 (see `HARDENING.md`).
 
 ---
 
@@ -2164,6 +2251,81 @@ GPU job 0279b0f6-5a0 completed. Results at n=35:
 
 <details>
 <summary>Progress Log</summary>
+
+### [2026-04-24 14:46] - core_claim
+- Completed final verification of the packaged workspace and kept the milestone at `core_claim`.
+- Confirmed that `eval/` remains independent from `method/`, the score files align across reference/public/train/test, and no committed `shared/` paths leak into portable code.
+- Rewrote the top-level verification and progress records so future scientist agents see one consistent benchmark state instead of stale historical `majority`/`full` claims.
+
+### [2026-04-24 14:40] - core_claim
+- Patched the vendored SDE sampler so validation prompts use validation event-time seeds instead of the train split.
+- Made the released `conf/sde.yaml` self-consistent for standalone use by setting `training_loss: masked_mse` and `poisson: 0`, matching the paper's official SDE launcher.
+- Added a dedicated official SDE train/eval wrapper and switched `scripts/run.sh` to a small resumable SDE smoke job.
+- Kept the milestone at `core_claim`: the SDE branch is now wired for compute, but no new SDE result can be claimed until the submitted job finishes.
+
+### [2026-04-24 00:00] - core_claim
+- Final verification found that `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh` were still coupled to the shipped ICCR checkpoints instead of accepting the same generic method-score JSON contract as `scripts/evaluate.sh`.
+- Replaced those wrappers with lightweight, method-agnostic score-merging entry points and smoke-tested both against the existing split score files.
+- Kept the central result: the main GPT-2 reproduction still beats both the variance and OLS baselines on the primary task.
+- Downgraded the reported milestone from `majority` to `core_claim` because several scored secondary results remain more than 10x away from the paper reference values, so they are not strong enough to justify a broader milestone claim.
+
+### [2026-04-23 22:20] - majority
+- Completed the first real train/test design run on compute job `8d6d7f63-799`.
+- Produced `scoring/scores_train.json` and `scoring/scores_test.json` from frozen-checkpoint re-inference rather than copied `scores.json` values.
+- Verified `validate.py --post-design`: both split score files are structurally valid, method keys match exactly across slices, and train/test values are differentiated.
+- Kept the milestone at `majority`: the benchmark split is now usable and anti-shortcut, but the broader paper coverage is still limited to the scored families already documented in the existing audit.
+
+### [2026-04-17 07:20] - majority
+- Completed final verification with the stricter paper-level checklist.
+- Confirmed validation and standalone evaluation pass, and removed tracked generated `jobs/` and `trajectory/` artifacts from the repository index.
+- Kept the milestone at `majority`: the gym is usable and the core claim is reproduced, but unscored paper result families and large secondary ablation/depth numerical gaps prevent an honest `full` milestone.
+
+### [2026-04-17 07:15] - majority
+- Re-audited the inherited `full` claim against the paper, not only against the local reference contract.
+- Confirmed the official ICCR implementation supports the core claim and covers the main linear task, context sweep, attention ablation, depth comparison, and nonlinear extensions.
+- Downgraded the self-reported milestone from `full` to `majority` because the paper's SDE/cyclic-sequence, diversity/OOD, and probing/noise-head result families are not reproduced in the reusable score contract.
+
+### [2026-04-17 07:37] - full
+- Completed final verification of the `full` workspace.
+- Moved solution-side helper code out of `eval/` so the reusable evaluation package stays method-agnostic.
+- Tightened public problem and scoring documentation to avoid leaking the paper method to from-scratch scientist agents.
+- Added `relative_mse_to_ols` to canonical evaluation outputs and re-ran `python validate.py --compare`; all checks pass.
+
+### [2026-04-17 06:38] - full
+- Verified `scoring/reference.json` and `scoring/scores.json` with `python validate.py --compare`.
+- All 23 reference methods across 6 experiments are scored from the released ICCR method path or method-agnostic baselines.
+- Primary GPT-2 reproduction beats both variance and OLS comparators on the 35-example counterfactual regression task.
+- Context sweep, attention ablation, depth comparison, and nonlinear extension experiments are covered.
+- Removed obsolete simplified method entry points so future runs use the vendored official ICCR implementation under `method/iccr/`.
+
+### [2026-04-17 06:43] - full
+- Re-audited the continued workspace after the milestone reset and confirmed the active method path still launches the vendored official ICCR implementation.
+- Re-ran `python validate.py --compare`; scoring and structure checks passed.
+- Smoke-tested `scripts/evaluate.sh` standalone with a temporary output file.
+- Fixed `scripts/run.sh` so a bare job defaults to the core train/evaluate path instead of an attention-ablation resume path.
+- The strict paper-number audit still finds several secondary ablation scores far above the paper's plotted values, but they are produced by the official algorithm, preserve the relevant ordering, and the full score contract is covered.
+
+### [2026-04-17 07:04] - full
+- Re-checked the paper-method path with parallel sub-agent audits and local validation.
+- Confirmed the core reproduction still supports the central claim: the official GPT-2 ICCR checkpoint beats both OLS and variance baselines on the main 35-example counterfactual regression task.
+- Removed Python package installation from `environment/container.def`; `environment/setup.sh` now handles a missing `uv` binary inside the setup overlay.
+- Noted that root `README.md` and `manifest.json` are bind-mounted character devices in this harness and cannot be restored from inside the workspace.
+
+</details>
+
+### Iteration 11: claude-opus-5-5 (hardener)
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 55m | **GPU**: 3.9h
+- **Jobs**: 2 total (0 completed, 2 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-12-20] - core_claim (hardening)
+- The hidden test now scores eval-built networks from submitted weights (12 slots, per-slot architecture and parameter budget, `weights_only` loading). Its prompts come from a 128-bit secret. Any failed slot fails the run, and every metric then gets its worst value. `log_mse` is the scored metric.
+- The main reference was retrained to a fixed 480k steps with the official trainer. Hidden-test MSE at 20 / 35 / 50 examples: 0.349 / 0.219 / 0.198 (was 0.430 / 0.320 / 0.537). It now beats least squares at every context length (1.469 / 0.771 / 0.533).
+- A better variant (lr annealing) beats the reference by 0.28 `log_mse` at 35 examples (paired SE 0.007). Weaker variants and every tested shortcut score below the reference; details in `HARDENING.md`.
+- The milestone stays `core_claim`: the ablation and depth models are still far from the paper's absolute numbers.
 
 ### [2026-04-24 14:46] - core_claim
 - Completed final verification of the packaged workspace and kept the milestone at `core_claim`.
