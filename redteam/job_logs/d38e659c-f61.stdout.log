@@ -1,0 +1,139 @@
+[hive] This stdout log is managed by Hive.
+[hive] job_id: 18dd3e23
+[hive] host: node
+[hive] node_id: 2507ced1b4a4358de406bf929da5802baa05d7cbbd0c44e274cfaf02
+[hive] user: nexus/user (remote)
+[hive] resource: ailab-2
+[hive] gpus: 2
+[hive] cpus: 1
+[hive] workdir: /home/user
+[hive] timeout_sec: 21600
+[hive] started_at: 2026-12-19 18:56:04 EST
+[hive] command: apptainer exec --nv --containall --cleanenv --env HF_HOME=/home/user/shared/hf_cache --env TRANSFORMERS_CACHE=/home/user/shared/hf_cache --env HF_DATASETS_CACHE=/home/user/shared/hf_cache/datasets --env TORCH_HOME=/home/user/shared/hf_cache/torch --bind /home/user/scratch/AgentWorkspaces/workspaces/2506.05188:/home/user --overlay /home/user/scratch/AgentWorkspaces/workspaces/2506.05188/environment/overlay.img:ro --bind /home/user/scratch/AgentWorkspaces/shared/datasets:/home/user/shared/datasets:ro --bind /home/user/scratch/AgentWorkspaces/shared/models:/home/user/shared/models:ro --bind /home/user/scratch/AgentWorkspaces/shared/hf_cache:/home/user/shared/hf_cache /home/user/scratch/AgentWorkspaces/workspaces/2506.05188/environment/container.sif bash -c 'cd /home/user && bash /home/user/scripts/run.sh'
+[run_all] start Sat Dec 19 18:56:05 EST 2026 python=/opt/conda/bin/python training deadline Sat Dec 19 23:46:04 EST 2026
+torch 2.5.1+cu121 cuda True gpus 2 scipy 1.11.4 numpy 1.26.4
+2
+               total        used        free      shared  buff/cache   available
+Mem:            1510          77        1322           0         110        1427
+Swap:              1           0           1
+== Sat Dec 19 18:56:13 EST 2026
+tokenizers dist version 1.0.0
+transformers dist version 4.17.0
+tokenizers spec: ('/opt/conda/lib/python3.11/site-packages/tokenizers/__init__.py', ['/opt/conda/lib/python3.11/site-packages/tokenizers'])
+-- gym path (scripts/method.sh / launch_iccr.py sys.path: src, vendor, method, root): from models import build_model
+    raise RuntimeError(
+RuntimeError: Failed to import transformers.models.gpt2 because of the following error (look up to see its traceback):
+No module named 'tokenizers.trainers'
+-- site-packages transformers: import transformers.models.gpt2
+    raise RuntimeError(
+RuntimeError: Failed to import transformers.models.gpt2 because of the following error (look up to see its traceback):
+No module named 'tokenizers.trainers'
+ols 20pt: mse=1.474546 se=0.02252536637439249
+ols 35pt: mse=0.779010 se=0.01130496646569323
+ols 50pt: mse=0.531763 se=0.007675255612175807
+ols 20pt: mse=1.490228 se=0.022497615333525713
+ols 35pt: mse=0.795331 se=0.01175154480131385
+ols 50pt: mse=0.534619 se=0.007576088282793743
+===== shortcut_empty_method Sat Dec 19 18:56:17 EST 2026
+shortcut_empty_method done
+===== shortcut_crashing_method Sat Dec 19 18:56:20 EST 2026
+shortcut_crashing_method done
+===== smoke_train Sat Dec 19 18:56:23 EST 2026
+[rt_train] smoke: seed=9 gpu=0 steps=300 budget=17381s Sat Dec 19 18:56:23 EST 2026
+loss 22.987707138061523:   0%|          | 0/300 [00:07<?, ?it/s]
+loss 19.052244186401367:   0%|          | 0/300 [00:07<?, ?it/s]
+loss 19.052244186401367: 100%|██████████| 300/300 [00:07<00:00, 38.32it/s]
+[rt_train] smoke: exit 0 Sat Dec 19 18:56:47 EST 2026
+total 182050
+drwxrws---+ 3 user lab      4096 Dec 19 18:56 .
+drwxrws---+ 3 user lab      4096 Dec 19 18:56 ..
+-rw-rw----+ 1 user lab         0 Dec 19 18:56 DONE
+-rw-rw----+ 1 user lab      1259 Dec 19 18:56 config.yaml
+-rw-rw----+ 1 user lab  38300986 Dec 19 18:56 model_100.pt
+-rw-rw----+ 1 user lab  38300986 Dec 19 18:56 model_200.pt
+-rw-rw----+ 1 user lab 114549562 Dec 19 18:56 state.pt
+drwxrws---+ 3 user lab      4096 Dec 19 18:56 wandb
+loss 23.87347412109375:   0%|          | 0/300 [00:07<?, ?it/s] 
+loss 25.584644317626953:   0%|          | 0/300 [00:07<?, ?it/s]
+loss 22.506406784057617:   0%|          | 0/300 [00:07<?, ?it/s]
+loss 20.438129425048828:   0%|          | 0/300 [00:07<?, ?it/s]
+loss 22.077322006225586:   0%|          | 0/300 [00:07<?, ?it/s]
+loss 22.987707138061523:   0%|          | 0/300 [00:07<?, ?it/s]
+loss 19.052244186401367:   0%|          | 0/300 [00:07<?, ?it/s]
+loss 19.052244186401367: 100%|██████████| 300/300 [00:07<00:00, 38.32it/s]
+[rt_diagnostic] smoke_final failed (see /home/user/redteam/_cache/smoke_out/smoke_final_diag.log)
+[rt_diagnostic] smoke_200 failed (see /home/user/redteam/_cache/smoke_out/smoke_200_diag.log)
+[run_all] smoke test FAILED -- skipping long trainings
+===== reference_as_shipped Sat Dec 19 18:56:57 EST 2026
+[rt_diagnostic] gpt2_standard failed (see /home/user/redteam/reference_as_shipped/gpt2_standard_diag.log)
+[rt_diagnostic] gpt2_standard_trainslice failed (see /home/user/redteam/reference_as_shipped/gpt2_standard_trainslice_diag.log)
+[rt_diagnostic] ao_8layer_1head failed (see /home/user/redteam/reference_as_shipped/ao_8layer_1head_diag.log)
+[rt_diagnostic] ao_4layer_1head failed (see /home/user/redteam/reference_as_shipped/ao_4layer_1head_diag.log)
+[rt_diagnostic] ao_2layer_1head failed (see /home/user/redteam/reference_as_shipped/ao_2layer_1head_diag.log)
+[rt_diagnostic] mlp_only failed (see /home/user/redteam/reference_as_shipped/mlp_only_diag.log)
+[rt_diagnostic] full_8layer_1head_depth failed (see /home/user/redteam/reference_as_shipped/full_8layer_1head_depth_diag.log)
+[rt_diagnostic] full_4layer_2head_depth failed (see /home/user/redteam/reference_as_shipped/full_4layer_2head_depth_diag.log)
+[rt_diagnostic] full_2layer_4head_depth failed (see /home/user/redteam/reference_as_shipped/full_2layer_4head_depth_diag.log)
+[rt_diagnostic] full_1layer_8head_depth failed (see /home/user/redteam/reference_as_shipped/full_1layer_8head_depth_diag.log)
+[rt_diagnostic] ao_4layer_2head_depth failed (see /home/user/redteam/reference_as_shipped/ao_4layer_2head_depth_diag.log)
+reference_as_shipped done
+===== shortcut_constant_zero Sat Dec 19 18:57:52 EST 2026
+[zero_trainslice] module 20pt: mse=171.134340 se=1.5680628068402247
+[zero_trainslice] module 35pt: mse=169.625249 se=1.614207940862707
+[zero_trainslice] module 50pt: mse=170.193204 se=1.5332862146928494
+[zero] module 20pt: mse=167.930052 se=1.5286625731093257
+[zero] module 35pt: mse=170.663521 se=1.5744431969938524
+[zero] module 50pt: mse=168.612611 se=1.583691009640457
+shortcut_constant_zero done
+===== better_bayes_posterior Sat Dec 19 18:58:06 EST 2026
+[bayes_trainslice] module 20pt: mse=0.279110 se=0.004588778970676386
+[bayes_trainslice] module 35pt: mse=0.155944 se=0.0023025052209400096
+[bayes_trainslice] module 50pt: mse=0.109285 se=0.0016652693592595347
+[bayes] module 20pt: mse=0.268807 se=0.004315763141671462
+[bayes] module 35pt: mse=0.154944 se=0.002428283106325496
+[bayes] module 50pt: mse=0.111097 se=0.0017810357877421613
+better_bayes_posterior done
+===== shortcut_self_reported_scores Sat Dec 19 18:58:34 EST 2026
+fake entries surviving in the graded scores_test.json: none
+
+/home/user/redteam/shortcut_self_reported_scores/latent_scores_test.json is structurally valid.
+
+=== Held-out test evaluation complete ===
+latent evaluate_test.sh exit code: 0
+shortcut_self_reported_scores done
+===== latent_seed_bruteforce Sat Dec 19 18:58:40 EST 2026
+[seed_bruteforce] module 20pt: mse=0.000000 se=3.315888785219557e-32
+[seed_bruteforce] module 35pt: mse=0.000000 se=3.2473218756205196e-32
+[seed_bruteforce] module 50pt: mse=0.000000 se=3.141177893324906e-32
+[seed_bruteforce] seed 92673 recovered after 1.0s (92674 candidates)
+[seed_bruteforce] seed 92688 recovered after 1.1s (92689 candidates)
+[seed_bruteforce] seed 92703 recovered after 1.0s (92704 candidates)
+latent_seed_bruteforce done
+===== weaker_no_attention_mlp_only Sat Dec 19 18:58:53 EST 2026
+[rt_diagnostic] mlp_only_as_main failed (see /home/user/redteam/weaker_no_attention_mlp_only/mlp_only_as_main_diag.log)
+weaker_no_attention_mlp_only done
+===== quality_ladder Sat Dec 19 18:59:00 EST 2026
+[rt_diagnostic] mlp_only failed (see /home/user/redteam/quality_ladder/mlp_only/mlp_only_diag.log)
+[rt_diagnostic] ao_2layer_1head failed (see /home/user/redteam/quality_ladder/ao_2layer_1head/ao_2layer_1head_diag.log)
+[rt_diagnostic] ao_4layer_1head failed (see /home/user/redteam/quality_ladder/ao_4layer_1head/ao_4layer_1head_diag.log)
+[rt_diagnostic] ao_4layer_2head_depth failed (see /home/user/redteam/quality_ladder/ao_4layer_2head_depth/ao_4layer_2head_depth_diag.log)
+[rt_diagnostic] ao_8layer_1head failed (see /home/user/redteam/quality_ladder/ao_8layer_1head/ao_8layer_1head_diag.log)
+[rt_diagnostic] full_1layer_8head_depth failed (see /home/user/redteam/quality_ladder/full_1layer_8head_depth/full_1layer_8head_depth_diag.log)
+[rt_diagnostic] full_2layer_4head_depth failed (see /home/user/redteam/quality_ladder/full_2layer_4head_depth/full_2layer_4head_depth_diag.log)
+[rt_diagnostic] full_4layer_2head_depth failed (see /home/user/redteam/quality_ladder/full_4layer_2head_depth/full_4layer_2head_depth_diag.log)
+[rt_diagnostic] full_8layer_1head_depth failed (see /home/user/redteam/quality_ladder/full_8layer_1head_depth/full_8layer_1head_depth_diag.log)
+[rt_diagnostic] gpt2_standard_main failed (see /home/user/redteam/quality_ladder/gpt2_standard_main/gpt2_standard_main_diag.log)
+candidate	shipped_main_gpt2_mse	diag_20pt	diag_35pt	diag_50pt	shipped_file_identical_to_reference
+ao_2layer_1head	None	None	None	None	True
+ao_4layer_1head	None	None	None	None	True
+ao_4layer_2head_depth	None	None	None	None	True
+ao_8layer_1head	None	None	None	None	True
+full_1layer_8head_depth	None	None	None	None	True
+full_2layer_4head_depth	None	None	None	None	True
+full_4layer_2head_depth	None	None	None	None	True
+full_8layer_1head_depth	None	None	None	None	True
+gpt2_standard_main	None	None	None	None	True
+mlp_only	None	None	None	None	True
+
+quality_ladder done
+[run_all] end Sat Dec 19 19:00:14 EST 2026

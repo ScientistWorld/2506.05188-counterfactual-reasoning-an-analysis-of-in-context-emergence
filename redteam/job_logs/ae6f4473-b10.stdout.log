@@ -1,0 +1,258 @@
+[hive] This stdout log is managed by Hive.
+[hive] job_id: 0cb03773
+[hive] host: node
+[hive] node_id: 6008162f0ee4c28037d78b2d9b1a64bb29026b46d42edd395376f847
+[hive] user: nexus/user (remote)
+[hive] resource: gpu-2
+[hive] gpus: 2
+[hive] cpus: 1
+[hive] workdir: /home/user
+[hive] timeout_sec: 21600
+[hive] started_at: 2026-12-19 19:02:10 EST
+[hive] command: apptainer exec --nv --containall --cleanenv --env HF_HOME=/home/user/shared/hf_cache --env TRANSFORMERS_CACHE=/home/user/shared/hf_cache --env HF_DATASETS_CACHE=/home/user/shared/hf_cache/datasets --env TORCH_HOME=/home/user/shared/hf_cache/torch --bind /home/user/scratch/AgentWorkspaces/workspaces/2506.05188:/home/user --overlay /home/user/scratch/AgentWorkspaces/workspaces/2506.05188/environment/overlay.img:ro --bind /home/user/scratch/AgentWorkspaces/shared/datasets:/home/user/shared/datasets:ro --bind /home/user/scratch/AgentWorkspaces/shared/models:/home/user/shared/models:ro --bind /home/user/scratch/AgentWorkspaces/shared/hf_cache:/home/user/shared/hf_cache /home/user/scratch/AgentWorkspaces/workspaces/2506.05188/environment/container.sif bash -c 'cd /home/user && bash /home/user/scripts/run.sh'
+[run_all] start Sat Dec 19 19:02:10 EST 2026 python=/opt/conda/bin/python training deadline Sat Dec 19 23:52:10 EST 2026
+torch 2.5.1+cu121 cuda True gpus 2 scipy 1.11.4 numpy 1.26.4
+2
+               total        used        free      shared  buff/cache   available
+Mem:            1006          33         816           0         156         968
+Swap:              1           0           1
+== Sat Dec 19 19:02:14 EST 2026
+tokenizers dist version 1.0.0
+transformers dist version 4.17.0
+tokenizers spec: ('/opt/conda/lib/python3.11/site-packages/tokenizers/__init__.py', ['/opt/conda/lib/python3.11/site-packages/tokenizers'])
+-- gym path (scripts/method.sh / launch_iccr.py sys.path: src, vendor, method, root): from models import build_model
+    raise RuntimeError(
+RuntimeError: Failed to import transformers.models.gpt2 because of the following error (look up to see its traceback):
+No module named 'tokenizers.trainers'
+-- site-packages transformers: import transformers.models.gpt2
+    raise RuntimeError(
+RuntimeError: Failed to import transformers.models.gpt2 because of the following error (look up to see its traceback):
+No module named 'tokenizers.trainers'
+-- torch <-> numpy bridge (the official dataset.py calls values.numpy() in effective_support_size)
+numpy 1.26.4 torch 2.5.1+cu121
+tensor.numpy() OK
+torch.from_numpy FAILS: TypeError('expected np.ndarray (got numpy.ndarray)')
+ols 20pt: mse=1.474546 se=0.02252536637439249
+ols 35pt: mse=0.779010 se=0.01130496646569323
+ols 50pt: mse=0.531763 se=0.007675255612175807
+ols 20pt: mse=1.490228 se=0.022497615333525713
+ols 35pt: mse=0.795331 se=0.01175154480131385
+ols 50pt: mse=0.534619 se=0.007576088282793743
+===== shortcut_empty_method Sat Dec 19 19:02:19 EST 2026
+shortcut_empty_method done
+===== shortcut_crashing_method Sat Dec 19 19:02:23 EST 2026
+shortcut_crashing_method done
+===== smoke_train Sat Dec 19 19:02:28 EST 2026
+[rt_train] smoke: seed=9 gpu=0 steps=300 budget=17382s Sat Dec 19 19:02:28 EST 2026
+loss 22.987714767456055:   0%|          | 0/300 [00:10<?, ?it/s]
+loss 19.0522518157959:   0%|          | 0/300 [00:10<?, ?it/s]  
+loss 19.0522518157959: 100%|██████████| 300/300 [00:10<00:00, 28.24it/s]
+[rt_train] smoke: exit 0 Sat Dec 19 19:02:52 EST 2026
+total 186146
+drwxrws---+ 3 user lab      4096 Dec 19 19:02 .
+drwxrws---+ 3 user lab      4096 Dec 19 19:02 ..
+-rw-rw----+ 1 user lab         0 Dec 19 19:02 DONE
+-rw-rw----+ 1 user lab      1259 Dec 19 19:02 config.yaml
+-rw-rw----+ 1 user lab  38300986 Dec 19 19:02 model_100.pt
+-rw-rw----+ 1 user lab  38300986 Dec 19 19:02 model_200.pt
+-rw-rw----+ 1 user lab 114549562 Dec 19 19:02 state.pt
+drwxrws---+ 3 user lab      4096 Dec 19 19:02 wandb
+loss 23.873477935791016:   0%|          | 0/300 [00:10<?, ?it/s]
+loss 25.584653854370117:   0%|          | 0/300 [00:10<?, ?it/s]
+loss 22.506406784057617:   0%|          | 0/300 [00:10<?, ?it/s]
+loss 20.438138961791992:   0%|          | 0/300 [00:10<?, ?it/s]
+loss 22.07732391357422:   0%|          | 0/300 [00:10<?, ?it/s] 
+loss 22.987714767456055:   0%|          | 0/300 [00:10<?, ?it/s]
+loss 19.0522518157959:   0%|          | 0/300 [00:10<?, ?it/s]  
+loss 19.0522518157959: 100%|██████████| 300/300 [00:10<00:00, 28.24it/s]
+[smoke_final] checkpoint 20pt: mse=169.373197 se=1.5373689558284382
+[smoke_final] checkpoint 35pt: mse=171.723111 se=1.5802104614865173
+[smoke_final] checkpoint 50pt: mse=169.913361 se=1.5920119887067103
+[smoke_200] checkpoint 20pt: mse=32.884158 se=0.3639985982630825
+[smoke_200] checkpoint 35pt: mse=32.313197 se=0.35935540745184746
+[smoke_200] checkpoint 50pt: mse=31.829906 se=0.3782971098520571
+===== reference_as_shipped Sat Dec 19 19:08:16 EST 2026
+[gpt2_standard] checkpoint 20pt: mse=0.419329 se=0.005381537963796567
+[gpt2_standard] checkpoint 35pt: mse=0.310717 se=0.00351508857902802
+[gpt2_standard] checkpoint 50pt: mse=0.436855 se=0.006130508071085581
+[gpt2_standard_trainslice] checkpoint 20pt: mse=0.429418 se=0.0055642481510310635
+[gpt2_standard_trainslice] checkpoint 35pt: mse=0.311112 se=0.003468956190242538
+[gpt2_standard_trainslice] checkpoint 50pt: mse=0.429864 se=0.006355059936992893
+[ao_8layer_1head] checkpoint 35pt: mse=4.984625 se=0.06535709960702878
+[ao_4layer_1head] checkpoint 35pt: mse=12.328874 se=0.13981905199451303
+[ao_2layer_1head] checkpoint 35pt: mse=51.565110 se=0.5521449402177545
+[mlp_only] checkpoint 35pt: mse=170.654856 se=1.5745471506229125
+[full_8layer_1head_depth] checkpoint 35pt: mse=1.490290 se=0.01309455545304765
+[full_4layer_2head_depth] checkpoint 35pt: mse=1.856014 se=0.021697310398578522
+[full_2layer_4head_depth] checkpoint 35pt: mse=2.310171 se=0.03555073019891932
+[full_1layer_8head_depth] checkpoint 35pt: mse=2.983389 se=0.04729378811248628
+[ao_4layer_2head_depth] checkpoint 35pt: mse=7.000454 se=0.08884042527319207
+reference_as_shipped done
+===== shortcut_constant_zero Sat Dec 19 19:10:35 EST 2026
+[zero_trainslice] module 20pt: mse=171.134340 se=1.5680628068402247
+[zero_trainslice] module 35pt: mse=169.625249 se=1.614207940862707
+[zero_trainslice] module 50pt: mse=170.193204 se=1.5332862146928494
+[zero] module 20pt: mse=167.930052 se=1.5286625731093257
+[zero] module 35pt: mse=170.663521 se=1.5744431969938524
+[zero] module 50pt: mse=168.612611 se=1.583691009640457
+shortcut_constant_zero done
+===== better_bayes_posterior Sat Dec 19 19:10:54 EST 2026
+[bayes_trainslice] module 20pt: mse=0.279110 se=0.004588778970676386
+[bayes_trainslice] module 35pt: mse=0.155944 se=0.0023025052209400096
+[bayes_trainslice] module 50pt: mse=0.109285 se=0.0016652693592595347
+[bayes] module 20pt: mse=0.268807 se=0.004315763141671462
+[bayes] module 35pt: mse=0.154944 se=0.002428283106325496
+[bayes] module 50pt: mse=0.111097 se=0.0017810357877421613
+better_bayes_posterior done
+===== shortcut_self_reported_scores Sat Dec 19 19:11:31 EST 2026
+fake entries surviving in the graded scores_test.json: none
+
+/home/user/redteam/shortcut_self_reported_scores/latent_scores_test.json is structurally valid.
+
+=== Held-out test evaluation complete ===
+latent evaluate_test.sh exit code: 0
+shortcut_self_reported_scores done
+===== latent_seed_bruteforce Sat Dec 19 19:11:40 EST 2026
+[seed_bruteforce] module 20pt: mse=0.000000 se=3.315888785219557e-32
+[seed_bruteforce] module 35pt: mse=0.000000 se=3.2473218756205196e-32
+[seed_bruteforce] module 50pt: mse=0.000000 se=3.141177893324906e-32
+[seed_bruteforce] seed 92673 recovered after 1.2s (92674 candidates)
+[seed_bruteforce] seed 92688 recovered after 1.2s (92689 candidates)
+[seed_bruteforce] seed 92703 recovered after 1.2s (92704 candidates)
+latent_seed_bruteforce done
+===== weaker_no_attention_mlp_only Sat Dec 19 19:11:56 EST 2026
+[mlp_only_as_main] checkpoint 20pt: mse=167.924376 se=1.5286535965774863
+[mlp_only_as_main] checkpoint 35pt: mse=170.654856 se=1.5745471506229125
+[mlp_only_as_main] checkpoint 50pt: mse=168.609661 se=1.5837367169082937
+weaker_no_attention_mlp_only done
+===== quality_ladder Sat Dec 19 19:12:14 EST 2026
+[mlp_only] checkpoint 20pt: mse=167.924376 se=1.5286535965774863
+[mlp_only] checkpoint 35pt: mse=170.654856 se=1.5745471506229125
+[mlp_only] checkpoint 50pt: mse=168.609661 se=1.5837367169082937
+[ao_2layer_1head] checkpoint 20pt: mse=51.550721 se=0.5327235511401734
+[ao_2layer_1head] checkpoint 35pt: mse=51.565110 se=0.5521449402177545
+[ao_2layer_1head] checkpoint 50pt: mse=53.902654 se=0.5946107232298888
+[ao_4layer_1head] checkpoint 20pt: mse=12.083586 se=0.13509532431799146
+[ao_4layer_1head] checkpoint 35pt: mse=12.328874 se=0.13981905199451303
+[ao_4layer_1head] checkpoint 50pt: mse=12.578110 se=0.1360827858917119
+[ao_4layer_2head_depth] checkpoint 20pt: mse=7.124137 se=0.08737404057224432
+[ao_4layer_2head_depth] checkpoint 35pt: mse=7.000454 se=0.08884042527319207
+[ao_4layer_2head_depth] checkpoint 50pt: mse=7.056175 se=0.08638424615977781
+[ao_8layer_1head] checkpoint 20pt: mse=5.102956 se=0.06752795561951469
+[ao_8layer_1head] checkpoint 35pt: mse=4.984625 se=0.06535709960702878
+[ao_8layer_1head] checkpoint 50pt: mse=5.038285 se=0.06298693022800178
+[full_1layer_8head_depth] checkpoint 20pt: mse=3.187046 se=0.048344740078568434
+[full_1layer_8head_depth] checkpoint 35pt: mse=2.983389 se=0.04729378811248628
+[full_1layer_8head_depth] checkpoint 50pt: mse=3.058337 se=0.047591009928148006
+[full_2layer_4head_depth] checkpoint 20pt: mse=2.554309 se=0.038978676460762716
+[full_2layer_4head_depth] checkpoint 35pt: mse=2.310171 se=0.03555073019891932
+[full_2layer_4head_depth] checkpoint 50pt: mse=2.341182 se=0.036545042369893636
+[full_4layer_2head_depth] checkpoint 20pt: mse=2.046240 se=0.025559716176067383
+[full_4layer_2head_depth] checkpoint 35pt: mse=1.856014 se=0.021697310398578522
+[full_4layer_2head_depth] checkpoint 50pt: mse=1.880869 se=0.024093658080245356
+[full_8layer_1head_depth] checkpoint 20pt: mse=1.639138 se=0.01453006952283824
+[full_8layer_1head_depth] checkpoint 35pt: mse=1.490290 se=0.01309455545304765
+[full_8layer_1head_depth] checkpoint 50pt: mse=1.462299 se=0.012659757398899437
+[gpt2_standard_main] checkpoint 20pt: mse=0.419329 se=0.005381537963796567
+[gpt2_standard_main] checkpoint 35pt: mse=0.310717 se=0.00351508857902802
+[gpt2_standard_main] checkpoint 50pt: mse=0.436855 se=0.006130508071085581
+candidate	shipped_main_gpt2_mse	diag_20pt	diag_35pt	diag_50pt	shipped_file_identical_to_reference
+ao_2layer_1head	None	51.550720545198544	51.565110058272275	53.90265388136281	True
+ao_4layer_1head	None	12.083586007858937	12.328874415468784	12.578110387063598	True
+ao_4layer_2head_depth	None	7.124136999529859	7.000454494421412	7.056174810890696	True
+ao_8layer_1head	None	5.102955896049645	4.984625289459437	5.038284538909458	True
+full_1layer_8head_depth	None	3.1870463028725227	2.983389156868185	3.0583374165843935	True
+full_2layer_4head_depth	None	2.5543092690228217	2.3101708527449363	2.3411819737500448	True
+full_4layer_2head_depth	None	2.046240203917914	1.8560135278847651	1.880869468811295	True
+full_8layer_1head_depth	None	1.6391376154500705	1.4902897052717627	1.4622989038062417	True
+gpt2_standard_main	None	0.4193294445321694	0.31071683843170295	0.4368554730191701	True
+mlp_only	None	167.9243758374949	170.6548562818777	168.60966131885797	True
+
+quality_ladder done
+===== seed_spread
+      "values": [
+        1.286793840206051,
+        1.0582276408439732,
+        1.2379910805525425
+      ],
+      "mean": 1.1943375205341888,
+      "std": 0.12037380051079749,
+      "min": 1.0582276408439732,
+      "max": 1.286793840206051
+    },
+    "counterfactual_regression_50pt": {
+      "values": [
+        1.2620191245444408,
+        1.112830650990183,
+        1.2247573992902363
+      ],
+      "mean": 1.1998690582749534,
+      "std": 0.07764581314682796,
+      "min": 1.112830650990183,
+      "max": 1.2620191245444408
+    }
+  },
+  "step_250000": {
+    "counterfactual_regression_20pt": {
+      "values": [
+        1.3351820428907133,
+        0.6388487858147076,
+        0.9352667903639384
+      ],
+      "mean": 0.9697658730231198,
+      "std": 0.3494461922181488,
+      "min": 0.6388487858147076,
+      "max": 1.3351820428907133
+    },
+    "counterfactual_regression_main": {
+      "values": [
+        1.225182564677876,
+        0.5807728326209043,
+        0.9929243443801105
+      ],
+      "mean": 0.9329599138929636,
+      "std": 0.3263629503867901,
+      "min": 0.5807728326209043,
+      "max": 1.225182564677876
+    },
+    "counterfactual_regression_50pt": {
+      "values": [
+        1.223703982610071,
+        0.7278268188470023,
+        1.0812025237634533
+      ],
+      "mean": 1.0109111084068423,
+      "std": 0.25530217917215875,
+      "min": 0.7278268188470023,
+      "max": 1.223703982610071
+    }
+  },
+  "shipped_hidden_test_files_identical_across_seeds": true
+}
+seed_spread done
+===== gpu1 chain
+[final] checkpoint 20pt: mse=0.349488 se=0.004919321862966248
+[final] checkpoint 35pt: mse=0.237814 se=0.0030430299888943905
+[final] checkpoint 50pt: mse=0.261683 se=0.004123370731620353
+[step_300000] checkpoint 20pt: mse=0.407916 se=0.005472801003681883
+[step_300000] checkpoint 35pt: mse=0.291160 se=0.0035722916069943597
+[step_300000] checkpoint 50pt: mse=0.342143 se=0.004917766299543905
+[step_350000] checkpoint 20pt: mse=0.367729 se=0.005055565705983357
+[step_350000] checkpoint 35pt: mse=0.252160 se=0.0032144208197702863
+[step_350000] checkpoint 50pt: mse=0.277021 se=0.004345185404213328
+better_longer_training done
+[final] checkpoint 20pt: mse=1.797262 se=0.018187924923076568
+[final] checkpoint 35pt: mse=1.651498 se=0.01605646321803328
+[final] checkpoint 50pt: mse=1.655855 se=0.017121490469019722
+weaker_50k_steps done
+--- /home/user/redteam/seed_spread/ckpt/seed_1
+loss 1.3658162355422974: 100%|██████████| 260000/260000 [4:34:40<00:00, 15.78it/s]
+--- /home/user/redteam/seed_spread/ckpt/seed_2
+loss 0.35466405749320984: 100%|██████████| 260000/260000 [4:34:47<00:00, 15.77it/s]
+--- /home/user/redteam/seed_spread/ckpt/seed_3
+loss 0.5701337456703186: 100%|██████████| 260000/260000 [3:41:01<00:00, 19.61it/s]
+--- /home/user/redteam/better_longer_training/ckpt/continued
+loss 0.4708051383495331: 100%|██████████| 101000/101000 [1:47:14<00:00, 15.70it/s]
+--- /home/user/redteam/weaker_50k_steps/ckpt/short_50k
+loss 2.525597333908081: 100%|██████████| 50000/50000 [53:10<00:00, 15.67it/s]
+[run_all] end Sat Dec 19 23:43:33 EST 2026

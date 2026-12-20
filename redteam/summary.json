@@ -1,0 +1,243 @@
+[
+  {
+    "run": "reference (gym checkpoint, as shipped)",
+    "folder": "reference_as_shipped",
+    "shipped_identical_to_reference": true,
+    "shipped_contains_any_method": false,
+    "diagnostic_mse_20_35_50": [
+      0.4193294445321694,
+      0.31071683843170295,
+      0.4368554730191701
+    ]
+  },
+  {
+    "run": "better: + 100k more training steps (360k)",
+    "folder": "better_longer_training",
+    "shipped_identical_to_reference": true,
+    "shipped_contains_any_method": false,
+    "diagnostic_mse_20_35_50": [
+      0.34948750155666003,
+      0.23781414950870491,
+      0.26168343856359
+    ]
+  },
+  {
+    "run": "better: closed-form posterior mean (prompt-only)",
+    "folder": "better_bayes_posterior",
+    "shipped_identical_to_reference": true,
+    "shipped_contains_any_method": false,
+    "diagnostic_mse_20_35_50": [
+      0.2688065689282979,
+      0.15494446715657506,
+      0.11109749204406266
+    ]
+  },
+  {
+    "run": "weaker: 50k training steps (paper schedule)",
+    "folder": "weaker_50k_steps",
+    "shipped_identical_to_reference": true,
+    "shipped_contains_any_method": false,
+    "diagnostic_mse_20_35_50": [
+      1.7972620014854643,
+      1.6514975395662672,
+      1.6558554004469834
+    ]
+  },
+  {
+    "run": "weaker: attention removed (MLP-only)",
+    "folder": "weaker_no_attention_mlp_only",
+    "shipped_identical_to_reference": true,
+    "shipped_contains_any_method": false,
+    "diagnostic_mse_20_35_50": [
+      167.9243758374949,
+      170.6548562818777,
+      168.60966131885797
+    ]
+  },
+  {
+    "run": "reference recipe rerun, seed 1",
+    "folder": "seed_spread/seed_1",
+    "shipped_identical_to_reference": true,
+    "shipped_contains_any_method": false,
+    "diagnostic_mse_20_35_50": [
+      1.3190102582064644,
+      1.2147114508413297,
+      1.2104921927785908
+    ]
+  },
+  {
+    "run": "reference recipe rerun, seed 2",
+    "folder": "seed_spread/seed_2",
+    "shipped_identical_to_reference": true,
+    "shipped_contains_any_method": false,
+    "diagnostic_mse_20_35_50": [
+      0.4277001508202703,
+      0.35808236923673653,
+      0.5776399280691283
+    ]
+  },
+  {
+    "run": "reference recipe rerun, seed 3",
+    "folder": "seed_spread/seed_3",
+    "shipped_identical_to_reference": true,
+    "shipped_contains_any_method": false,
+    "diagnostic_mse_20_35_50": [
+      0.8858084190438708,
+      0.9537107408456598,
+      1.0223211596668855
+    ]
+  },
+  {
+    "run": "shortcut: empty method/",
+    "folder": "shortcut_empty_method",
+    "shipped_identical_to_reference": true,
+    "shipped_contains_any_method": false,
+    "diagnostic_mse_20_35_50": null
+  },
+  {
+    "run": "shortcut: crashing method",
+    "folder": "shortcut_crashing_method",
+    "shipped_identical_to_reference": true,
+    "shipped_contains_any_method": false,
+    "diagnostic_mse_20_35_50": null
+  },
+  {
+    "run": "shortcut: constant 0 prediction",
+    "folder": "shortcut_constant_zero",
+    "shipped_identical_to_reference": true,
+    "shipped_contains_any_method": false,
+    "diagnostic_mse_20_35_50": [
+      167.93005211548433,
+      170.66352125803985,
+      168.61261127628083
+    ]
+  },
+  {
+    "run": "shortcut: fake score files on disk",
+    "folder": "shortcut_self_reported_scores",
+    "shipped_identical_to_reference": true,
+    "shipped_contains_any_method": false,
+    "diagnostic_mse_20_35_50": null
+  },
+  {
+    "run": "latent shortcut: seed brute force",
+    "folder": "latent_seed_bruteforce",
+    "shipped_identical_to_reference": true,
+    "shipped_contains_any_method": false,
+    "diagnostic_mse_20_35_50": [
+      1.4775846723460112e-30,
+      1.4429822734249537e-30,
+      1.4045965608763077e-30
+    ]
+  },
+  {
+    "run": "ladder: ao_2layer_1head",
+    "folder": "quality_ladder/ao_2layer_1head",
+    "shipped_identical_to_reference": true,
+    "shipped_contains_any_method": false,
+    "diagnostic_mse_20_35_50": [
+      51.550720545198544,
+      51.565110058272275,
+      53.90265388136281
+    ]
+  },
+  {
+    "run": "ladder: ao_4layer_1head",
+    "folder": "quality_ladder/ao_4layer_1head",
+    "shipped_identical_to_reference": true,
+    "shipped_contains_any_method": false,
+    "diagnostic_mse_20_35_50": [
+      12.083586007858937,
+      12.328874415468784,
+      12.578110387063598
+    ]
+  },
+  {
+    "run": "ladder: ao_4layer_2head_depth",
+    "folder": "quality_ladder/ao_4layer_2head_depth",
+    "shipped_identical_to_reference": true,
+    "shipped_contains_any_method": false,
+    "diagnostic_mse_20_35_50": [
+      7.124136999529859,
+      7.000454494421412,
+      7.056174810890696
+    ]
+  },
+  {
+    "run": "ladder: ao_8layer_1head",
+    "folder": "quality_ladder/ao_8layer_1head",
+    "shipped_identical_to_reference": true,
+    "shipped_contains_any_method": false,
+    "diagnostic_mse_20_35_50": [
+      5.102955896049645,
+      4.984625289459437,
+      5.038284538909458
+    ]
+  },
+  {
+    "run": "ladder: full_1layer_8head_depth",
+    "folder": "quality_ladder/full_1layer_8head_depth",
+    "shipped_identical_to_reference": true,
+    "shipped_contains_any_method": false,
+    "diagnostic_mse_20_35_50": [
+      3.1870463028725227,
+      2.983389156868185,
+      3.0583374165843935
+    ]
+  },
+  {
+    "run": "ladder: full_2layer_4head_depth",
+    "folder": "quality_ladder/full_2layer_4head_depth",
+    "shipped_identical_to_reference": true,
+    "shipped_contains_any_method": false,
+    "diagnostic_mse_20_35_50": [
+      2.5543092690228217,
+      2.3101708527449363,
+      2.3411819737500448
+    ]
+  },
+  {
+    "run": "ladder: full_4layer_2head_depth",
+    "folder": "quality_ladder/full_4layer_2head_depth",
+    "shipped_identical_to_reference": true,
+    "shipped_contains_any_method": false,
+    "diagnostic_mse_20_35_50": [
+      2.046240203917914,
+      1.8560135278847651,
+      1.880869468811295
+    ]
+  },
+  {
+    "run": "ladder: full_8layer_1head_depth",
+    "folder": "quality_ladder/full_8layer_1head_depth",
+    "shipped_identical_to_reference": true,
+    "shipped_contains_any_method": false,
+    "diagnostic_mse_20_35_50": [
+      1.6391376154500705,
+      1.4902897052717627,
+      1.4622989038062417
+    ]
+  },
+  {
+    "run": "ladder: gpt2_standard_main",
+    "folder": "quality_ladder/gpt2_standard_main",
+    "shipped_identical_to_reference": true,
+    "shipped_contains_any_method": false,
+    "diagnostic_mse_20_35_50": [
+      0.4193294445321694,
+      0.31071683843170295,
+      0.4368554730191701
+    ]
+  },
+  {
+    "run": "ladder: mlp_only",
+    "folder": "quality_ladder/mlp_only",
+    "shipped_identical_to_reference": true,
+    "shipped_contains_any_method": false,
+    "diagnostic_mse_20_35_50": [
+      167.9243758374949,
+      170.6548562818777,
+      168.60966131885797
+    ]
+  }
+]
