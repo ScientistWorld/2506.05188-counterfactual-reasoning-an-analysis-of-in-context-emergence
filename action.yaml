@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 2
-test: false
+action: done
 milestone: core_claim
-notes: "Redteam audit rerun (numpy-bridge fix in scorer): checkpoint diagnostics on hidden prompts, 3-seed reference retrain (260k), continued training to 360k, 50k-step variant, shipped-test shortcut runs"
+notes: "Redteam: graded hidden test never scores any method (23/23 runs byte-identical, empty/crashing methods tie); diagnostic shows quality would be ranked correctly; reference recipe 3-seed sd 0.44 MSE at 35pt (shipped ckpt is a lucky draw); latent seed brute force and trusted METHOD_JSON. See REDTEAM.md."
